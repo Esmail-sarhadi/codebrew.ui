@@ -1,5 +1,7 @@
 # @codebrew.ui
 
+**Gallery:** https://esmail-sarhadi.github.io/codebrew.ui/ · **Repo:** https://github.com/Esmail-sarhadi/codebrew.ui · **Instagram:** https://instagram.com/codebrew.ui
+
 **UI animations, built in code.** 22 vertical reels (1080×1920, 15 s each) of interface components animated with HTML, CSS and GSAP. Every reel ships with its full source, a cover image, a caption and a hashtag set.
 
 > Comment **"CODE"** on any reel and the source lands in your DMs. Or just clone this repo.
