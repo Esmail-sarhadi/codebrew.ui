@@ -1,4 +1,4 @@
 node_modules/
 .hyperframes/
+renders/*.json
 *.log
-*.old.png

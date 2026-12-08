@@ -1,0 +1,7 @@
+Scroll a landing page in 3D 📜
+The hero tilts, sections slide in with parallax, and the CTA lands with a satisfying pop.
+
+Comment "CODE" for the source 💬
+Save it for your next landing page 🔖
+.
+#landingpage #3dscroll #webdesign #uidesign #css3d #frontend #gsap #javascript #uiux #webanimation #parallax #frontenddeveloper #codebrewui

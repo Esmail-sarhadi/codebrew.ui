@@ -1,0 +1,178 @@
+[
+ {
+  "num": 1,
+  "title": "Admin Dashboard",
+  "series": "V1",
+  "file": "txt/01-admin-dashboard.txt",
+  "caption": "An admin dashboard that builds itself in 12 seconds 📊\nSidebar slides in, stat cards count up, the revenue line draws itself, the donut fills and the bars grow.\n\nComment \"CODE\" for the source 💬\nSave it for your next dashboard 🔖",
+  "hashtags": "#admindashboard #dashboard #uidesign #frontend #gsap #javascript #webdesign #css #uiux #datavisualization #webanimation #microinteractions #frontenddeveloper #countup #codebrewui"
+ },
+ {
+  "num": 2,
+  "title": "Lamp Toggle Login Form",
+  "series": "V1",
+  "file": "txt/02-lamp-toggle-login-form.txt",
+  "caption": "Pull the cord to log in 💡\nThe lamp clicks on, the room fills with warm light, the form appears inside the glow and logs in. Then the light flickers off and on again.\n\nComment \"CODE\" for the source 💬\nWould you ship this login? 👇",
+  "hashtags": "#loginform #uidesign #animation #gsap #frontend #css #javascript #webdesign #uiux #microinteractions #creativelogin #webanimation #darkui #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 3,
+  "title": "OTP Verification",
+  "series": "V1",
+  "file": "txt/03-otp-verification.txt",
+  "caption": "The OTP screen every app wishes it had 📩\nAn envelope card opens, six code boxes fill one by one with a blinking caret, then a green check and confetti.\n\nComment \"CODE\" for the source 💬\nSend this to your designer 📤",
+  "hashtags": "#otp #verification #uidesign #frontend #gsap #css #javascript #webdesign #uiux #microinteractions #inputanimation #webanimation #appdesign #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 4,
+  "title": "Dynamic Island",
+  "series": "Pro",
+  "file": "txt/04-dynamic-island.txt",
+  "caption": "The Dynamic Island, rebuilt for the web 🏝️\nCall, music, ride and Face ID: one pill that morphs into all of them with spring physics.\n\nComment \"CODE\" and I'll send you the source 💬\nSave it for your next mobile UI 🔖",
+  "hashtags": "#dynamicisland #iosdesign #uidesign #frontend #gsap #css #javascript #webanimation #microinteractions #mobileui #appdesign #uiux #motiondesign #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 5,
+  "title": "Liquid Glass Control Center",
+  "series": "Pro",
+  "file": "txt/05-liquid-glass-control-center.txt",
+  "caption": "Liquid glass, but it's just CSS 💧\nRefraction, frosted tiles, live sliders and a magnifying lens that glides across the panel.\n\nComment \"CODE\" for the source 💬\nWould you ship this? 👇",
+  "hashtags": "#liquidglass #glassmorphism #ios26 #uidesign #css #frontend #gsap #webdesign #uiux #controlcenter #motiondesign #webanimation #frontenddeveloper #backdropfilter #codebrewui"
+ },
+ {
+  "num": 6,
+  "title": "AI Chat Interface",
+  "series": "Pro",
+  "file": "txt/06-ai-chat-interface.txt",
+  "caption": "Build your own ChatGPT-style UI 🤖\nThe prompt types in, the reply streams word by word, and an image card generates live with a progress bar.\n\nComment \"CODE\" and I'll send you the full component 💬\nFollow for a new UI every day ⚡",
+  "hashtags": "#aichat #chatgpt #aiui #uidesign #frontend #javascript #gsap #webdevelopment #streamingui #uiux #darkui #webanimation #frontenddeveloper #llm #codebrewui"
+ },
+ {
+  "num": 7,
+  "title": "Dark Mode Toggle",
+  "series": "Pro",
+  "file": "txt/07-dark-mode-toggle.txt",
+  "caption": "The smoothest dark mode switch you'll see today 🌞→🌙\nThe sun turns into the moon, stars come out, and the whole page flips with a circular reveal.\n\nComment \"CODE\" for the source 💬\nTeam light or team dark? 👇",
+  "hashtags": "#darkmode #darkmodetoggle #css #frontend #gsap #webdesign #javascript #microinteractions #uiux #themeswitch #webanimation #clippath #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 8,
+  "title": "Bento Grid Portfolio",
+  "series": "Pro",
+  "file": "txt/08-bento-grid-portfolio.txt",
+  "caption": "Your portfolio, bento style 🍱\nTiles fly in and lock into place, lift on hover, and a project tile opens into a full case study.\n\nComment \"CODE\" and it's yours 💬\nSend this to a dev who needs a new portfolio 📤",
+  "hashtags": "#bentogrid #portfolio #webdesign #uidesign #css #frontend #gsap #javascript #portfoliowebsite #uiux #webanimation #gridlayout #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 9,
+  "title": "Crypto Wallet UI",
+  "series": "Pro",
+  "file": "txt/09-crypto-wallet-ui.txt",
+  "caption": "A wallet that feels worth holding 🪙\nA live price chart, a token list, and a hold-to-confirm send flow that lands on a success state.\n\nComment \"CODE\" and I'll send you the source 💬\nFollow for daily UI ⚡",
+  "hashtags": "#cryptowallet #web3 #fintech #uidesign #frontend #gsap #javascript #walletui #uiux #webanimation #darkui #defi #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 10,
+  "title": "Smart Home Dashboard",
+  "series": "Pro",
+  "file": "txt/10-smart-home-dashboard.txt",
+  "caption": "Tap a switch and the room lights up 🏠💡\nA smart-home panel: lights toggle, blinds slide, the thermostat dial turns, and every control answers with a spring.\n\nComment \"CODE\" for the source 💬\nSave it for your IoT project 🔖",
+  "hashtags": "#smarthome #iot #dashboard #uidesign #frontend #gsap #javascript #webdesign #uiux #homeautomation #webanimation #microinteractions #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 11,
+  "title": "Swipe Cards UI",
+  "series": "Pro",
+  "file": "txt/11-swipe-cards-ui.txt",
+  "caption": "Swipe right on clean code 💘\nTinder-style cards with real drag physics, LIKE and NOPE stamps, a super-like, and a match screen with floating hearts.\n\nComment \"CODE\" for the source 💬\nLeft or right? 👇",
+  "hashtags": "#swipecards #tinderui #uidesign #frontend #gsap #javascript #microinteractions #mobileui #appdesign #uiux #webanimation #dragphysics #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 12,
+  "title": "3D Weather App UI",
+  "series": "Pro",
+  "file": "txt/12-3d-weather-app-ui.txt",
+  "caption": "A weather app that actually feels like the weather 🌦️\nThe hourly strip tilts in perspective, the moon and clouds drift, and the week forecast slides in row by row.\n\nComment \"CODE\" for the source 💬\nWhat's the weather where you are? 👇",
+  "hashtags": "#weatherapp #uidesign #css3d #frontend #gsap #javascript #webdesign #appdesign #uiux #webanimation #mobileui #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 13,
+  "title": "Code Wrapped 2026",
+  "series": "Pro",
+  "file": "txt/13-code-wrapped-2026.txt",
+  "caption": "Spotify Wrapped, but for developers 🎁\nTop 1% badge, confetti, streak stats and a share card, all in one 15-second story.\n\nComment \"CODE\" and I'll send the source 💬\nWhat would your top language be? 👇",
+  "hashtags": "#wrapped #spotifywrapped #developer #coding #uidesign #frontend #gsap #javascript #storydesign #uiux #webanimation #programmerlife #100daysofcode #codebrewui"
+ },
+ {
+  "num": 14,
+  "title": "Credit Card Checkout",
+  "series": "3D",
+  "file": "txt/14-credit-card-checkout.txt",
+  "caption": "A credit card that flips as you type 💳\nThe number formats itself, the name signs on the card, the CVV flips it to the back, and the payment lands on a success check.\n\nComment \"CODE\" for the source 💬\nSave it for your next checkout 🔖",
+  "hashtags": "#creditcard #checkout #uidesign #frontend #css3d #gsap #javascript #webdesign #uiux #fintech #webanimation #microinteractions #formdesign #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 15,
+  "title": "Code to UI, Live",
+  "series": "3D",
+  "file": "txt/15-code-to-ui-live.txt",
+  "caption": "Watch code become UI in real time ⌨️→📱\nHTML types itself in a code window and the profile card renders live underneath it, line by line.\n\nComment \"CODE\" for the source 💬\nFollow for a new UI every day ⚡",
+  "hashtags": "#codetoui #livecoding #uidesign #frontend #html #css #gsap #javascript #webdesign #uiux #webanimation #creativecoding #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 16,
+  "title": "Exploding Dashboard",
+  "series": "3D",
+  "file": "txt/16-exploding-dashboard.txt",
+  "caption": "A dashboard that explodes into layers 💥\nThe panel bursts into floating 3D layers over a neon grid, then reassembles as the stat cards count up and the chart draws.\n\nComment \"CODE\" and I'll send you the source 💬\nWould you ship this? 👇",
+  "hashtags": "#explodingdashboard #dashboard #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #webanimation #dataviz #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 17,
+  "title": "Flip Card Login Form",
+  "series": "3D",
+  "file": "txt/17-flip-card-login-form.txt",
+  "caption": "A login form that flips 🔄\nThe card turns in 3D between sign-in and sign-up, gets filled in, and lands on a welcome state.\n\nComment \"CODE\" for the source 💬\nTeam flip or team slide? 👇",
+  "hashtags": "#flipcard #loginform #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #webanimation #microinteractions #formdesign #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 18,
+  "title": "Glass Music Player",
+  "series": "3D",
+  "file": "txt/18-glass-music-player.txt",
+  "caption": "A music player made of glass 🎵\nThe vinyl spins, the progress bar fills, the equalizer dances and the track changes with a crossfade.\n\nComment \"CODE\" and I'll send you the source 💬\nWhat's on your playlist? 👇",
+  "hashtags": "#musicplayer #glassmorphism #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #webanimation #darkui #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 19,
+  "title": "Landing Page 3D Scroll",
+  "series": "3D",
+  "file": "txt/19-landing-page-3d-scroll.txt",
+  "caption": "Scroll a landing page in 3D 📜\nThe hero tilts, sections slide in with parallax, and the CTA lands with a satisfying pop.\n\nComment \"CODE\" for the source 💬\nSave it for your next landing page 🔖",
+  "hashtags": "#landingpage #3dscroll #webdesign #uidesign #css3d #frontend #gsap #javascript #uiux #webanimation #parallax #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 20,
+  "title": "Notification Stack",
+  "series": "3D",
+  "file": "txt/20-notification-stack.txt",
+  "caption": "Notifications that stack like cards 🔔\nThey pile up in 3D, fan out on drag, and clear with a swipe, while the lock-screen clock stays sharp.\n\nComment \"CODE\" for the source 💬\niOS or Android? 👇",
+  "hashtags": "#notification #lockscreen #uidesign #css3d #frontend #gsap #javascript #uiux #webanimation #mobileui #microinteractions #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 21,
+  "title": "3D Phone App Scroll",
+  "series": "3D",
+  "file": "txt/21-3d-phone-app-scroll.txt",
+  "caption": "A phone that scrolls in 3D 📱\nThe device tilts while a shop app scrolls inside it: product cards slide by, sneakers rotate, and the cart updates.\n\nComment \"CODE\" for the source 💬\nFollow for daily UI ⚡",
+  "hashtags": "#phonemockup #3dphone #appdesign #uidesign #css3d #frontend #gsap #javascript #mobileui #uiux #webanimation #ecommerceui #frontenddeveloper #codebrewui"
+ },
+ {
+  "num": 22,
+  "title": "Pricing Carousel",
+  "series": "3D",
+  "file": "txt/22-pricing-carousel.txt",
+  "caption": "Pricing cards that rotate in 3D 🎠\nThe carousel turns, the Pro card comes forward, and the subscribe button lands on a success state.\n\nComment \"CODE\" for the source 💬\nWhich plan would you pick? 👇",
+  "hashtags": "#pricing #pricingpage #carousel #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #saasdesign #webanimation #frontenddeveloper #codebrewui"
+ }
+]

@@ -1,0 +1,7 @@
+A dashboard that explodes into layers 💥
+The panel bursts into floating 3D layers over a neon grid, then reassembles as the stat cards count up and the chart draws.
+
+Comment "CODE" and I'll send you the source 💬
+Would you ship this? 👇
+.
+#explodingdashboard #dashboard #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #webanimation #dataviz #frontenddeveloper #codebrewui

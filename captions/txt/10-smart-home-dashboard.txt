@@ -1,0 +1,7 @@
+Tap a switch and the room lights up 🏠💡
+A smart-home panel: lights toggle, blinds slide, the thermostat dial turns, and every control answers with a spring.
+
+Comment "CODE" for the source 💬
+Save it for your IoT project 🔖
+.
+#smarthome #iot #dashboard #uidesign #frontend #gsap #javascript #webdesign #uiux #homeautomation #webanimation #microinteractions #frontenddeveloper #codebrewui

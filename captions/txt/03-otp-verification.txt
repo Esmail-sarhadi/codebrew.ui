@@ -1,0 +1,7 @@
+The OTP screen every app wishes it had 📩
+An envelope card opens, six code boxes fill one by one with a blinking caret, then a green check and confetti.
+
+Comment "CODE" for the source 💬
+Send this to your designer 📤
+.
+#otp #verification #uidesign #frontend #gsap #css #javascript #webdesign #uiux #microinteractions #inputanimation #webanimation #appdesign #frontenddeveloper #codebrewui

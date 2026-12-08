@@ -1,0 +1,7 @@
+A credit card that flips as you type 💳
+The number formats itself, the name signs on the card, the CVV flips it to the back, and the payment lands on a success check.
+
+Comment "CODE" for the source 💬
+Save it for your next checkout 🔖
+.
+#creditcard #checkout #uidesign #frontend #css3d #gsap #javascript #webdesign #uiux #fintech #webanimation #microinteractions #formdesign #frontenddeveloper #codebrewui

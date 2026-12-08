@@ -1,0 +1,7 @@
+Notifications that stack like cards 🔔
+They pile up in 3D, fan out on drag, and clear with a swipe, while the lock-screen clock stays sharp.
+
+Comment "CODE" for the source 💬
+iOS or Android? 👇
+.
+#notification #lockscreen #uidesign #css3d #frontend #gsap #javascript #uiux #webanimation #mobileui #microinteractions #frontenddeveloper #codebrewui

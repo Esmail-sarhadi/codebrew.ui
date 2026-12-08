@@ -1,0 +1,7 @@
+An admin dashboard that builds itself in 12 seconds 📊
+Sidebar slides in, stat cards count up, the revenue line draws itself, the donut fills and the bars grow.
+
+Comment "CODE" for the source 💬
+Save it for your next dashboard 🔖
+.
+#admindashboard #dashboard #uidesign #frontend #gsap #javascript #webdesign #css #uiux #datavisualization #webanimation #microinteractions #frontenddeveloper #countup #codebrewui

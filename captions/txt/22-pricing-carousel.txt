@@ -1,0 +1,7 @@
+Pricing cards that rotate in 3D 🎠
+The carousel turns, the Pro card comes forward, and the subscribe button lands on a success state.
+
+Comment "CODE" for the source 💬
+Which plan would you pick? 👇
+.
+#pricing #pricingpage #carousel #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #saasdesign #webanimation #frontenddeveloper #codebrewui

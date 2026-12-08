@@ -1,0 +1,7 @@
+Swipe right on clean code 💘
+Tinder-style cards with real drag physics, LIKE and NOPE stamps, a super-like, and a match screen with floating hearts.
+
+Comment "CODE" for the source 💬
+Left or right? 👇
+.
+#swipecards #tinderui #uidesign #frontend #gsap #javascript #microinteractions #mobileui #appdesign #uiux #webanimation #dragphysics #frontenddeveloper #codebrewui

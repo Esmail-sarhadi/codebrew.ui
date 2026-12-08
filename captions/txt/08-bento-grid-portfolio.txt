@@ -1,0 +1,7 @@
+Your portfolio, bento style 🍱
+Tiles fly in and lock into place, lift on hover, and a project tile opens into a full case study.
+
+Comment "CODE" and it's yours 💬
+Send this to a dev who needs a new portfolio 📤
+.
+#bentogrid #portfolio #webdesign #uidesign #css #frontend #gsap #javascript #portfoliowebsite #uiux #webanimation #gridlayout #frontenddeveloper #codebrewui

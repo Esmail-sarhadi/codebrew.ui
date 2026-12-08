@@ -1,0 +1,7 @@
+A music player made of glass 🎵
+The vinyl spins, the progress bar fills, the equalizer dances and the track changes with a crossfade.
+
+Comment "CODE" and I'll send you the source 💬
+What's on your playlist? 👇
+.
+#musicplayer #glassmorphism #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #webanimation #darkui #frontenddeveloper #codebrewui

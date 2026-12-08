@@ -1,0 +1,7 @@
+Watch code become UI in real time ⌨️→📱
+HTML types itself in a code window and the profile card renders live underneath it, line by line.
+
+Comment "CODE" for the source 💬
+Follow for a new UI every day ⚡
+.
+#codetoui #livecoding #uidesign #frontend #html #css #gsap #javascript #webdesign #uiux #webanimation #creativecoding #frontenddeveloper #codebrewui

@@ -1,0 +1,7 @@
+A login form that flips 🔄
+The card turns in 3D between sign-in and sign-up, gets filled in, and lands on a welcome state.
+
+Comment "CODE" for the source 💬
+Team flip or team slide? 👇
+.
+#flipcard #loginform #uidesign #css3d #frontend #gsap #javascript #webdesign #uiux #webanimation #microinteractions #formdesign #frontenddeveloper #codebrewui

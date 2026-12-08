@@ -1,0 +1,7 @@
+A phone that scrolls in 3D 📱
+The device tilts while a shop app scrolls inside it: product cards slide by, sneakers rotate, and the cart updates.
+
+Comment "CODE" for the source 💬
+Follow for daily UI ⚡
+.
+#phonemockup #3dphone #appdesign #uidesign #css3d #frontend #gsap #javascript #mobileui #uiux #webanimation #ecommerceui #frontenddeveloper #codebrewui

@@ -1,0 +1,7 @@
+Build your own ChatGPT-style UI 🤖
+The prompt types in, the reply streams word by word, and an image card generates live with a progress bar.
+
+Comment "CODE" and I'll send you the full component 💬
+Follow for a new UI every day ⚡
+.
+#aichat #chatgpt #aiui #uidesign #frontend #javascript #gsap #webdevelopment #streamingui #uiux #darkui #webanimation #frontenddeveloper #llm #codebrewui
