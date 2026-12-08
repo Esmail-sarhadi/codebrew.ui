@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1020; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#titleclip { position: absolute; inset: 0; z-index: 2; }
+#stageclip { position: absolute; inset: 0; z-index: 3; }
+#ctaclip { position: absolute; inset: 0; z-index: 5; }
+
+#bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, #161e42 0%, #0b1020 62%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+#b1 { width: 760px; height: 760px; left: -300px; top: 420px; background: #f97316; opacity: .42; }
+#b2 { width: 700px; height: 700px; right: -300px; top: 1000px; background: #ec4899; opacity: .42; }
+#b3 { width: 520px; height: 520px; left: 300px; top: 1500px; background: #f97316; opacity: .28; }
+#b4 { width: 480px; height: 480px; right: -120px; top: -80px; background: #ec4899; opacity: .26; }
+#grid { position: absolute; inset: -88px 0; background-image: radial-gradient(rgba(255,255,255,.09) 2px, transparent 2px); background-size: 44px 44px; }
+.fd { position: absolute; border-radius: 50%; }
+
+#handle { position: absolute; top: 228px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font: 600 30px "Pop"; border: 2px solid rgba(255,255,255,.25); }
+#t1 { position: absolute; top: 290px; left: 0; right: 0; text-align: center; font: 800 112px/1.05 "Pop"; letter-spacing: -3px; color: #fff; }
+#t2 { position: absolute; top: 404px; left: 0; right: 0; text-align: center; font: 800 128px/1.05 "Pop"; letter-spacing: -3px; }
+#t2 span { display: inline-block; padding: 0 10px; background: linear-gradient(90deg, #f97316, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t3 { position: absolute; top: 562px; left: 0; right: 0; text-align: center; }
+#t3 span { display: inline-block; padding: 4px 34px; border-radius: 999px; background: linear-gradient(90deg, #c2410c, #be185d); color: #fff; font: 800 42px/1.3 "Pop"; box-shadow: 0 8px 0 #7c2d12; }
+
+#stage { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 540px 1070px; }
+#tilt { position: absolute; left: 540px; top: 1070px; width: 0; height: 0; transform-style: preserve-3d; }
+.plate { position: absolute; left: -400px; top: -440px; width: 800px; height: 880px; border-radius: 34px; }
+#glow { background: linear-gradient(135deg, #f97316, #ec4899); filter: blur(70px); opacity: .5; }
+#shadow { background: #02030a; filter: blur(46px); opacity: .8; }
+#rim2 { left: -406px; top: -446px; width: 812px; height: 892px; border-radius: 40px; background: #1e293b; }
+#rim1 { left: -403px; top: -443px; width: 806px; height: 886px; border-radius: 37px; background: linear-gradient(135deg, #ffffff, #fdba74 40%, #f9a8d4 70%, #ffffff); }
+#plane { position: absolute; left: -400px; top: -440px; width: 800px; height: 880px; border-radius: 34px; overflow: hidden; background: #fff; }
+#page { position: absolute; left: 0; top: 0; width: 800px; height: 3400px; }
+#lift { position: absolute; left: -400px; top: -440px; width: 800px; height: 880px; transform-style: preserve-3d; }
+#sheen { position: absolute; left: 0; top: -100px; width: 240px; height: 1200px; z-index: 25; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.14), rgba(255,255,255,0)); }
+#gloss { position: absolute; inset: 0; z-index: 26; border-radius: 34px; border: 3px solid rgba(255,255,255,.8); box-shadow: inset 0 0 30px rgba(255,255,255,.3); background: linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 26%); }
+
+.sec { position: absolute; left: 0; width: 800px; }
+.hb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; }
+.pop { position: absolute; }
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: #ffedd5; color: #9a3412; font: 600 22px "Pop"; }
+.pill svg { width: 20px; height: 20px; }
+h1 { margin-top: 22px; font: 800 84px/1.05 "Pop"; letter-spacing: -2.5px; color: #0f172a; }
+.gt { display: inline-block; background: linear-gradient(90deg, #ea580c, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font: 400 26px/1.45 "Pop"; color: #475569; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 100%; border-radius: 22px; font: 600 23px "Pop"; }
+.btn svg { width: 22px; height: 22px; }
+.b1 { background: linear-gradient(90deg, #c2410c, #be185d); color: #fff; box-shadow: 0 10px 24px rgba(194,65,12,.28); }
+.b2 { background: #fff; color: #0f172a; border: 2px solid #e2e8f0; }
+.win { width: 100%; height: 100%; background: #fff; border: 2px solid #e2e8f0; border-bottom: none; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(15,23,42,.08); position: relative; }
+.wbar { position: absolute; left: 0; top: 0; right: 0; height: 44px; background: #f1f5f9; border-radius: 20px 20px 0 0; }
+.wd { position: absolute; top: 15px; width: 14px; height: 14px; border-radius: 50%; }
+.wurl { position: absolute; left: 110px; top: 9px; width: 300px; height: 26px; border-radius: 13px; background: #fff; }
+.wside { position: absolute; left: 0; top: 44px; width: 130px; bottom: 0; background: #f8fafc; }
+.wline { position: absolute; left: 20px; height: 12px; border-radius: 6px; background: #e2e8f0; }
+.bar { position: absolute; bottom: 0; width: 46px; border-radius: 10px 10px 0 0; background: linear-gradient(180deg, #f97316, #ec4899); }
+.eb { font: 600 20px "Pop"; letter-spacing: 3px; color: #c2410c; }
+h2 { margin-top: 8px; font: 800 46px/1.1 "Pop"; letter-spacing: -1px; color: #0f172a; }
+.card { background: #fff; border: 2px solid #e2e8f0; border-radius: 28px; box-shadow: 0 8px 24px rgba(15,23,42,.07); }
+.ic { position: absolute; left: 28px; top: 33px; width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; }
+.ic svg { width: 44px; height: 44px; }
+.ct { position: absolute; left: 140px; top: 32px; width: 540px; }
+.ct h3 { font: 600 30px/1.2 "Pop"; color: #0f172a; }
+.ct p { margin-top: 6px; font: 400 22px/1.4 "Pop"; color: #475569; }
+.tcard { background: #fff; border: 2px solid #fde4d3; border-radius: 28px; box-shadow: 0 8px 24px rgba(15,23,42,.07); }
+.stars { position: absolute; left: 28px; top: 30px; display: flex; gap: 6px; }
+.stars svg { width: 28px; height: 28px; }
+.q { position: absolute; left: 28px; top: 78px; width: 284px; font: 400 22px/1.45 "Pop"; color: #1e293b; }
+.av { position: absolute; left: 28px; top: 248px; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #c2410c, #be185d); color: #fff; font: 600 22px "Pop"; }
+.nm { position: absolute; left: 104px; top: 247px; font: 600 22px "Pop"; color: #0f172a; }
+.rl { position: absolute; left: 104px; top: 278px; font: 400 18px "Pop"; color: #64748b; }
+.stat { position: absolute; top: 0; width: 220px; height: 118px; background: #fff; border: 2px solid #fde4d3; border-radius: 24px; text-align: center; padding-top: 14px; }
+.stat b { display: block; font: 800 44px/1.15 "Pop"; color: #c2410c; }
+.stat span { font: 400 20px "Pop"; color: #475569; }
+.plan { background: #fff; border: 2px solid #e2e8f0; border-radius: 28px; box-shadow: 0 8px 24px rgba(15,23,42,.07); }
+.plan.hot { background: linear-gradient(160deg, #c2410c, #be185d); border-color: #c2410c; }
+.pn { position: absolute; left: 24px; top: 26px; font: 600 24px "Pop"; color: #0f172a; }
+.pp { position: absolute; left: 24px; top: 66px; font: 800 56px/1.1 "Pop"; color: #0f172a; }
+.pp small { font: 400 20px "Pop"; color: #475569; }
+.hot .pn, .hot .pp { color: #fff; } .hot .pp small { color: #ffe4e6; }
+.tag { position: absolute; right: 16px; top: 30px; padding: 2px 12px; border-radius: 999px; background: rgba(255,255,255,.22); color: #fff; font: 600 15px "Pop"; }
+.pl { position: absolute; left: 24px; top: 160px; width: 170px; }
+.pl div { display: flex; align-items: center; gap: 8px; height: 42px; font: 400 18px "Pop"; color: #334155; }
+.hot .pl div { color: #fff; }
+.pl svg { width: 20px; height: 20px; flex: none; }
+.pb { position: absolute; left: 24px; width: 166px; height: 56px; border-radius: 18px; background: #0f172a; color: #fff; display: grid; place-items: center; font: 600 20px "Pop"; }
+.hot .pb { background: #fff; color: #9a3412; }
+.band { width: 100%; height: 100%; border-radius: 32px; background: linear-gradient(110deg, #c2410c, #be185d); position: relative; }
+.band h4 { position: absolute; left: 40px; top: 34px; font: 800 42px/1.1 "Pop"; color: #fff; letter-spacing: -1px; }
+.band div { position: absolute; right: 40px; top: 60px; width: 190px; height: 60px; border-radius: 20px; background: #fff; color: #9a3412; display: grid; place-items: center; font: 600 22px "Pop"; }
+.fcol { position: absolute; top: 4px; width: 140px; }
+.fcol b { display: block; font: 600 20px/1.4 "Pop"; color: #fff; margin-bottom: 4px; }
+.fcol span { display: block; font: 400 18px/1.55 "Pop"; color: #cbd5e1; }
+#nav { position: absolute; left: 0; top: 0; width: 800px; height: 84px; background: #fff; z-index: 10; }
+#navsh { position: absolute; left: 0; top: 84px; width: 800px; height: 24px; z-index: 9; background: linear-gradient(180deg, rgba(15,23,42,.14), rgba(15,23,42,0)); }
+.nl { position: absolute; top: 28px; font: 600 20px "Pop"; color: #334155; }
+.logo { position: absolute; width: 44px; height: 44px; }
+
+#cta { position: absolute; top: 1572px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #fff; color: #0b1020; font: 600 38px "Pop"; box-shadow: 0 12px 40px rgba(236,72,153,.35); }
+#cta b { color: #c2410c; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="21" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="23" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="25" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="26" data-volume="0.3"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div class="blob" id="b4"></div>
+    <div id="grid"></div>
+    <div id="fdots"></div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="handle"><span>@codebrew.ui</span></div>
+    <div id="t1">Landing Page</div>
+    <div id="t2"><span>3D Scroll</span></div>
+    <div id="t3"><span>V1</span></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="stage">
+      <div id="tilt">
+        <div class="plate" id="glow"></div>
+        <div class="plate" id="shadow"></div>
+        <div class="plate" id="rim2"></div>
+        <div class="plate" id="rim1"></div>
+        <div id="plane">
+          <div id="page">
+            <div class="sec" style="top:0;height:840px;background:linear-gradient(180deg,#fff7ed,#ffffff)"></div>
+            <div class="hb" style="left:470px;top:60px;width:360px;height:360px;background:#fdba74"></div>
+            <div class="hb" style="left:-100px;top:400px;width:300px;height:300px;background:#f9a8d4"></div>
+            <div class="sec" style="top:840px;height:700px;background:#f8fafc"></div>
+            <div class="sec" style="top:1540px;height:700px;background:#fff7f2"></div>
+            <div class="sec" style="top:2240px;height:680px;background:#f8fafc"></div>
+            <div class="sec" style="top:2920px;height:480px;background:#0f172a"></div>
+            <div style="position:absolute;left:50px;top:3338px;width:700px;height:1px;background:rgba(255,255,255,.14)"></div>
+            <div style="position:absolute;left:50px;top:3352px;font:400 18px 'Pop';color:#94a3b8">&copy; 2026 Nova AI, Inc. All rights reserved.</div>
+
+            <!-- HERO -->
+            <div class="pop" data-sec="0" style="left:50px;top:118px;width:700px;height:250px">
+              <div class="pill"><svg viewBox="0 0 24 24"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ea580c"/></svg>Nova 2.0 is live</div>
+              <h1>Build faster<br>with <span class="gt">Nova</span></h1>
+            </div>
+            <div class="pop sub" data-sec="0" style="left:50px;top:392px;width:620px;height:114px">Nova turns your ideas into production-ready apps. Write, test and ship with an AI teammate.</div>
+            <div class="pop" data-sec="0" style="left:50px;top:536px;width:330px;height:72px"><div class="btn b1">Start building free <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></div></div>
+            <div class="pop" data-sec="0" style="left:398px;top:536px;width:210px;height:72px"><div class="btn b2"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#c2410c"/></svg>Watch demo</div></div>
+            <div class="pop" data-sec="0" style="left:50px;top:646px;width:700px;height:194px">
+              <div class="win">
+                <div class="wbar"><div class="wd" style="left:18px;background:#fb7185"></div><div class="wd" style="left:42px;background:#fbbf24"></div><div class="wd" style="left:66px;background:#34d399"></div><div class="wurl"></div></div>
+                <div class="wside"><div class="wline" style="top:24px;width:80px"></div><div class="wline" style="top:50px;width:60px"></div><div class="wline" style="top:76px;width:84px"></div></div>
+                <div style="position:absolute;left:160px;top:60px;width:500px;height:130px">
+                  <div class="bar pi" style="left:0;height:50px"></div><div class="bar pi" style="left:70px;height:80px"></div><div class="bar pi" style="left:140px;height:64px"></div><div class="bar pi" style="left:210px;height:108px"></div><div class="bar pi" style="left:280px;height:90px"></div><div class="bar pi" style="left:350px;height:120px"></div><div class="bar pi" style="left:420px;height:100px"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FEATURES -->
+            <div class="pop" data-sec="1" style="left:50px;top:880px;width:700px;height:134px"><div class="eb">FEATURES</div><h2>Everything you need<br>to ship fast</h2></div>
+            <div class="pop card" data-sec="1" style="left:50px;top:1030px;width:700px;height:150px">
+              <div class="ic pi" style="background:linear-gradient(135deg,#ea580c,#f97316)"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+              <div class="ct"><h3>Instant builds</h3><p>One-click deploys to the edge.</p></div>
+            </div>
+            <div class="pop card" data-sec="1" style="left:50px;top:1198px;width:700px;height:150px">
+              <div class="ic pi" style="background:linear-gradient(135deg,#db2777,#ec4899)"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+              <div class="ct"><h3>Secure by default</h3><p>Auth, secrets and audit logs.</p></div>
+            </div>
+            <div class="pop card" data-sec="1" style="left:50px;top:1366px;width:700px;height:150px">
+              <div class="ic pi" style="background:linear-gradient(135deg,#c2410c,#be185d)"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+              <div class="ct"><h3>Built for teams</h3><p>Reviews, roles and live editing.</p></div>
+            </div>
+
+            <!-- TESTIMONIALS -->
+            <div class="pop" data-sec="2" style="left:50px;top:1580px;width:700px;height:86px"><div class="eb">TESTIMONIALS</div><h2>Loved by builders</h2></div>
+            <div class="pop tcard" data-sec="2" style="left:50px;top:1710px;width:340px;height:330px">
+              <div class="stars pi"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#f97316"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#f97316"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#f97316"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#f97316"/></svg></div>
+              <div class="q">&ldquo;Nova cut our launch time from six weeks to six days.&rdquo;</div>
+              <div class="av pi">MK</div><div class="nm">Maya Klein</div><div class="rl">CTO, Pixel Shop</div>
+            </div>
+            <div class="pop tcard" data-sec="2" style="left:410px;top:1710px;width:340px;height:330px">
+              <div class="stars pi"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#ec4899"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#ec4899"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#ec4899"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#ec4899"/></svg></div>
+              <div class="q">&ldquo;The best dev tool we adopted this year. Our whole team ships daily.&rdquo;</div>
+              <div class="av pi">JR</div><div class="nm">Jon Reyes</div><div class="rl">Lead Dev, Orbit</div>
+            </div>
+            <div class="pop" data-sec="2" style="left:50px;top:2080px;width:700px;height:118px">
+              <div class="stat pi" style="left:0"><b>12k+</b><span>Teams shipping</span></div>
+              <div class="stat pi" style="left:240px"><b>4.9/5</b><span>Avg. rating</span></div>
+              <div class="stat pi" style="left:480px"><b>99.9%</b><span>Uptime</span></div>
+            </div>
+
+            <!-- PRICING -->
+            <div class="pop" data-sec="3" style="left:50px;top:2280px;width:700px;height:86px"><div class="eb">PRICING</div><h2>Simple, fair pricing</h2></div>
+            <div class="pop plan" data-sec="3" style="left:50px;top:2410px;width:214px;height:440px">
+              <div class="pn">Free</div><div class="pp">$0<small>/mo</small></div>
+              <div class="pl"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></svg>3 projects</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></svg>1 GB storage</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></svg>Community</div></div>
+              <div class="pb pi" style="top:360px">Start free</div>
+            </div>
+            <div class="pop plan hot" data-sec="3" style="left:293px;top:2396px;width:214px;height:468px">
+              <div class="pn">Pro</div><div class="tag">Popular</div><div class="pp">$29<small>/mo</small></div>
+              <div class="pl"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Unlimited apps</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>100 GB storage</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Priority help</div></div>
+              <div class="pb pi" style="top:388px">Go Pro</div>
+            </div>
+            <div class="pop plan" data-sec="3" style="left:536px;top:2410px;width:214px;height:440px">
+              <div class="pn">Team</div><div class="pp">$79<small>/mo</small></div>
+              <div class="pl"><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></svg>Team seats</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></svg>1 TB storage</div><div><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></svg>SSO &amp; audit</div></div>
+              <div class="pb pi" style="top:360px">Contact us</div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="pop" data-sec="4" style="left:50px;top:2960px;width:700px;height:180px"><div class="band"><h4>Ready to build<br>with Nova?</h4><div class="pi">Get started</div></div></div>
+            <div class="pop" data-sec="4" style="left:50px;top:3170px;width:700px;height:150px">
+              <div style="position:absolute;left:0;top:4px;width:230px">
+                <div style="font:800 30px/1.2 'Pop';color:#fff">Nova AI</div>
+                <div style="margin-top:8px;font:400 18px/1.5 'Pop';color:#cbd5e1">Build faster with<br>an AI teammate.</div>
+              </div>
+              <div class="fcol" style="left:270px"><b>Product</b><span>Features</span><span>Pricing</span><span>Docs</span></div>
+              <div class="fcol" style="left:430px"><b>Company</b><span>About</span><span>Careers</span><span>Blog</span></div>
+              <div class="fcol" style="left:580px"><b>Legal</b><span>Privacy</span><span>Terms</span><span>Security</span></div>
+            </div>
+          </div>
+          <div id="nav">
+            <svg class="logo" style="left:36px;top:20px" viewBox="0 0 44 44"><rect width="44" height="44" rx="14" fill="#c2410c"/><rect width="44" height="44" rx="14" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs><path d="M13 32V12l18 20V12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/></svg>
+            <div style="position:absolute;left:92px;top:22px;font:800 28px/1.2 'Pop';color:#0f172a">Nova AI</div>
+            <div class="nl" style="left:330px">Features</div><div class="nl" style="left:442px">Pricing</div><div class="nl" style="left:544px">Docs</div>
+            <div style="position:absolute;right:28px;top:18px;width:100px;height:48px;border-radius:16px;background:#0f172a;color:#fff;display:grid;place-items:center;font:600 20px 'Pop'">Sign up</div>
+          </div>
+          <div id="navsh"></div>
+          <div id="sheen"></div>
+          <div id="gloss"></div>
+        </div>
+        <div id="lift"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="3" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="20" data-volume="0.9"></audio>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+// floating dots (behind everything)
+const fd = document.getElementById("fdots");
+const dots = [];
+const dcol = ["#ffffff", "#f97316", "#ec4899", "#fdba74"];
+for (let i = 0; i < 30; i++) {
+  const d = document.createElement("div"); d.className = "fd";
+  const s = 6 + Math.round(rnd() * 10);
+  d.style.cssText = "width:" + s + "px;height:" + s + "px;left:" + Math.round(rnd() * 1040) + "px;top:" + Math.round(rnd() * 1880) + "px;background:" + dcol[i % 4] + ";opacity:" + (0.25 + rnd() * 0.45).toFixed(2);
+  fd.appendChild(d); dots.push({ el: d, dy: -(50 + rnd() * 110), dx: rnd() * 60 - 30, dur: 2.5 + rnd() * 2.5, del: rnd() });
+}
+
+// lifted clones of every pop element, living above the plane so they can leave it
+const stops = [0, 756, 1456, 2156, 2520];
+const lift = document.getElementById("lift");
+const secs = [[], [], [], [], []];
+document.querySelectorAll(".pop").forEach((el) => {
+  const k = +el.dataset.sec;
+  const c = el.cloneNode(true);
+  c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  c.style.top = (parseFloat(el.style.top) - stops[k]) + "px";
+  lift.appendChild(c);
+  secs[k].push({ o: el, c });
+});
+const F0 = "drop-shadow(0px 0px 0px rgba(15,23,42,0))";
+const F1 = "drop-shadow(0px 46px 36px rgba(15,23,42,0.38))";
+secs.forEach((a) => a.forEach((it) => gsap.set(it.c, { opacity: 0, z: 0, scale: 1, filter: F0 })));
+gsap.set(".bar", { transformOrigin: "50% 100%" });
+gsap.set("#tilt", { x: -50, y: 10, rotationX: 50, rotationY: -6, rotationZ: -18, scale: 0.95 });
+gsap.set("#glow", { z: -260, y: 40, scale: 0.9 });
+gsap.set("#shadow", { z: -140, x: 30, y: 70, scale: 0.96 });
+gsap.set("#rim2", { z: -10 }); gsap.set("#rim1", { z: -4 });
+gsap.set("#lift", { z: 1 });
+gsap.set("#sheen", { x: -400, rotation: 16 });
+gsap.set("#navsh", { opacity: 0 });
+gsap.set("#cta", { opacity: 0 });
+
+const tl = gsap.timeline({ paused: true });
+
+// background always moving
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 200, y: -140, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -180, y: 160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0, y: 0 }, { x: -220, y: -120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b4", { x: 0, y: 0 }, { x: -140, y: 180, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#grid", { y: 0 }, { y: 88, duration: 15, ease: "none" }, 0);
+dots.forEach((d) => {
+  tl.fromTo(d.el, { x: 0, y: 0 }, { x: d.dx, y: d.dy, duration: d.dur, repeat: Math.ceil(15 / d.dur), yoyo: true, ease: "sine.inOut" }, d.del);
+});
+
+// titles readable at frame 0
+tl.fromTo("#t1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.05);
+tl.fromTo("#t3", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+
+// stage entrance and camera
+tl.fromTo("#stage", { y: 120, scale: 0.92, opacity: 0.5 }, { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, 0);
+tl.fromTo("#tilt", { rotationX: 50 }, { rotationX: 18, duration: 12.1, ease: "power2.inOut" }, 0.3);
+tl.fromTo("#tilt", { rotationX: 18 }, { rotationX: 15.5, duration: 2.6, ease: "none", immediateRender: false }, 12.4);
+tl.fromTo("#tilt", { rotationZ: -18 }, { rotationZ: -12, duration: 12.1, ease: "sine.inOut" }, 0.3);
+tl.fromTo("#tilt", { rotationZ: -12 }, { rotationZ: -10, duration: 2.6, ease: "none", immediateRender: false }, 12.4);
+tl.fromTo("#tilt", { scale: 0.95 }, { scale: 0.9, duration: 12.1, ease: "sine.inOut" }, 0.3);
+tl.fromTo("#tilt", { rotationY: -6 }, { rotationY: 6, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#tilt", { x: -50 }, { x: 0, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#tilt", { y: 10 }, { y: -20, duration: 15, ease: "sine.inOut" }, 0);
+
+// glossy sheen sweeps
+[0.6, 5.6, 10.4].forEach((t) => tl.fromTo("#sheen", { x: -400 }, { x: 1100, duration: 1.7, ease: "power1.inOut", immediateRender: false }, t));
+
+// page scroll in 4 eased steps
+const sc = [[2.7, 0.85], [5.3, 0.8], [7.85, 0.8], [10.4, 0.6]];
+sc.forEach((s, i) => tl.fromTo("#page", { y: -stops[i] }, { y: -stops[i + 1], duration: s[1], ease: "power2.inOut", immediateRender: i > 0 ? false : true }, s[0]));
+tl.fromTo("#navsh", { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, 2.7);
+
+// section lifts
+const t0s = [0.9, 3.55, 6.1, 8.65, 11.0];
+secs.forEach((items, k) => {
+  const t0 = t0s[k];
+  items.forEach((it, i) => {
+    const ts = t0 + i * 0.13, tr = t0 + 1.0 + i * 0.05, te = tr + 0.5;
+    tl.set(it.c, { opacity: 1 }, ts);
+    tl.set(it.o, { opacity: 0.14 }, ts);
+    tl.fromTo(it.c, { z: 0, scale: 1, filter: F0 }, { z: 120, scale: 1.045, filter: F1, duration: 0.75, ease: "back.out(1.8)", immediateRender: false }, ts);
+    it.c.querySelectorAll(".pi").forEach((p, j) => {
+      tl.fromTo(p, { scale: 1, y: 0 }, { scale: 1.14, y: -6, duration: 0.28, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, ts + 0.3 + j * 0.07);
+    });
+    tl.fromTo(it.c, { z: 120, scale: 1.045, filter: F1 }, { z: 0, scale: 1, filter: F0, duration: 0.5, ease: "power2.inOut", immediateRender: false }, tr);
+    tl.set(it.c, { opacity: 0 }, te);
+    tl.set(it.o, { opacity: 1 }, te);
+  });
+});
+
+// CTA
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 11.8);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 12.4);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

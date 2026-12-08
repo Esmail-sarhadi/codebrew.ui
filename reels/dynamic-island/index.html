@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#stageclip { position: absolute; inset: 0; z-index: 2; }
+#titleclip { position: absolute; inset: 0; z-index: 3; }
+#chipclip { position: absolute; inset: 0; z-index: 4; }
+#endclip { position: absolute; inset: 0; z-index: 10; }
+
+#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #0a0a0f 0%, #050507 40%, #07070b 100%); }
+.sweep { position: absolute; top: -400px; height: 2800px; }
+#sw1 { left: 100px; width: 420px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(220,228,255,.10) 50%, rgba(255,255,255,0)); }
+#sw2 { left: 600px; width: 220px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.09) 50%, rgba(255,255,255,0)); }
+#blueglow { position: absolute; left: -100px; top: 640px; width: 1280px; height: 1100px; border-radius: 50%; background: radial-gradient(closest-side, rgba(59,130,246,.38), rgba(59,130,246,0)); }
+#gloss { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0)); }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
+
+#stage { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 540px, #000 690px, #000 1540px, transparent 1730px);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 540px, #000 690px, #000 1540px, transparent 1730px); }
+#cam { position: absolute; inset: 0; transform-style: preserve-3d; }
+#phone { position: absolute; left: 70px; top: 740px; width: 940px; height: 1930px; transform-style: preserve-3d; }
+.layer { position: absolute; inset: 0; border-radius: 150px; }
+#ph-rim { left: -4px; top: -4px; width: 948px; height: 1938px; inset: auto; border-radius: 154px; box-shadow: 0 0 90px 10px rgba(59,130,246,.42), 0 0 0 2px rgba(147,197,253,.28); }
+#e1 { background: #0d0e11; } #e2 { background: #1b1c21; } #e3 { background: #2c2e35; }
+.btn3 { position: absolute; width: 9px; border-radius: 5px; background: linear-gradient(90deg, #5a5e69, #2a2c33); }
+#ph-body { background: linear-gradient(135deg, #7b8090 0%, #1b1c21 28%, #454952 52%, #14151a 74%, #6a6f7c 100%); overflow: hidden; box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), inset 0 0 0 6px rgba(0,0,0,.45); }
+.rimsweep { position: absolute; top: -300px; width: 220px; height: 2600px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6) 50%, rgba(255,255,255,0)); }
+#bezel { position: absolute; left: 11px; top: 11px; width: 918px; height: 1908px; border-radius: 140px; background: #000; }
+#screen { position: absolute; left: 26px; top: 26px; width: 888px; height: 1878px; border-radius: 126px; overflow: hidden; background: #0b0620; }
+#wall { position: absolute; inset: 0; background: linear-gradient(165deg, #0b0620 0%, #1d0f4d 40%, #4a1670 70%, #7a1d6e 100%); }
+.wb { position: absolute; border-radius: 50%; }
+#wb1 { width: 900px; height: 900px; left: -300px; top: -100px; background: radial-gradient(closest-side, rgba(99,102,241,.75), rgba(99,102,241,0)); }
+#wb2 { width: 800px; height: 800px; left: 380px; top: 500px; background: radial-gradient(closest-side, rgba(236,72,153,.6), rgba(236,72,153,0)); }
+#wb3 { width: 700px; height: 700px; left: 20px; top: 1100px; background: radial-gradient(closest-side, rgba(249,115,22,.5), rgba(249,115,22,0)); }
+#lk-date { position: absolute; left: 0; right: 0; top: 392px; text-align: center; font: 600 36px/1.2 "Pop"; color: rgba(255,255,255,.9); }
+#lk-time { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font: 800 250px/1.1 "Pop"; letter-spacing: -8px; color: #fff; }
+.wg { position: absolute; left: 64px; width: 760px; height: 100px; border-radius: 36px; background: rgba(255,255,255,.13); border: 2px solid rgba(255,255,255,.16); }
+#w1 { top: 780px; } #w2 { top: 900px; }
+.wg i { position: absolute; left: 22px; top: 22px; width: 56px; height: 56px; border-radius: 50%; }
+#w1 i { background: #22c55e; } #w2 i { background: #f97316; }
+.wg b { position: absolute; left: 100px; top: 12px; font: 600 28px/1.3 "Pop"; color: #fff; }
+.wg span { position: absolute; left: 100px; top: 50px; font: 400 24px/1.3 "Pop"; color: rgba(255,255,255,.82); }
+#dim { position: absolute; inset: 0; background: #000; }
+#status { position: absolute; left: 0; top: 0; width: 888px; height: 112px; }
+#stl { position: absolute; left: 60px; top: 38px; font: 600 28px/1 "Pop"; color: #fff; }
+#str { position: absolute; right: 56px; top: 36px; width: 120px; height: 34px; }
+#island { position: absolute; left: 50%; top: 30px; width: 280px; height: 82px; border-radius: 41px; background: #000; overflow: hidden;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 24px 60px rgba(0,0,0,.55), 0 0 0 0 rgba(34,197,94,0); }
+.st { position: absolute; top: 0; left: 50%; display: none; }
+#st-idle { display: block; width: 280px; height: 82px; }
+#lens { position: absolute; right: 30px; top: 27px; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3b4a7a 0, #0a0d1c 55%, #000 100%); box-shadow: 0 0 0 2px #0a0a10; }
+#st-call { width: 840px; height: 190px; }
+#st-timer { width: 520px; height: 82px; }
+#st-music { width: 840px; height: 290px; }
+#st-ride { width: 840px; height: 196px; }
+#st-face { width: 320px; height: 320px; }
+.ab { position: absolute; }
+.av { border-radius: 50%; background: linear-gradient(135deg, #f472b6, #a855f7); color: #fff; font: 800 60px/1 "Pop"; display: grid; place-items: center; }
+#c-av { left: 36px; top: 39px; width: 112px; height: 112px; }
+#c-ring1, #c-ring2 { left: 36px; top: 39px; width: 112px; height: 112px; border-radius: 50%; border: 4px solid rgba(244,114,182,.7); }
+#c-name { left: 176px; top: 42px; font: 600 46px/1.2 "Pop"; color: #fff; }
+#c-sub { left: 176px; top: 100px; font: 400 26px/1.3 "Pop"; color: #a1a1aa; }
+#b-decl { left: 580px; top: 45px; width: 100px; height: 100px; }
+#b-acc { left: 704px; top: 45px; width: 100px; height: 100px; }
+.cb { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; }
+#b-decl .cb { background: #ef4444; } #b-acc .cb { background: #22c55e; }
+.cb svg { width: 50px; height: 50px; fill: #fff; }
+#b-decl svg { transform: rotate(135deg); }
+#glowring { left: 704px; top: 45px; width: 100px; height: 100px; border-radius: 50%; border: 5px solid rgba(34,197,94,.8); }
+#ripple { left: 704px; top: 45px; width: 100px; height: 100px; border-radius: 50%; border: 5px solid rgba(255,255,255,.9); opacity: 0; }
+#t-av { left: 14px; top: 12px; width: 58px; height: 58px; font-size: 32px; }
+#t-time { left: 92px; top: 17px; font: 600 38px/1.1 "Mono"; color: #fff; }
+#t-wave { left: 392px; top: 21px; width: 100px; height: 40px; }
+#t-lab { left: 238px; top: 26px; font: 600 24px/1.3 "Pop"; color: #4ade80; }
+#m-art { left: 36px; top: 40px; width: 200px; height: 200px; }
+#m-title { left: 268px; top: 36px; font: 800 44px/1.2 "Pop"; color: #fff; white-space: nowrap; }
+#m-artist { left: 268px; top: 92px; font: 400 27px/1.3 "Pop"; color: #a1a1aa; }
+#m-eq { left: 736px; top: 40px; width: 70px; height: 48px; }
+#m-prog { left: 268px; top: 152px; width: 540px; height: 60px; }
+#m-track { position: absolute; left: 0; top: 0; width: 540px; height: 8px; border-radius: 4px; background: #34343c; }
+#m-fill { position: absolute; left: 0; top: 0; width: 38%; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #ec4899, #a78bfa); }
+#m-el { position: absolute; left: 0; top: 18px; font: 600 22px/1.2 "Mono"; color: #a1a1aa; }
+#m-tot { position: absolute; right: 0; top: 18px; font: 600 22px/1.2 "Mono"; color: #a1a1aa; }
+#m-ctl { left: 268px; top: 226px; width: 540px; height: 44px; display: flex; justify-content: center; align-items: center; gap: 64px; }
+#m-ctl svg { width: 44px; height: 44px; fill: #fff; }
+#r-logo { left: 36px; top: 28px; width: 72px; height: 72px; border-radius: 18px; background: #fff; color: #000; font: 800 46px/1 "Pop"; display: grid; place-items: center; }
+#r-t { left: 130px; top: 24px; font: 600 36px/1.2 "Pop"; color: #fff; white-space: nowrap; }
+#r-s { left: 130px; top: 70px; font: 400 25px/1.3 "Pop"; color: #a1a1aa; }
+#r-chip { right: 36px; top: 38px; padding: 6px 20px; border-radius: 999px; background: rgba(34,197,94,.18); color: #4ade80; font: 600 22px/1.3 "Pop"; }
+#r-track { left: 48px; top: 146px; width: 744px; height: 8px; border-radius: 4px; background: #34343c; }
+#r-fill { position: absolute; left: 0; top: 0; width: 0; height: 8px; border-radius: 4px; background: #34d399; }
+#r-start { left: 40px; top: 140px; width: 20px; height: 20px; border-radius: 50%; background: #000; border: 4px solid #fff; }
+#r-end { left: 770px; top: 136px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.25); }
+#r-carw { left: 48px; top: 106px; width: 60px; height: 34px; }
+#r-car { position: absolute; left: 0; top: 0; width: 60px; height: 34px; }
+#f-glyph { left: 80px; top: 40px; width: 160px; height: 160px; }
+#f-glyph path { fill: none; stroke: #fff; stroke-width: 7; stroke-linejoin: round; }
+#f-ok { left: 80px; top: 40px; width: 160px; height: 160px; }
+#f-lab { left: 0; width: 320px; text-align: center; top: 226px; font: 600 30px/1.3 "Pop"; color: #a1a1aa; }
+#f-done { left: 0; width: 320px; text-align: center; top: 222px; font: 800 46px/1.3 "Pop"; color: #4ade80; display: none; }
+#f-ring { left: 80px; top: 40px; width: 160px; height: 160px; border-radius: 50%; border: 5px solid rgba(74,222,128,.8); opacity: 0; }
+#touch { position: absolute; left: 730px; top: 77px; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.3); border: 3px solid rgba(255,255,255,.6); opacity: 0; z-index: 50; }
+#glare { position: absolute; left: 0; top: -300px; width: 330px; height: 2500px; z-index: 60; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.11) 50%, rgba(255,255,255,0)); }
+#glare2 { position: absolute; inset: 0; z-index: 61; background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0) 30%); }
+
+#tblock { position: absolute; inset: 0; }
+#brand { position: absolute; top: 222px; left: 0; right: 0; text-align: center; }
+#brand span { display: inline-flex; align-items: center; gap: 14px; padding: 8px 30px 8px 12px; border-radius: 999px; background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.18); color: #fff; font: 600 30px/1.3 "Pop"; }
+#brand img { width: 44px; height: 44px; }
+#t-1 { position: absolute; top: 282px; left: 0; right: 0; text-align: center; font: 800 108px/1 "Pop"; color: #fff; letter-spacing: -3px; }
+#t-2 { position: absolute; top: 388px; left: 0; right: 0; text-align: center; font: 800 122px/1 "Pop"; letter-spacing: -4px; }
+#t-2 span { background: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee, #60a5fa); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 522px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 4px 38px; border-radius: 999px; background: linear-gradient(180deg, #fff, #c9ceda); color: #050507; font: 800 44px/1.3 "Pop"; box-shadow: 0 0 40px rgba(147,197,253,.45); }
+#chip { position: absolute; top: 1612px; left: 0; right: 0; text-align: center; }
+#chip span { display: inline-block; padding: 12px 34px; border-radius: 999px; background: rgba(20,20,28,.92); border: 2px solid rgba(255,255,255,.18); color: #e5e7eb; font: 600 30px/1.3 "Pop"; }
+
+#endp { position: absolute; inset: 0; background: #0b0a1a; overflow: hidden; }
+#eg1 { position: absolute; left: -200px; top: 250px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,58,237,.5), rgba(124,58,237,0)); }
+#eg2 { position: absolute; left: 380px; top: 700px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(6,182,212,.4), rgba(6,182,212,0)); }
+#ering { position: absolute; left: 340px; top: 560px; width: 400px; height: 400px; border-radius: 50%; border: 2px solid rgba(255,255,255,.16); }
+#edot { position: absolute; left: 193px; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: #06b6d4; box-shadow: 0 0 20px #06b6d4; }
+#lgwrap { position: absolute; left: 410px; top: 630px; width: 260px; height: 260px; }
+#lg { position: absolute; inset: 0; width: 260px; height: 260px; filter: drop-shadow(0 30px 50px rgba(124,58,237,.5)); }
+#e-name { position: absolute; top: 930px; left: 0; right: 0; text-align: center; font: 800 76px/1.2 "Pop"; color: #fff; }
+#e-name span { color: #06b6d4; }
+#e-l1 { position: absolute; top: 1050px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #e5e7eb; }
+#e-l1 b { font-weight: 800; color: #fff; }
+#e-l2 { position: absolute; top: 1108px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #c4b5fd; }
+</style>
+<style>#brand { z-index: 60 !important; margin-top: -16px; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="46" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="47" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="48" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="49" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="50" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="51" data-volume="0.3"></audio>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85"></audio>
+  <audio id="sfx-1" src="./assets/whoosh.mp3" data-start="0.85" data-duration="0.7" data-track-index="32" data-volume="0.22"></audio>
+  <audio id="sfx-2" src="./assets/pop.mp3" data-start="0.95" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="sfx-3" src="./assets/click.mp3" data-start="2.35" data-duration="0.06" data-track-index="34" data-volume="0.35"></audio>
+  <audio id="sfx-4" src="./assets/pop.mp3" data-start="2.55" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="sfx-5" src="./assets/whoosh.mp3" data-start="5.2" data-duration="0.7" data-track-index="36" data-volume="0.22"></audio>
+  <audio id="sfx-6" src="./assets/pop.mp3" data-start="5.35" data-duration="0.18" data-track-index="37" data-volume="0.3"></audio>
+  <audio id="sfx-7" src="./assets/swipe.mp3" data-start="7.6" data-duration="0.35" data-track-index="38" data-volume="0.25"></audio>
+  <audio id="sfx-8" src="./assets/pop.mp3" data-start="7.75" data-duration="0.18" data-track-index="39" data-volume="0.3"></audio>
+  <audio id="sfx-9" src="./assets/whoosh.mp3" data-start="9.3" data-duration="0.7" data-track-index="40" data-volume="0.22"></audio>
+  <audio id="sfx-10" src="./assets/pop.mp3" data-start="9.7" data-duration="0.18" data-track-index="41" data-volume="0.3"></audio>
+  <audio id="sfx-11" src="./assets/success.mp3" data-start="11.4" data-duration="1.0" data-track-index="42" data-volume="0.35"></audio>
+  <audio id="sfx-12" src="./assets/riser.mp3" data-start="11.9" data-duration="1.3" data-track-index="43" data-volume="0.2"></audio>
+  <audio id="sfx-13" src="./assets/whoosh.mp3" data-start="13.2" data-duration="0.7" data-track-index="44" data-volume="0.22"></audio>
+  <audio id="sfx-14" src="./assets/pop.mp3" data-start="13.5" data-duration="0.18" data-track-index="45" data-volume="0.3"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div id="blueglow"></div>
+    <div class="sweep" id="sw1"></div>
+    <div class="sweep" id="sw2"></div>
+    <div id="gloss"></div>
+    <div id="vig"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="stage">
+      <div id="cam">
+        <div id="phone">
+          <div class="layer" id="ph-rim"></div>
+          <div class="layer" id="e1"></div><div class="layer" id="e2"></div><div class="layer" id="e3"></div>
+          <div class="btn3" style="left:-7px;top:300px;height:70px"></div>
+          <div class="btn3" style="left:-7px;top:420px;height:120px"></div>
+          <div class="btn3" style="left:-7px;top:570px;height:120px"></div>
+          <div class="btn3" style="left:938px;top:470px;height:200px"></div>
+          <div class="layer" id="ph-body">
+            <div class="rimsweep" id="rs1"></div>
+            <div id="bezel"></div>
+            <div id="screen">
+              <div id="wall"><div class="wb" id="wb1"></div><div class="wb" id="wb2"></div><div class="wb" id="wb3"></div></div>
+              <div id="lk-date">Tuesday, December 8</div>
+              <div id="lk-time">9:41</div>
+              <div class="wg" id="w1"><i></i><b>Mia</b><span>Are we still on for tonight?</span></div>
+              <div class="wg" id="w2"><i></i><b>Calendar</b><span>Design review · 4:30 PM</span></div>
+              <div id="dim"></div>
+              <div id="status">
+                <div id="stl">5G</div>
+                <svg id="str" viewBox="0 0 120 34"><g fill="#fff"><rect x="0" y="22" width="6" height="8" rx="2"/><rect x="10" y="16" width="6" height="14" rx="2"/><rect x="20" y="10" width="6" height="20" rx="2"/><rect x="30" y="4" width="6" height="26" rx="2"/></g><rect x="62" y="4" width="50" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><rect x="66" y="8" width="36" height="18" rx="5" fill="#fff"/></svg>
+              </div>
+
+              <div id="island">
+                <div class="st" id="st-idle"><div id="lens"></div></div>
+
+                <div class="st" id="st-call">
+                  <div class="ab" id="c-ring1"></div><div class="ab" id="c-ring2"></div>
+                  <div class="ab av rv-call" id="c-av">S</div>
+                  <div class="ab rv-call" id="c-name">Sara</div>
+                  <div class="ab rv-call" id="c-sub">Incoming call · mobile</div>
+                  <div class="ab" id="glowring"></div>
+                  <div class="ab rv-call" id="b-decl"><div class="cb"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div></div>
+                  <div class="ab rv-call" id="b-acc"><div class="cb" id="b-acc-i"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div></div>
+                  <div class="ab" id="ripple"></div>
+                </div>
+
+                <div class="st" id="st-timer">
+                  <div class="ab av rv-timer" id="t-av">S</div>
+                  <div class="ab rv-timer" id="t-time">00:01</div>
+                  <div class="ab rv-timer" id="t-lab">Sara</div>
+                  <div class="ab rv-timer" id="t-wave"></div>
+                </div>
+
+                <div class="st" id="st-music">
+                  <svg class="ab rv-music" id="m-art" viewBox="0 0 200 200">
+                    <defs>
+                      <linearGradient id="g-alb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset=".55" stop-color="#be185d"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+                      <clipPath id="cp-alb"><rect width="200" height="200" rx="40"/></clipPath>
+                    </defs>
+                    <g clip-path="url(#cp-alb)">
+                      <rect width="200" height="200" fill="url(#g-alb)"/>
+                      <circle cx="100" cy="104" r="46" fill="#fde68a" opacity=".95"/>
+                      <rect x="0" y="104" width="200" height="96" fill="#150b2e"/>
+                      <path d="M92 104 L108 104 L170 200 L30 200 Z" fill="#2a1450"/>
+                      <path d="M100 110 V122 M100 132 V150 M100 162 V190" stroke="#fde68a" stroke-width="4"/>
+                    </g>
+                  </svg>
+                  <div class="ab rv-music" id="m-title">Midnight Drive</div>
+                  <div class="ab rv-music" id="m-artist">Neon Avenue</div>
+                  <div class="ab rv-music" id="m-eq"></div>
+                  <div class="ab rv-music" id="m-prog"><div id="m-track"><div id="m-fill"></div></div><div id="m-el">1:24</div><div id="m-tot">3:42</div></div>
+                  <div class="ab rv-music" id="m-ctl">
+                    <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                  </div>
+                </div>
+
+                <div class="st" id="st-ride">
+                  <div class="ab rv-ride" id="r-logo">U</div>
+                  <div class="ab rv-ride" id="r-t"><span id="r-tt">Uber · arriving in 2 min</span></div>
+                  <div class="ab rv-ride" id="r-s">Toyota Camry · KL 482</div>
+                  <div class="ab rv-ride" id="r-chip">On time</div>
+                  <div class="ab rv-ride" id="r-track"><div id="r-fill"></div></div>
+                  <div class="ab rv-ride" id="r-start"></div>
+                  <div class="ab rv-ride" id="r-end"></div>
+                  <div class="ab rv-ride" id="r-carw">
+                    <svg id="r-car" viewBox="0 0 60 34"><path d="M3 22 L10 12 Q13 6 21 6 H40 Q46 6 50 12 L56 20 Q58 22 58 26 V29 H2 V26 Q2 23 3 22 Z" fill="#fff"/><path d="M16 12 H27 V19 H11 Z M31 12 H40 Q43 12 45 19 H31 Z" fill="#111"/><circle cx="16" cy="29" r="6" fill="#111" stroke="#fff" stroke-width="3"/><circle cx="44" cy="29" r="6" fill="#111" stroke="#fff" stroke-width="3"/></svg>
+                  </div>
+                </div>
+
+                <div class="st" id="st-face">
+                  <div class="ab" id="f-ring"></div>
+                  <svg class="ab rv-face" id="f-glyph" viewBox="0 0 160 160">
+                    <path class="fg" d="M16 52 V36 Q16 16 36 16 H52"/>
+                    <path class="fg" d="M108 16 H124 Q144 16 144 36 V52"/>
+                    <path class="fg" d="M16 108 V124 Q16 144 36 144 H52"/>
+                    <path class="fg" d="M108 144 H124 Q144 144 144 124 V108"/>
+                    <path class="fg" d="M56 62 V78"/>
+                    <path class="fg" d="M104 62 V78"/>
+                    <path class="fg" d="M80 62 V88 Q80 94 74 94"/>
+                    <path class="fg" d="M56 110 Q80 128 104 110"/>
+                  </svg>
+                  <svg class="ab" id="f-ok" viewBox="0 0 160 160">
+                    <circle id="f-okc" cx="80" cy="80" r="70" fill="#16a34a"/>
+                    <path id="f-okp" d="M46 82 L70 106 L116 54" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="ab rv-face" id="f-lab">Face ID</div>
+                  <div class="ab" id="f-done">Done</div>
+                </div>
+              </div>
+
+              <div id="touch"></div>
+              <div id="glare"></div>
+              <div id="glare2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="brand"><span><img src="./assets/logo-v2.png" alt="" />@codebrew.ui</span></div>
+    <div id="tblock">
+      <div id="t-1">Dynamic</div>
+      <div id="t-2"><span>Island</span></div>
+      <div id="t-badge"><span>iOS</span></div>
+    </div>
+  </div>
+
+  <div id="chipclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <div id="chip"><span>source in comments ↓</span></div>
+  </div>
+
+  <div id="endclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="4" data-hidden>
+    <div id="endp">
+      <div id="eg1"></div><div id="eg2"></div>
+      <div id="ering"><div id="edot"></div></div>
+      <div id="lgwrap"><img id="lg" src="./assets/logo-v2.png" alt="" /></div>
+      <div id="e-name">codebrew<span>.ui</span></div>
+      <div id="e-l1">Comment <b>"CODE"</b> for the source</div>
+      <div id="e-l2">Follow for daily UI</div>
+    </div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+const mkBars = (id, n, w, gap, h, bg, origin) => {
+  const c = document.getElementById(id), out = [];
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement("div");
+    b.style.cssText = "position:absolute;left:" + (i * (w + gap)) + "px;bottom:" + (origin === "bottom" ? 0 : (h / 2 - 0)) + "px;width:" + w + "px;height:" + h + "px;border-radius:" + (w / 2) + "px;background:" + bg;
+    if (origin !== "bottom") b.style.bottom = "0px";
+    c.appendChild(b); out.push(b);
+  }
+  return out;
+};
+const waveBars = mkBars("t-wave", 9, 6, 5, 40, "#34d399", "bottom");
+const eqBars = mkBars("m-eq", 5, 8, 8, 48, "linear-gradient(180deg,#f472b6,#a78bfa)", "bottom");
+
+const pathLen = d => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("style", "position:fixed;left:-500px;top:0;width:10px;height:10px");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", d); s.appendChild(p); document.body.appendChild(s);
+  const L = p.getTotalLength(); document.body.removeChild(s); return L;
+};
+document.querySelectorAll(".fg").forEach(p => { const L = pathLen(p.getAttribute("d")) + 1; gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); p.dataset.len = L; });
+const okL = pathLen("M46 82 L70 106 L116 54") + 1;
+gsap.set("#f-okp", { strokeDasharray: okL, strokeDashoffset: okL });
+
+gsap.set("#island", { xPercent: -50, transformOrigin: "50% 0%" });
+gsap.set(".st", { xPercent: -50 });
+gsap.set(".rv-call, .rv-timer, .rv-music, .rv-ride, .rv-face", { opacity: 0, y: 16, scale: 0.92 });
+gsap.set(["#c-ring1", "#c-ring2", "#glowring"], { opacity: 0 });
+gsap.set("#f-ok", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" });
+gsap.set("#dim", { opacity: 0 });
+gsap.set("#touch", { opacity: 0 });
+gsap.set("#glare", { rotation: 20, x: -500 });
+gsap.set("#rs1", { rotation: 20, x: -400 });
+gsap.set(waveBars, { transformOrigin: "50% 100%" });
+gsap.set(eqBars, { transformOrigin: "50% 100%" });
+gsap.set("#cam", { transformOrigin: "540px 1000px" });
+gsap.set("#tblock", { transformOrigin: "540px 282px" });
+gsap.set("#chip", { opacity: 0 });
+gsap.set("#endp", { clipPath: "circle(0px at 540px 760px)" });
+gsap.set("#lg", { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
+gsap.set(["#e-name", "#e-l1", "#e-l2"], { opacity: 0, y: 30 });
+gsap.set("#ering", { opacity: 0 });
+gsap.set("#r-car", { x: 0 });
+
+const tl = gsap.timeline({ paused: true });
+
+// background always moving
+tl.fromTo("#sw1", { x: -200, rotation: 24 }, { x: 800, rotation: 24, duration: 15, ease: "none" }, 0);
+tl.fromTo("#sw2", { x: -500, rotation: 24 }, { x: 600, rotation: 24, duration: 15, ease: "none" }, 0);
+tl.fromTo("#blueglow", { scale: 0.92, opacity: 0.8 }, { scale: 1.08, opacity: 1, duration: 3.5, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0);
+tl.fromTo("#wb1", { x: 0, y: 0 }, { x: 160, y: 120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#wb2", { x: 0, y: 0 }, { x: -200, y: -140, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#wb3", { x: 0, y: 0 }, { x: 180, y: -120, duration: 15, ease: "sine.inOut" }, 0);
+
+// titles readable at t=0
+tl.fromTo("#brand", { y: -16, scale: 0.97 }, { y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+tl.fromTo("#t-1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.06);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#t-2 span", { backgroundPosition: "0% 50%" }, { backgroundPosition: "200% 50%", duration: 7.5, repeat: 1, ease: "none" }, 0);
+tl.fromTo("#tblock", { scale: 1 }, { scale: 0.7, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 1.6);
+
+// phone float + sheen
+tl.fromTo("#phone", { y: -8 }, { y: 8, duration: 2.4, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0);
+tl.fromTo("#glare", { x: -500 }, { x: 1300, duration: 1.6, repeat: 3, repeatDelay: 2.2, ease: "power1.inOut", immediateRender: false }, 0.2);
+tl.fromTo("#rs1", { x: -400 }, { x: 1300, duration: 2.2, repeat: 3, repeatDelay: 1.6, ease: "power1.inOut", immediateRender: false }, 0.4);
+
+// camera
+const camTy = (s, fy, sy) => sy - 1000 - s * (fy - 1000);
+const cam = (t, d, s, fy, sy, ry, rx, rz, ease, first) => tl.fromTo("#cam", first.from, { x: 0, y: camTy(s, fy, sy), scale: s, rotationY: ry, rotationX: rx, rotationZ: rz, duration: d, ease: ease, immediateRender: false }, t);
+const camFrom = (s, fy, sy, ry, rx, rz) => ({ x: 0, y: camTy(s, fy, sy), scale: s, rotationY: ry, rotationX: rx, rotationZ: rz });
+let prev = camFrom(2.15, 836, 930, 7, -5, 0);
+const camTo = (t, d, s, fy, sy, ry, rx, rz, ease) => {
+  tl.fromTo("#cam", prev, { x: 0, y: camTy(s, fy, sy), scale: s, rotationY: ry, rotationX: rx, rotationZ: rz, duration: d, ease: ease, immediateRender: false }, t);
+  prev = camFrom(s, fy, sy, ry, rx, rz);
+};
+gsap.set("#cam", prev);
+camTo(0, 0.9, 2.45, 836, 930, 3, -3, 0, "power1.out");
+camTo(0.9, 1.5, 1.12, 891, 889, -8, 5, 0, "power2.inOut");
+camTo(2.4, 2.8, 1.3, 837, 900, 9, -4, -1.5, "sine.inOut");
+camTo(5.2, 1.2, 1.1, 941, 930, 4, 3, 0, "power2.inOut");
+camTo(6.4, 2.9, 1.0, 894, 880, -9, 4, 1.5, "sine.inOut");
+camTo(9.3, 1.3, 1.85, 956, 960, 4, 0, 0, "power3.inOut");
+camTo(10.6, 2.7, 2.0, 956, 960, -3, 1, 0, "sine.inOut");
+
+// island helpers
+let cur = { w: 280, h: 82, r: 41 };
+const morph = (t, w, h, r, d) => {
+  d = d || 0.8;
+  tl.fromTo("#island", { width: cur.w }, { width: w, duration: d, ease: "back.out(1.4)", immediateRender: false }, t);
+  tl.fromTo("#island", { height: cur.h }, { height: h, duration: d, ease: "back.out(2)", immediateRender: false }, t);
+  tl.fromTo("#island", { borderRadius: cur.r }, { borderRadius: r, duration: d, ease: "power3.out", immediateRender: false }, t);
+  cur = { w: w, h: h, r: r };
+};
+const swap = (oldId, newId, t) => {
+  tl.fromTo(oldId, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power1.in", immediateRender: false }, t);
+  tl.set(oldId, { display: "none" }, t + 0.12);
+  tl.set(newId, { display: "block" }, t + 0.1);
+};
+const reveal = (sel, t, st) => tl.fromTo(sel, { opacity: 0, y: 16, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: st || 0.06, immediateRender: false }, t);
+const bump = (sel, t) => tl.fromTo(sel, { scale: 1.18 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, t);
+const wave = (bars, start, span, mid) => bars.forEach(b => {
+  const dur = 0.22 + rnd() * 0.25, lo = 0.2 + rnd() * 0.25;
+  tl.fromTo(b, { scaleY: lo }, { scaleY: 1, duration: dur, repeat: Math.max(1, Math.round(span / dur) - 1), yoyo: true, ease: "sine.inOut" }, start + rnd() * 0.2);
+});
+
+// frame-0 jelly pulse on the pill
+tl.fromTo("#island", { width: 312, height: 70 }, { width: 280, height: 82, duration: 0.8, ease: "back.out(3)" }, 0);
+tl.fromTo("#lens", { scale: 0.8 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0);
+
+// MOMENT 1: incoming call 0.9
+morph(0.9, 840, 190, 64, 0.8);
+swap("#st-idle", "#st-call", 0.9);
+reveal(".rv-call", 1.05, 0.07);
+tl.fromTo("#c-ring1", { opacity: 0.6, scale: 1 }, { opacity: 0, scale: 1.6, duration: 0.8, ease: "power1.out", immediateRender: false }, 1.5);
+tl.fromTo("#c-ring2", { opacity: 0.6, scale: 1 }, { opacity: 0, scale: 1.6, duration: 0.7, ease: "power1.out", immediateRender: false }, 1.85);
+tl.fromTo("#glowring", { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.55, duration: 0.4, repeat: 1, ease: "power1.out", immediateRender: false }, 1.5);
+// tap on green 2.35
+tl.fromTo("#touch", { opacity: 0, y: 70, scale: 1.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, 2.05);
+tl.fromTo("#touch", { scale: 1 }, { scale: 0.75, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 2.35);
+tl.fromTo("#b-acc-i", { scale: 1 }, { scale: 0.86, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.in" }, 2.35);
+tl.fromTo("#ripple", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.4, duration: 0.5, ease: "power2.out", immediateRender: false }, 2.35);
+tl.fromTo("#touch", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 2.5);
+// timer 2.55
+swap("#st-call", "#st-timer", 2.55);
+morph(2.55, 520, 82, 41, 0.75);
+reveal(".rv-timer", 2.7, 0.07);
+wave(waveBars, 2.7, 2.7);
+tl.set("#t-time", { textContent: "00:02" }, 3.55); bump("#t-time", 3.55);
+tl.set("#t-time", { textContent: "00:03" }, 4.55); bump("#t-time", 4.55);
+
+// MOMENT 2: music 5.35
+swap("#st-timer", "#st-music", 5.35);
+morph(5.35, 840, 290, 68, 0.85);
+reveal(".rv-music", 5.5, 0.07);
+wave(eqBars, 5.55, 2.2);
+tl.fromTo("#m-fill", { width: "38%" }, { width: "46%", duration: 2.2, ease: "none" }, 5.6);
+tl.set("#m-el", { textContent: "1:25" }, 6.5); tl.set("#m-el", { textContent: "1:26" }, 7.5);
+
+// MOMENT 3: ride 7.75
+swap("#st-music", "#st-ride", 7.75);
+morph(7.75, 840, 196, 64, 0.8);
+reveal(".rv-ride", 7.9, 0.06);
+tl.fromTo("#r-carw", { x: 0 }, { x: 684, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 8.2);
+tl.fromTo("#r-fill", { width: 0 }, { width: 714, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 8.2);
+tl.fromTo("#r-car", { y: 0 }, { y: -2, duration: 0.15, repeat: 9, yoyo: true, ease: "sine.inOut", immediateRender: false }, 8.2);
+tl.set("#r-tt", { textContent: "Uber · arriving in 1 min" }, 9.0);
+bump("#r-t", 9.0);
+tl.fromTo("#r-end", { scale: 1 }, { scale: 1.35, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 9.8);
+
+// MOMENT 4: Face ID 9.7
+swap("#st-ride", "#st-face", 9.7);
+morph(9.7, 320, 320, 96, 0.85);
+tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.45, duration: 0.6, ease: "power2.out", immediateRender: false }, 9.7);
+reveal("#f-lab", 9.9, 0.1);
+tl.fromTo("#f-glyph", { opacity: 0, y: 16, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, 9.95);
+document.querySelectorAll(".fg").forEach((p, i) => {
+  tl.fromTo(p, { strokeDashoffset: +p.dataset.len }, { strokeDashoffset: 0, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 10.35 + i * 0.1);
+});
+tl.fromTo("#f-glyph", { scale: 1 }, { scale: 1.07, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 11.05);
+// Done 11.4
+tl.fromTo("#f-glyph", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 11.35);
+tl.set("#f-lab", { display: "none" }, 11.4);
+tl.set("#f-done", { display: "block" }, 11.4);
+tl.fromTo("#f-ok", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.5)", immediateRender: false }, 11.4);
+tl.fromTo("#f-okp", { strokeDashoffset: okL }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, 11.55);
+tl.fromTo("#f-done", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 11.55);
+tl.fromTo("#f-ring", { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 2.1, duration: 0.8, ease: "power2.out", immediateRender: false }, 11.4);
+tl.fromTo("#island", { boxShadow: "inset 0 1.5px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 24px 60px rgba(0,0,0,.55), 0 0 0 0 rgba(34,197,94,0)" },
+  { boxShadow: "inset 0 1.5px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 24px 60px rgba(0,0,0,.55), 0 0 90px 8px rgba(34,197,94,.55)", duration: 0.6, ease: "power2.out", immediateRender: false }, 11.4);
+tl.fromTo("#island", { scale: 1 }, { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 11.4);
+
+// source chip
+tl.fromTo("#chip", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, 10.6);
+tl.fromTo("#chip span", { y: 0 }, { y: -6, duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 11.2);
+
+// END CARD 13.2
+tl.fromTo("#endp", { clipPath: "circle(0px at 540px 760px)" }, { clipPath: "circle(1700px at 540px 760px)", duration: 0.8, ease: "power3.inOut", immediateRender: false }, 13.2);
+tl.fromTo("#lg", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.5)", immediateRender: false }, 13.5);
+tl.fromTo("#ering", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, 13.6);
+tl.fromTo("#ering", { rotation: 0 }, { rotation: 140, duration: 1.8, ease: "none", immediateRender: false }, 13.2);
+tl.fromTo(["#e-name", "#e-l1", "#e-l2"], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: 0.12, immediateRender: false }, 13.7);
+tl.fromTo("#lgwrap", { y: -10 }, { y: 10, duration: 0.9, repeat: 1, yoyo: true, ease: "sine.inOut" }, 13.2);
+tl.fromTo("#eg1", { x: 0, y: 0 }, { x: 140, y: 90, duration: 1.8, ease: "sine.inOut" }, 13.2);
+tl.fromTo("#eg2", { x: 0, y: 0 }, { x: -140, y: -80, duration: 1.8, ease: "sine.inOut" }, 13.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

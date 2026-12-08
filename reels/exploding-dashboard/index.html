@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0a1f; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#stageclip { position: absolute; inset: 0; z-index: 2; }
+#titleclip { position: absolute; inset: 0; z-index: 3; }
+#ctaclip { position: absolute; inset: 0; z-index: 4; }
+
+/* ---------- background ---------- */
+#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #0d0a1f 0%, #140b31 45%, #2b0f4f 52%, #0d0a1f 56%, #0d0a1f 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+#b1 { width: 640px; height: 640px; left: -260px; top: 160px; background: #ff3ea5; opacity: .22; }
+#b2 { width: 620px; height: 620px; right: -260px; top: 520px; background: #22d3ee; opacity: .18; }
+#b3 { width: 560px; height: 560px; left: 240px; top: 1180px; background: #8b5cf6; opacity: .26; }
+.star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.pt { position: absolute; border-radius: 50%; }
+#fw { position: absolute; left: 0; top: 1000px; width: 1080px; height: 920px; perspective: 1000px; perspective-origin: 50% 0%; overflow: hidden; }
+#fl { position: absolute; left: -660px; top: 0; width: 2400px; height: 780px;
+  background-color: rgba(60, 16, 110, .35);
+  background-image: linear-gradient(rgba(255,62,165,.9) 2px, transparent 2px), linear-gradient(90deg, rgba(34,211,238,.75) 2px, transparent 2px);
+  background-size: 60px 60px; }
+#hzfade { position: absolute; left: 0; top: 1000px; width: 1080px; height: 240px; background: linear-gradient(180deg, #0d0a1f 0%, rgba(13,10,31,.85) 35%, rgba(13,10,31,0) 100%); }
+#hz { position: absolute; left: 0; top: 998px; width: 1080px; height: 4px; background: #ff3ea5; box-shadow: 0 0 30px 6px rgba(255,62,165,.7); }
+
+/* ---------- titles ---------- */
+#handle { position: absolute; top: 232px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(34,211,238,.12); color: #22d3ee; font: 600 30px "Pop"; border: 2px solid rgba(34,211,238,.5); }
+#t1 { position: absolute; top: 296px; left: 0; right: 0; text-align: center; font: 800 128px/1.05 "Pop"; letter-spacing: -3px; color: #fff; text-shadow: 0 0 30px rgba(34,211,238,.45); }
+#t2 { position: absolute; top: 418px; left: 0; right: 0; text-align: center; font: 800 128px/1.05 "Pop"; letter-spacing: -3px; }
+#t2 span { display: inline-block; background: linear-gradient(90deg, #ff3ea5, #8b5cf6, #ff3ea5); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t3 { position: absolute; top: 566px; left: 0; right: 0; text-align: center; }
+#t3 span { display: inline-block; padding: 4px 38px; border-radius: 999px; background: #ff3ea5; color: #0d0a1f; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #9d1c63, 0 0 30px rgba(255,62,165,.55); }
+
+/* ---------- 3D stage ---------- */
+#showcase { position: absolute; left: 0; top: 570px; width: 1080px; height: 1000px; perspective: 2200px; perspective-origin: 50% 50%; }
+#cam, #tilt, #spin { position: absolute; transform-style: preserve-3d; }
+#cam { left: 90px; top: 110px; width: 900px; height: 780px; }
+#tilt, #spin { left: 0; top: 0; width: 900px; height: 780px; }
+.grp { position: absolute; left: 0; top: 0; width: 900px; height: 780px; transform-style: preserve-3d; }
+.panel, .slab, .sh { position: absolute; border-radius: 22px; }
+.sh { background: #000; filter: blur(16px); }
+.slab { background: var(--sl); }
+.panel { border: 2px solid var(--c); background: #1a1340; box-shadow: 0 0 22px var(--g), inset 0 0 22px var(--g2); overflow: hidden; }
+.panel::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(115deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,0) 38%); pointer-events: none; }
+.mag { --c: #ff3ea5; --g: rgba(255,62,165,.55); --g2: rgba(255,62,165,.14); --sl: #7a1a52; }
+.cya { --c: #22d3ee; --g: rgba(34,211,238,.5); --g2: rgba(34,211,238,.12); --sl: #0e5a6b; }
+.vio { --c: #a78bfa; --g: rgba(167,139,250,.5); --g2: rgba(167,139,250,.14); --sl: #3d2d85; }
+.r-base { left: 0; top: 0; width: 900px; height: 780px; border-radius: 30px; }
+.r-side { left: 18px; top: 18px; width: 160px; height: 744px; }
+.r-head { left: 198px; top: 18px; width: 684px; height: 80px; }
+.r-t1 { left: 198px; top: 116px; width: 217px; height: 150px; }
+.r-t2 { left: 431px; top: 116px; width: 217px; height: 150px; }
+.r-t3 { left: 664px; top: 116px; width: 218px; height: 150px; }
+.r-line { left: 198px; top: 284px; width: 684px; height: 250px; }
+.r-bar { left: 198px; top: 552px; width: 684px; height: 210px; }
+#p-base { background: linear-gradient(160deg, #271c5e, #150e33);
+  background-image: linear-gradient(rgba(139,92,246,.14) 2px, transparent 2px), linear-gradient(90deg, rgba(139,92,246,.14) 2px, transparent 2px), linear-gradient(160deg, #271c5e, #150e33);
+  background-size: 45px 45px, 45px 45px, 100% 100%; }
+
+/* dashboard content */
+.logo { position: absolute; left: 14px; top: 22px; display: flex; align-items: center; gap: 10px; }
+.logo i { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #ff3ea5, #8b5cf6); }
+.logo b { font: 800 27px "Pop"; color: #fff; }
+.nav { position: absolute; left: 10px; right: 10px; top: 92px; list-style: none; }
+.nav li { display: flex; align-items: center; gap: 10px; height: 52px; margin-bottom: 8px; padding: 0 10px; border-radius: 12px; font: 600 18px "Pop"; color: #cfc9ee; }
+.nav li.on { background: rgba(255,62,165,.24); color: #fff; }
+.nav s { display: block; width: 22px; height: 22px; border-radius: 6px; background: #22d3ee; opacity: .85; }
+.nav li.on s { background: #ff3ea5; opacity: 1; }
+.pro { position: absolute; left: 14px; right: 14px; bottom: 20px; height: 64px; border-radius: 14px; background: rgba(34,211,238,.14); border: 2px solid rgba(34,211,238,.4); display: grid; place-items: center; font: 600 18px "Pop"; color: #22d3ee; }
+.h-title { position: absolute; left: 26px; top: 0; height: 100%; display: flex; align-items: center; font: 800 32px "Pop"; color: #fff; }
+.h-search { position: absolute; right: 94px; top: 16px; width: 200px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.09); display: flex; align-items: center; padding-left: 18px; font: 400 18px "Pop"; color: #cfc9ee; }
+.h-av { position: absolute; right: 22px; top: 14px; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #8b5cf6); border: 3px solid #fff; }
+.lab { position: absolute; left: 20px; top: 16px; font: 600 20px "Pop"; color: #cfc9ee; }
+.val { position: absolute; left: 20px; top: 48px; font: 800 52px/1.1 "Pop"; color: #fff; letter-spacing: -1px; }
+.dl { position: absolute; left: 20px; top: 112px; font: 600 20px "Pop"; color: #34d399; }
+.ct { position: absolute; left: 24px; top: 16px; font: 700 24px "Pop"; color: #fff; }
+.cs { position: absolute; left: 24px; top: 46px; font: 400 18px "Pop"; color: #cfc9ee; }
+.live { position: absolute; right: 24px; top: 16px; height: 36px; padding: 0 16px; border-radius: 18px; background: rgba(255,62,165,.2); border: 2px solid #ff3ea5; display: flex; align-items: center; gap: 8px; font: 600 18px "Mono"; color: #fff; opacity: 0; }
+.live i { width: 12px; height: 12px; border-radius: 50%; background: #ff3ea5; }
+#lsvg { position: absolute; left: 22px; top: 76px; width: 640px; height: 160px; overflow: visible; }
+.pfx { position: absolute; left: -2px; top: -2px; right: -2px; bottom: -2px; border-radius: 22px; border: 3px solid #ffffff; box-shadow: 0 0 40px 8px rgba(34,211,238,.9), inset 0 0 30px rgba(34,211,238,.45); opacity: 0; }
+.bars { position: absolute; left: 24px; top: 66px; width: 636px; height: 124px; display: flex; align-items: flex-end; gap: 12px; }
+.bars b { display: block; width: 34px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #ff3ea5, #8b5cf6); }
+
+/* labels (billboards) */
+.lbl { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.bb { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.lc { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.adot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 3px solid #0d0a1f; box-shadow: 0 0 14px var(--c); }
+.lead { position: absolute; top: -1px; height: 3px; width: 40px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.pill { position: absolute; top: -28px; height: 56px; padding: 0 24px; display: flex; align-items: center; gap: 10px; font: 600 30px "Pop"; color: #fff; background: rgba(13,10,31,.94); border: 2px solid var(--c); border-radius: 999px; box-shadow: 0 0 18px var(--g); white-space: nowrap; }
+.pill u { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.R .lead { left: 0; } .R .pill { left: 40px; }
+.L .lead { left: -40px; } .L .pill { right: 40px; }
+
+/* CTA */
+#cta { position: absolute; top: 1570px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 42px; border-radius: 999px; background: #22d3ee; color: #0d0a1f; font: 600 38px "Pop"; box-shadow: 0 0 40px rgba(34,211,238,.6); }
+#cta b { font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="21" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="23" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="25" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="26" data-volume="0.3"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div id="stars"></div>
+    <div id="fw"><div id="fl"></div></div>
+    <div id="hzfade"></div>
+    <div id="hz"></div>
+    <div id="pts"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="showcase">
+      <div id="cam"><div id="tilt"><div id="spin">
+
+        <!-- shadows cast on the base plate -->
+        <div class="grp" id="g-shadows">
+          <div class="sh r-side" id="sh-side"></div>
+          <div class="sh r-head" id="sh-head"></div>
+          <div class="sh r-t1" id="sh-t1"></div>
+          <div class="sh r-t2" id="sh-t2"></div>
+          <div class="sh r-t3" id="sh-t3"></div>
+          <div class="sh r-line" id="sh-line"></div>
+          <div class="sh r-bar" id="sh-bar"></div>
+        </div>
+
+        <!-- base plate -->
+        <div class="grp mag" id="g-base">
+          <div class="slab r-base"></div>
+          <div class="panel r-base" id="p-base"></div>
+          <div class="lbl R" style="left:450px;top:780px">
+            <div class="bb bbZ"><div class="bb bbX"><div class="bb bbY"><div class="bb bbS"><div class="lc"><i class="adot"></i><i class="lead"></i><span class="pill"><u></u>Base</span></div></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- sidebar -->
+        <div class="grp cya" id="g-side">
+          <div class="slab r-side"></div>
+          <div class="panel r-side">
+            <div class="logo"><i></i><b>Nova</b></div>
+            <ul class="nav">
+              <li class="on"><s></s>Overview</li>
+              <li><s></s>Sales</li>
+              <li><s style="background:#a78bfa"></s>Users</li>
+              <li><s></s>Reports</li>
+              <li><s style="background:#a78bfa"></s>Settings</li>
+            </ul>
+            <div class="pro">Pro plan</div>
+          </div>
+          <div class="lbl L" style="left:18px;top:390px">
+            <div class="bb bbZ"><div class="bb bbX"><div class="bb bbY"><div class="bb bbS"><div class="lc"><i class="adot"></i><i class="lead"></i><span class="pill"><u></u>Sidebar</span></div></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- header -->
+        <div class="grp mag" id="g-head">
+          <div class="slab r-head"></div>
+          <div class="panel r-head">
+            <div class="h-title">Overview</div>
+            <div class="h-search">Search…</div>
+            <div class="h-av"></div>
+          </div>
+          <div class="lbl L" style="left:198px;top:58px">
+            <div class="bb bbZ"><div class="bb bbX"><div class="bb bbY"><div class="bb bbS"><div class="lc"><i class="adot"></i><i class="lead"></i><span class="pill"><u></u>Header</span></div></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- stat tiles -->
+        <div class="grp mag" id="g-t1">
+          <div class="slab r-t1"></div>
+          <div class="panel r-t1"><div class="lab">Revenue</div><div class="val" id="v1">$38.6k</div><div class="dl">▲ 12.4%</div></div>
+        </div>
+        <div class="grp cya" id="g-t2">
+          <div class="slab r-t2"></div>
+          <div class="panel r-t2"><div class="lab">Users</div><div class="val" id="v2">9.9k</div><div class="dl">▲ 8.1%</div></div>
+        </div>
+        <div class="grp vio" id="g-t3">
+          <div class="slab r-t3"></div>
+          <div class="panel r-t3"><div class="lab">Orders</div><div class="val" id="v3">2,278</div><div class="dl">▲ 5.6%</div></div>
+          <div class="lbl R" style="left:882px;top:191px">
+            <div class="bb bbZ"><div class="bb bbX"><div class="bb bbY"><div class="bb bbS"><div class="lc"><i class="adot"></i><i class="lead"></i><span class="pill"><u></u>Stats</span></div></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- charts -->
+        <div class="grp cya" id="g-line">
+          <div class="slab r-line"></div>
+          <div class="panel r-line">
+            <div class="ct">Revenue</div><div class="cs">Last 30 days</div>
+            <div class="live" id="live"><i id="livedot"></i>LIVE</div>
+            <svg id="lsvg" viewBox="0 0 640 160">
+              <defs>
+                <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+                <clipPath id="cl"><rect id="clr" x="0" y="-20" width="0" height="200"/></clipPath>
+              </defs>
+              <path d="M0 40 H640 M0 80 H640 M0 120 H640" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+              <g clip-path="url(#cl)"><path d="M0 128 C8.2 125.3 32.8 113.2 49.2 112 C65.6 110.8 82.1 124.3 98.5 121 C114.9 117.7 131.3 95.3 147.7 92 C164.1 88.7 180.5 104.0 196.9 101 C213.3 98.0 229.8 76.8 246.2 74 C262.6 71.2 279.0 86.7 295.4 84 C311.8 81.3 328.2 60.7 344.6 58 C361.0 55.3 377.4 70.7 393.8 68 C410.2 65.3 426.7 45.0 443.1 42 C459.5 39.0 475.9 52.3 492.3 50 C508.7 47.7 525.1 30.3 541.5 28 C557.9 25.7 574.4 37.7 590.8 36 C607.2 34.3 631.8 21.0 640 18 L640 160 L0 160 Z" fill="url(#ag)"/></g>
+              <path id="lpath" d="M0 128 C8.2 125.3 32.8 113.2 49.2 112 C65.6 110.8 82.1 124.3 98.5 121 C114.9 117.7 131.3 95.3 147.7 92 C164.1 88.7 180.5 104.0 196.9 101 C213.3 98.0 229.8 76.8 246.2 74 C262.6 71.2 279.0 86.7 295.4 84 C311.8 81.3 328.2 60.7 344.6 58 C361.0 55.3 377.4 70.7 393.8 68 C410.2 65.3 426.7 45.0 443.1 42 C459.5 39.0 475.9 52.3 492.3 50 C508.7 47.7 525.1 30.3 541.5 28 C557.9 25.7 574.4 37.7 590.8 36 C607.2 34.3 631.8 21.0 640 18" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px #22d3ee)"/>
+              <circle class="ring" id="ring1" cx="640" cy="18" r="9" fill="none" stroke="#ff3ea5" stroke-width="3"/>
+              <circle class="ring" id="ring2" cx="640" cy="18" r="9" fill="none" stroke="#22d3ee" stroke-width="3"/>
+              <circle id="head" cx="0" cy="128" r="9" fill="#fff" stroke="#22d3ee" stroke-width="4" style="filter: drop-shadow(0 0 8px #22d3ee)"/>
+            </svg>
+            <div class="pfx" id="pfx"></div>
+          </div>
+          <div class="lbl R" style="left:540px;top:534px">
+            <div class="bb bbZ"><div class="bb bbX"><div class="bb bbY"><div class="bb bbS"><div class="lc"><i class="adot"></i><i class="lead"></i><span class="pill"><u></u>Charts</span></div></div></div></div></div>
+          </div>
+        </div>
+        <div class="grp mag" id="g-bar">
+          <div class="slab r-bar"></div>
+          <div class="panel r-bar">
+            <div class="ct">Orders</div><div class="cs">This week</div>
+            <div class="bars" id="bars"></div>
+          </div>
+        </div>
+
+      </div></div></div>
+    </div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="handle"><span>@codebrew.ui</span></div>
+    <div id="t1">Exploding</div>
+    <div id="t2"><span>Dashboard</span></div>
+    <div id="t3"><span>3D</span></div>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="3" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="20" data-volume="0.9"></audio>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+// deterministic PRNG
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+// ---- build stars, particles, bars ----
+const starsEl = document.getElementById("stars");
+const starList = [];
+for (let i = 0; i < 34; i++) {
+  const s = document.createElement("div"); s.className = "star";
+  const sz = 2 + Math.floor(rnd() * 3);
+  s.style.cssText = "left:" + Math.floor(rnd() * 1070) + "px;top:" + Math.floor(rnd() * 960) + "px;width:" + sz + "px;height:" + sz + "px;";
+  starsEl.appendChild(s); starList.push({ el: s, d: 0.7 + rnd() * 1.1, at: rnd() * 1.5 });
+}
+const ptsEl = document.getElementById("pts");
+const ptList = [];
+const ptCols = ["#ff3ea5", "#22d3ee", "#8b5cf6"];
+for (let i = 0; i < 22; i++) {
+  const p = document.createElement("div"); p.className = "pt";
+  const sz = 5 + Math.floor(rnd() * 8);
+  p.style.cssText = "left:" + Math.floor(rnd() * 1060) + "px;top:" + (900 + Math.floor(rnd() * 1000)) + "px;width:" + sz + "px;height:" + sz + "px;background:" + ptCols[i % 3] + ";opacity:" + (0.25 + rnd() * 0.4).toFixed(2) + ";";
+  ptsEl.appendChild(p); ptList.push({ el: p, dy: 500 + rnd() * 700, dx: rnd() * 80 - 40 });
+}
+const barH = [48, 62, 40, 78, 66, 92, 58, 84, 100, 70, 88, 112, 76, 96];
+const barsEl = document.getElementById("bars");
+const barEls = barH.map((h) => { const b = document.createElement("b"); b.style.height = h + "px"; barsEl.appendChild(b); return b; });
+
+// ---- line chart helpers ----
+const lpath = document.getElementById("lpath");
+const LEN = lpath.getTotalLength();
+lpath.style.strokeDasharray = LEN + " " + LEN;
+const clr = document.getElementById("clr");
+const head = document.getElementById("head");
+const lp = { v: 0 };
+function setLine(v) {
+  lpath.style.strokeDashoffset = String(LEN * (1 - v));
+  const pt = lpath.getPointAtLength(LEN * v);
+  clr.setAttribute("width", String(pt.x));
+  head.setAttribute("cx", String(pt.x)); head.setAttribute("cy", String(pt.y));
+}
+setLine(0);
+
+// ---- stat counters ----
+const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const cu = { p: 0 };
+function setStats(p) {
+  document.getElementById("v1").textContent = "$" + (38.6 + (48.2 - 38.6) * p).toFixed(1) + "k";
+  document.getElementById("v2").textContent = (9.9 + (12.4 - 9.9) * p).toFixed(1) + "k";
+  document.getElementById("v3").textContent = fmtInt(2278 + (2847 - 2278) * p);
+}
+
+// ---- initial states ----
+gsap.set("#fl", { rotationX: 70, transformOrigin: "50% 0%" });
+gsap.set(".slab", { z: -8 });
+gsap.set(".bbS", { scale: 1 / 0.68 });
+gsap.set(".lc", { opacity: 0 });
+gsap.set(".sh", { opacity: 0 });
+gsap.set("#g-shadows", { z: 1 });
+const FZ = { side: 3, t1: 5, t2: 5, t3: 5, line: 7, bar: 7, head: 9 };
+gsap.set("#g-side", { z: FZ.side });
+gsap.set("#g-t1,#g-t2,#g-t3", { z: FZ.t1 });
+gsap.set("#g-line,#g-bar", { z: FZ.line });
+gsap.set("#g-head", { z: FZ.head });
+gsap.set(".ring", { svgOrigin: "640 18", opacity: 0 });
+gsap.set("#head", { svgOrigin: "640 18", opacity: 0 });
+gsap.set("#cta", { opacity: 0 });
+
+const tl = gsap.timeline({ paused: true });
+
+// ================= BACKGROUND (always moving) =================
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 200, y: 160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -180, y: -200, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0, y: 0 }, { x: 160, y: -120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#fl", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 1200px", duration: 15, ease: "none" }, 0);
+tl.fromTo("#hz", { opacity: 0.75 }, { opacity: 1, duration: 1.2, repeat: 12, yoyo: true, ease: "sine.inOut" }, 0);
+starList.forEach((s) => {
+  tl.fromTo(s.el, { opacity: 0.15 }, { opacity: 1, duration: s.d, repeat: Math.ceil(15 / s.d), yoyo: true, ease: "sine.inOut" }, s.at);
+});
+ptList.forEach((p) => {
+  tl.fromTo(p.el, { y: 0, x: 0 }, { y: -p.dy, x: p.dx, duration: 15, ease: "none" }, 0);
+});
+
+// ================= TITLES (readable at frame 0) =================
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+tl.fromTo("#t1", { y: 36, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t2", { y: 44, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.06);
+tl.fromTo("#t3", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.16);
+tl.fromTo("#t2 span", { backgroundPosition: "0% 0%" }, { backgroundPosition: "100% 0%", duration: 15, ease: "none" }, 0);
+tl.fromTo("#t3 span", { scale: 1 }, { scale: 1.06, duration: 0.7, repeat: 19, yoyo: true, ease: "sine.inOut" }, 1.0);
+
+// ================= CAMERA (cam + mirrored billboards) =================
+const herm = (k) => (p) => k * p + (3 - 2 * k) * p * p + (k - 2) * p * p * p;
+function camT(prop, el, bb, f, t, at, dur, ease, first) {
+  tl.fromTo(el, { [prop]: f }, { [prop]: t, duration: dur, ease: ease, immediateRender: !!first }, at);
+  tl.fromTo(bb, { [prop]: -f }, { [prop]: -t, duration: dur, ease: ease, immediateRender: !!first }, at);
+}
+// small camera drift for the whole 15 s
+camT("rotationY", "#cam", ".bbY", -4, 4, 0, 15, "none", true);
+// spin (rotationZ): flat -> iso, slow orbit, then one full whip back to front
+camT("rotationZ", "#spin", ".bbZ", 0, -35, 1.5, 1.5, "power3.inOut", true);
+camT("rotationZ", "#spin", ".bbZ", -35, -68, 3.0, 5.2, "none", false);
+camT("rotationZ", "#spin", ".bbZ", -68, -360, 8.2, 1.5, herm(0.0326), false);
+// tilt (rotationX)
+camT("rotationX", "#tilt", ".bbX", 0, 55, 1.5, 1.5, "power3.inOut", true);
+camT("rotationX", "#tilt", ".bbX", 55, 48, 3.0, 5.4, "none", false);
+camT("rotationX", "#tilt", ".bbX", 48, 0, 8.4, 1.4, "power3.inOut", false);
+// entrance, scale + y
+tl.fromTo("#cam", { scale: 0.86, scaleZ: 0.86, y: 90 }, { scale: 1, scaleZ: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0.2);
+tl.fromTo("#cam", { scale: 1, scaleZ: 1, y: 0 }, { scale: 0.68, scaleZ: 0.68, y: 30, duration: 1.5, ease: "power3.inOut", immediateRender: false }, 1.5);
+tl.fromTo("#cam", { scale: 0.68, scaleZ: 0.68, y: 30 }, { scale: 1, scaleZ: 1, y: 0, duration: 1.4, ease: "power3.inOut", immediateRender: false }, 8.4);
+tl.fromTo("#cam", { scale: 1, scaleZ: 1 }, { scale: 1.025, scaleZ: 1.025, duration: 0.5, repeat: 7, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.0);
+
+// ================= DASHBOARD ENTRANCE (flat, 0.2 - 1.5 s) =================
+function gin(id, at) {
+  tl.fromTo("#" + id + " .panel, #" + id + " .slab", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at);
+}
+gin("g-base", 0.2); gin("g-side", 0.45); gin("g-head", 0.55);
+gin("g-t1", 0.65); gin("g-t2", 0.72); gin("g-t3", 0.79);
+gin("g-line", 0.9); gin("g-bar", 1.0);
+// bars grow
+barEls.forEach((b, i) => {
+  tl.fromTo(b, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, 1.0 + i * 0.03);
+});
+// line starts to draw (stream)
+tl.fromTo("#head", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 0.9);
+tl.fromTo(lp, { v: 0 }, { v: 0.56, duration: 1.0, ease: "power2.out", onUpdate: () => setLine(lp.v) }, 0.9);
+
+// ================= EXPLODE (3 - 6 s) =================
+function rise(id, z, at, dur) {
+  tl.fromTo("#" + id, { z: FZ[id.replace("g-", "")] }, { z: z, duration: dur, ease: "back.out(1.4)", immediateRender: false }, at);
+}
+rise("g-side", 60, 3.0, 0.9);
+rise("g-t1", 140, 3.15, 0.95); rise("g-t2", 140, 3.27, 0.95); rise("g-t3", 140, 3.39, 0.95);
+rise("g-line", 220, 3.5, 1.0); rise("g-bar", 220, 3.6, 1.0);
+rise("g-head", 280, 3.75, 1.05);
+// shadows fall onto the base plate
+["side", "head", "t1", "t2", "t3", "line", "bar"].forEach((n, i) => {
+  tl.fromTo("#sh-" + n, { opacity: 0 }, { opacity: 0.7, duration: 0.9, ease: "power2.out", immediateRender: false }, 3.1 + i * 0.12);
+});
+// layers breathe while the stack orbits (4.8 - 7.9)
+const hold = { "g-side": 60, "g-t1": 140, "g-t2": 140, "g-t3": 140, "g-line": 220, "g-bar": 220, "g-head": 280 };
+Object.keys(hold).forEach((id, i) => {
+  const z0 = hold[id], amp = 14 + (i % 3) * 4, dur = 1.55;
+  tl.fromTo("#" + id, { z: z0 }, { z: z0 + amp * (i % 2 ? 1 : -1), duration: dur, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, 4.8);
+});
+
+// labels appear beside layers, leave before the snap
+const lblIn = [["#g-side .lc", 4.0], ["#g-base .lc", 4.2], ["#g-t3 .lc", 4.45], ["#g-line .lc", 4.7], ["#g-head .lc", 5.0]];
+lblIn.forEach(([sel, t]) => {
+  tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)", immediateRender: false }, t);
+  tl.fromTo(sel, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.85, duration: 0.3, ease: "power2.in", immediateRender: false }, 7.6);
+});
+
+// ================= ORBIT: count-up + chart draws (6 - 8 s) =================
+tl.fromTo(cu, { p: 0 }, { p: 1, duration: 2.0, ease: "power2.inOut", onUpdate: () => setStats(cu.p) }, 6.0);
+tl.fromTo(lp, { v: 0.56 }, { v: 1, duration: 2.0, ease: "power1.inOut", onUpdate: () => setLine(lp.v), immediateRender: false }, 6.0);
+barEls.forEach((b, i) => {
+  tl.fromTo(b, { scaleY: 1 }, { scaleY: 1.12 - (i % 3) * 0.1, duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 4.6 + i * 0.05);
+});
+
+// ================= SNAP BACK (8 - 10 s) =================
+const back = [["g-head", FZ.head, 8.0], ["g-line", FZ.line, 8.04], ["g-bar", FZ.line, 8.08], ["g-t1", FZ.t1, 8.12], ["g-t2", FZ.t2, 8.15], ["g-t3", FZ.t3, 8.18], ["g-side", FZ.side, 8.22]];
+back.forEach(([id, fz, at]) => {
+  const z0 = hold[id];
+  tl.fromTo("#" + id, { z: z0 }, { z: fz, duration: 0.5, ease: "power3.in", immediateRender: false }, at);
+  tl.fromTo("#" + id, { z: fz }, { z: fz + 26, duration: 0.12, ease: "power2.out", immediateRender: false }, at + 0.5);
+  tl.fromTo("#" + id, { z: fz + 26 }, { z: fz, duration: 0.4, ease: "bounce.out", immediateRender: false }, at + 0.62);
+});
+["side", "head", "t1", "t2", "t3", "line", "bar"].forEach((n, i) => {
+  tl.fromTo("#sh-" + n, { opacity: 0.7 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 8.2 + i * 0.03);
+});
+
+// ================= LIVE PULSE (10 - 11.5 s, keeps going) =================
+tl.fromTo("#live", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 9.9);
+tl.fromTo("#livedot", { opacity: 1 }, { opacity: 0.25, duration: 0.4, repeat: 11, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.0);
+tl.fromTo("#pfx", { opacity: 0 }, { opacity: 0.85, duration: 0.45, repeat: 7, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.0);
+tl.fromTo("#ring1", { scale: 1, opacity: 0.95 }, { scale: 4.8, opacity: 0, duration: 1.1, repeat: 4, repeatDelay: 0.2, ease: "power2.out", immediateRender: false }, 10.0);
+tl.fromTo("#ring2", { scale: 1, opacity: 0.95 }, { scale: 4.8, opacity: 0, duration: 1.1, repeat: 3, repeatDelay: 0.2, ease: "power2.out", immediateRender: false }, 10.55);
+tl.fromTo("#head", { scale: 1 }, { scale: 1.5, duration: 0.3, repeat: 15, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.0);
+barEls.forEach((b, i) => {
+  tl.fromTo(b, { scaleY: 1 }, { scaleY: 1.18, duration: 0.22, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.0 + i * 0.07);
+  tl.fromTo(b, { scaleY: 1 }, { scaleY: 1.18, duration: 0.22, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, 11.6 + i * 0.07);
+});
+
+// ================= CTA =================
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 11.8);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, 12.5);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ecfdf5; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#confclip { position: absolute; inset: 0; z-index: 2; }
+#stageclip { position: absolute; inset: 0; z-index: 3; }
+#titleclip { position: absolute; inset: 0; z-index: 4; }
+#curclip { position: absolute; inset: 0; z-index: 5; }
+#ctaclip { position: absolute; inset: 0; z-index: 6; }
+
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #ecfdf5 0%, #dcf8ec 50%, #cdf5e4 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+#b1 { width: 640px; height: 640px; left: -220px; top: 140px; background: #6ee7b7; }
+#b2 { width: 560px; height: 560px; right: -190px; top: 980px; background: #5eead4; }
+#b3 { width: 500px; height: 500px; left: 240px; top: 1480px; background: #a7f3d0; }
+.dots { position: absolute; left: 0; right: 0; top: -100px; height: 2020px; background-image: radial-gradient(rgba(5,150,105,.18) 2px, transparent 2px); background-size: 44px 44px; }
+.spark { position: absolute; width: 34px; height: 34px; }
+.spark path { fill: #10b981; }
+
+#handle { position: absolute; top: 228px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(255,255,255,.8); color: #065f46; font: 600 30px "Pop"; border: 2px solid rgba(16,185,129,.35); }
+#t-a { position: absolute; top: 298px; left: 0; right: 0; text-align: center; font: 800 112px/1.05 "Pop"; letter-spacing: -3px; color: #062a1f; }
+#t-b { position: absolute; top: 410px; left: 0; right: 0; text-align: center; font: 800 126px/1.1 "Pop"; letter-spacing: -4px;
+  background: linear-gradient(90deg, #047857, #0f766e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 556px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 6px 38px; border-radius: 999px; background: #10b981; color: #062a1f; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #047857; }
+
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2600px; perspective-origin: 540px 1100px; }
+#cam, #tilt, #ring, .slot, .holder, .flip { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+#cam { left: 540px; top: 1100px; }
+.holder { left: -210px; top: -310px; width: 420px; height: 620px; }
+.flip { left: 0; top: 0; width: 420px; height: 620px; }
+#floor { position: absolute; left: -560px; top: -560px; width: 1120px; height: 1120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(6,42,31,.32), rgba(6,42,31,.12) 55%, rgba(6,42,31,0) 100%); }
+
+.face { position: absolute; left: 0; top: 0; width: 420px; height: 620px; border-radius: 40px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.front { background: linear-gradient(165deg, #fbfffd 0%, #dff6ea 100%); box-shadow: 0 24px 50px rgba(6,42,31,.20), 0 0 0 3px rgba(16,185,129,.22); }
+.front.pro { box-shadow: 0 24px 50px rgba(6,42,31,.22), 0 0 0 6px #10b981; }
+.fx { position: absolute; inset: 0; border-radius: 40px; overflow: hidden; z-index: 0; }
+.shine { position: absolute; top: -20%; left: 0; width: 34%; height: 140%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)); }
+.body { position: absolute; inset: 0; padding: 36px; z-index: 1; }
+.name { font: 800 36px/1.1 "Pop"; color: #062a1f; }
+.price { margin-top: 14px; display: flex; align-items: flex-end; gap: 8px; color: #062a1f; }
+.price b { font: 800 100px/1 "Pop"; letter-spacing: -4px; }
+.price span { font: 600 30px/1 "Pop"; color: #2f5446; padding-bottom: 14px; }
+.sep { height: 3px; background: rgba(16,185,129,.3); margin: 18px 0 12px; border-radius: 2px; }
+.feat { display: flex; align-items: center; gap: 14px; height: 54px; font: 600 27px "Pop"; color: #0b3b2c; white-space: nowrap; }
+.feat svg { width: 30px; height: 30px; flex: none; }
+.btn { position: absolute; left: 36px; right: 36px; bottom: 36px; height: 78px; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 0 #064e3b; }
+.bgA { position: absolute; inset: 0; background: linear-gradient(90deg, #047857, #065f46); }
+.bgB { position: absolute; inset: 0; background: #10b981; opacity: 0; }
+.lab { position: absolute; inset: 0; display: grid; place-items: center; font: 800 32px "Pop"; color: #fff; }
+.done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; font: 800 32px "Pop"; color: #062a1f; opacity: 0; }
+.done svg { width: 34px; height: 34px; }
+
+#ribbon { position: absolute; top: -24px; left: 50%; padding: 8px 26px; border-radius: 999px; background: #10b981; color: #062a1f; font: 800 26px/1.3 "Pop"; box-shadow: 0 8px 0 #047857; white-space: nowrap; display: flex; align-items: center; gap: 10px; z-index: 5; }
+#ribbon svg { width: 26px; height: 26px; }
+
+.back { background: linear-gradient(160deg, #065f46 0%, #064e3b 60%, #022c22 100%); box-shadow: 0 24px 50px rgba(6,42,31,.25), 0 0 0 3px rgba(16,185,129,.25); }
+.pat { position: absolute; inset: 0; border-radius: 40px; overflow: hidden;
+  background: repeating-linear-gradient(45deg, rgba(167,243,208,.08) 0px, rgba(167,243,208,.08) 3px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 26px), radial-gradient(circle at 30% 18%, rgba(16,185,129,.35), rgba(16,185,129,0) 55%); }
+.emb { position: absolute; left: 135px; top: 235px; width: 150px; height: 150px; }
+.pcontent { position: absolute; inset: 0; padding: 40px 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.pc-title { font: 800 40px/1.1 "Pop"; color: #fff; }
+#tog { position: relative; width: 344px; height: 68px; border-radius: 999px; background: rgba(255,255,255,.14); border: 2px solid rgba(167,243,208,.4); }
+#knob { position: absolute; left: 5px; top: 5px; width: 162px; height: 54px; border-radius: 999px; background: #d1fae5; }
+.tg { position: absolute; top: 0; height: 100%; width: 50%; display: grid; place-items: center; font: 800 27px "Pop"; }
+#tm { left: 0; color: #062a1f; } #ty { left: 50%; color: #ffffff; }
+#pprice { display: flex; align-items: flex-end; gap: 8px; color: #fff; }
+#pprice b { font: 800 132px/1 "Pop"; letter-spacing: -5px; }
+#pprice i { font-style: normal; }
+#pprice span { font: 600 34px/1 "Pop"; color: #a7f3d0; padding-bottom: 18px; }
+#pcap { font: 600 28px/1.2 "Pop"; color: #a7f3d0; text-align: center; white-space: nowrap; }
+#pchip { padding: 8px 26px; border-radius: 999px; background: #10b981; color: #062a1f; font: 800 26px/1.3 "Pop"; }
+
+#confetti { position: absolute; left: 540px; top: 1100px; width: 0; height: 0; }
+.cf { position: absolute; left: 0; top: 0; border-radius: 50%; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; }
+#cta { position: absolute; top: 1570px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #062a1f; color: #fff; font: 600 38px "Pop"; }
+#cta b { color: #6ee7b7; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="21" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="23" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="25" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="26" data-volume="0.3"></audio>
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="20" data-volume="0.9"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div class="dots" id="dots"></div>
+    <svg class="spark" id="s1" style="left:110px;top:430px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s2" style="left:910px;top:360px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s3" style="left:80px;top:1640px;width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s4" style="left:950px;top:1700px;width:28px;height:28px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+  </div>
+
+  <div id="confclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="confetti"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="stage">
+      <div id="cam">
+        <div id="tilt">
+          <div id="floor"></div>
+          <div id="ring"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <div id="handle"><span>@codebrew.ui</span></div>
+    <div id="t-a">Pricing</div>
+    <div id="t-b">Carousel</div>
+    <div id="t-badge"><span>3D</span></div>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="4">
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#062a1f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="5" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+const plans = [
+  { key: "basic", name: "Basic", price: "$9", feats: ["1 project", "5 GB storage", "Community support", "Basic analytics"], angle: 0 },
+  { key: "pro", name: "Pro", price: "$29", feats: ["10 projects", "100 GB storage", "Priority support", "Advanced analytics"], angle: 120 },
+  { key: "team", name: "Team", price: "$79", feats: ["Unlimited projects", "1 TB storage", "Team roles", "24/7 support"], angle: 240 }
+];
+const chk = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#10b981"/><path d="M6.5 12.5 L10.3 16.2 L17.5 8.3" fill="none" stroke="#062a1f" stroke-width="3" stroke-linejoin="round"/></svg>';
+const emblem = '<svg class="emb" viewBox="0 0 150 150"><path d="M75 8 L133 41 L133 109 L75 142 L17 109 L17 41 Z" fill="none" stroke="rgba(167,243,208,.5)" stroke-width="5" stroke-linejoin="round"/><path d="M75 38 L108 57 L108 93 L75 112 L42 93 L42 57 Z" fill="rgba(16,185,129,.35)" stroke="rgba(167,243,208,.6)" stroke-width="4" stroke-linejoin="round"/><path d="M75 38 L75 112 M42 57 L108 93 M108 57 L42 93" fill="none" stroke="rgba(167,243,208,.35)" stroke-width="3"/></svg>';
+const star = '<svg viewBox="0 0 24 24"><path d="M12 1.5l3 7.2 7.8.6-5.9 5.1 1.8 7.6L12 17.9 5.3 22l1.8-7.6L1.2 9.3 9 8.7z" fill="#062a1f"/></svg>';
+
+const ringEl = document.getElementById("ring");
+plans.forEach((p, i) => {
+  const isPro = p.key === "pro";
+  const slot = document.createElement("div"); slot.className = "slot"; slot.id = "slot" + i;
+  const front = '<div class="face front' + (isPro ? " pro" : "") + '" id="front-' + p.key + '">' +
+    '<div class="fx"><div class="shine" id="shine' + i + '"></div></div>' +
+    '<div class="body"><div class="name">' + p.name + '</div>' +
+    '<div class="price"><b>' + p.price + '</b><span>/mo</span></div><div class="sep"></div>' +
+    p.feats.map(f => '<div class="feat">' + chk + '<span>' + f + '</span></div>').join("") + '</div>' +
+    '<div class="btn" id="btn-' + p.key + '"><div class="bgA"></div><div class="bgB" id="bgB-' + p.key + '"></div>' +
+    '<div class="lab" id="lab-' + p.key + '">Get ' + p.name + '</div>' +
+    '<div class="done" id="done-' + p.key + '"><svg viewBox="0 0 24 24"><path id="dpath-' + p.key + '" d="M4 13 L9.5 18.5 L20 6" fill="none" stroke="#062a1f" stroke-width="3.6" stroke-linejoin="round"/></svg><span>Subscribed</span></div></div>' +
+    (isPro ? '<div id="ribbon">' + star + '<span>Most Popular</span></div>' : "") + '</div>';
+  const backInner = isPro
+    ? '<div class="pat"></div><div id="emb-pro">' + emblem + '</div>' +
+      '<div class="pcontent" id="pcontent"><div class="pc-title">Pro plan</div>' +
+      '<div id="tog"><div id="knob"></div><div class="tg" id="tm">Monthly</div><div class="tg" id="ty">Yearly</div></div>' +
+      '<div id="pprice"><b>$<i id="pnum">29</i></b><span>/mo</span></div>' +
+      '<div id="pcap">Billed monthly: $29/mo</div><div id="pchip">Save $60 a year</div></div>'
+    : '<div class="pat"></div>' + emblem;
+  const back = '<div class="face back" id="back-' + p.key + '">' + backInner + '</div>';
+  slot.innerHTML = '<div class="holder" id="holder' + i + '"><div class="flip" id="flip' + i + '">' + front + back + '</div></div>';
+  ringEl.appendChild(slot);
+});
+
+const conf = document.getElementById("confetti");
+const cfCols = ["#10b981", "#14b8a6", "#34d399", "#6ee7b7", "#ffffff", "#0f766e"];
+const parts = [];
+for (let i = 0; i < 30; i++) {
+  const d = document.createElement("div"); d.className = "cf";
+  const s = 14 + Math.floor(rnd() * 14);
+  d.style.width = s + "px"; d.style.height = s + "px"; d.style.background = cfCols[i % cfCols.length];
+  conf.appendChild(d);
+  const ang = rnd() * Math.PI * 2, dist = 430 + rnd() * 300;
+  parts.push({ el: d, x: Math.cos(ang) * dist, y: Math.sin(ang) * dist * 0.9 });
+}
+
+gsap.set("#cam", { rotationY: -6, y: 0 });
+gsap.set("#tilt", { rotationX: -8, scale: 0.82, y: 80 });
+gsap.set("#ring", { rotationY: 0 });
+gsap.set("#floor", { y: 345, rotationX: 90 });
+plans.forEach((p, i) => {
+  gsap.set("#slot" + i, { rotationY: p.angle });
+  gsap.set("#holder" + i, { z: 380 });
+  gsap.set("#flip" + i, { rotationY: 0, z: 0, scale: 1 });
+  gsap.set("#back-" + p.key, { rotationY: 180 });
+});
+gsap.set("#ribbon", { xPercent: -50, scale: 0, rotation: -12 });
+gsap.set("#pcontent", { opacity: 0 });
+gsap.set("#pchip", { scale: 0, opacity: 0 });
+gsap.set("#cursor", { x: 900, y: 1760, opacity: 0 });
+gsap.set(".cf", { opacity: 0 });
+gsap.set("#cta", { opacity: 0 });
+gsap.set(".shine", { x: -200 });
+const dLen = 25;
+gsap.set("#dpath-pro", { strokeDasharray: dLen, strokeDashoffset: dLen });
+
+const tl = gsap.timeline({ paused: true });
+
+const seq = (sel, prop, knots, ease) => {
+  for (let i = 1; i < knots.length; i++) {
+    const vars = { duration: knots[i][0] - knots[i - 1][0], ease: ease };
+    vars[prop] = knots[i][1];
+    if (i > 1) vars.immediateRender = false;
+    const from = {}; from[prop] = knots[i - 1][1];
+    tl.fromTo(sel, from, vars, knots[i - 1][0]);
+  }
+};
+
+// background keeps moving
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 170, y: 120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -150, y: -170, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0 }, { x: -130, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#dots", { y: 0 }, { y: 88, duration: 15, ease: "none" }, 0);
+["#s1", "#s2", "#s3", "#s4"].forEach((s, i) => {
+  tl.fromTo(s, { scale: 1, rotation: 0 }, { scale: 0.5, rotation: 90, duration: 1.1, repeat: 13, yoyo: true, ease: "sine.inOut" }, i * 0.3);
+});
+
+// titles readable at frame 0
+tl.fromTo("#t-a", { y: 30, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-b", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.05);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+
+// ring enters
+tl.fromTo("#tilt", { scale: 0.82, y: 80 }, { scale: 1, y: 0, duration: 0.9, ease: "back.out(1.4)" }, 0.2);
+
+// spin: two full turns + 120deg so Pro lands in front
+tl.fromTo("#ring", { rotationY: 0 }, { rotationY: -540, duration: 3.4, ease: "power1.in" }, 1.0);
+tl.fromTo("#ring", { rotationY: -540 }, { rotationY: -840, duration: 3.0, ease: "power2.out", immediateRender: false }, 4.4);
+
+// tilt eases flat, camera orbits and bobs the whole clip
+seq("#tilt", "rotationX", [[1.0, -8], [4.0, -12], [6.6, -5], [7.8, 0], [10.5, 0], [13.0, -4], [15, 0]], "sine.inOut");
+seq("#cam", "rotationY", [[0, -6], [3.5, 6], [7.4, -3], [8.6, 1.5], [9.4, -1.5], [10.3, 0], [15, 6]], "sine.inOut");
+seq("#cam", "y", [[0, 0], [1.6, -16], [3.4, 14], [5.2, -14], [6.5, 10], [7.4, 0], [8.6, 0], [9.4, -6], [10.3, 0], [12.5, -10], [15, 6]], "sine.inOut");
+
+// specular glints
+plans.forEach((p, i) => {
+  tl.fromTo("#shine" + i, { x: -200 }, { x: 520, duration: 1.4, ease: "power1.inOut", repeat: 4, repeatDelay: 1.5 }, 0.5 + i * 0.5);
+});
+
+// Pro comes forward + ribbon
+tl.fromTo("#flip1", { z: 0, scale: 1 }, { z: 160, scale: 1.08, duration: 0.8, ease: "back.out(1.6)", immediateRender: false }, 7.5);
+tl.fromTo("#front-pro", { boxShadow: "0 24px 50px rgba(6,42,31,.22), 0 0 0 6px #10b981" }, { boxShadow: "0 50px 90px rgba(6,42,31,.34), 0 0 0 6px #10b981", duration: 0.8, ease: "power2.out", immediateRender: false }, 7.5);
+tl.fromTo("#ribbon", { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(3)", immediateRender: false }, 7.95);
+
+// flip to reveal back
+tl.fromTo("#flip1", { rotationY: 0 }, { rotationY: 180, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 8.5);
+tl.fromTo("#emb-pro", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 8.45);
+tl.fromTo("#pcontent", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, 8.8);
+tl.fromTo("#knob", { x: 0 }, { x: 168, duration: 0.4, ease: "power3.inOut", immediateRender: false }, 9.2);
+tl.fromTo("#tm", { color: "#062a1f" }, { color: "#ffffff", duration: 0.25, immediateRender: false }, 9.25);
+tl.fromTo("#ty", { color: "#ffffff" }, { color: "#062a1f", duration: 0.25, immediateRender: false }, 9.25);
+const pr = { v: 29 };
+tl.fromTo(pr, { v: 29 }, { v: 24, duration: 0.5, ease: "power2.out", immediateRender: false, onUpdate: () => { document.getElementById("pnum").textContent = String(Math.round(pr.v)); } }, 9.25);
+tl.set("#pcap", { textContent: "Billed yearly: $24/mo" }, 9.3);
+tl.fromTo("#pcap", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 9.3);
+tl.fromTo("#pchip", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 9.4);
+tl.fromTo("#flip1", { rotationY: 180 }, { rotationY: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 9.55);
+
+// cursor to "Get Pro", click at 10.3
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 9.55);
+tl.fromTo("#cursor", { x: 900, y: 1760 }, { x: 542, y: 1418, duration: 0.65, ease: "power3.inOut", immediateRender: false }, 9.6);
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 10.3);
+tl.fromTo("#btn-pro", { scale: 1, y: 0 }, { scale: 0.95, y: 5, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 10.3);
+tl.fromTo("#lab-pro", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 10.4);
+tl.fromTo("#bgB-pro", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 10.4);
+tl.fromTo("#done-pro", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, 10.5);
+tl.fromTo("#dpath-pro", { strokeDashoffset: dLen }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 10.55);
+tl.fromTo("#flip1", { scale: 1.08 }, { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 10.45);
+tl.fromTo("#cursor", { x: 542, y: 1418 }, { x: 900, y: 1780, duration: 0.7, ease: "power2.in", immediateRender: false }, 10.9);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 11.25);
+
+// confetti burst behind the stage
+parts.forEach((p, i) => {
+  tl.fromTo(p.el, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: p.x, y: p.y, duration: 1.5, ease: "power3.out", immediateRender: false }, 10.5 + (i % 6) * 0.02);
+  tl.fromTo(p.el, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 11.5 + (i % 5) * 0.08);
+});
+
+// CTA
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 11.8);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, 12.4);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

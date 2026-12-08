@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070A1A; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #121C42 0%, #0A0F26 45%, #070A1A 78%); }
+.orb { position: absolute; border-radius: 50%; filter: blur(120px); }
+#o1 { width: 760px; height: 760px; left: 160px; top: 380px; background: rgba(248,162,58,.22); }
+#o2 { width: 680px; height: 680px; left: 280px; top: 540px; background: rgba(238,22,112,.2); }
+#tile { position: absolute; left: 280px; top: 296px; width: 520px; height: 544px; border-radius: 122px;
+  background: radial-gradient(circle at 50% 38%, #111C45 0%, #0A0F2A 70%, #080C22 100%);
+  border: 3px solid rgba(255,255,255,.1);
+  box-shadow: 0 50px 100px rgba(0,0,0,.6), 0 0 120px rgba(248,162,58,.22), inset 0 3px 0 rgba(255,255,255,.14), inset 0 -20px 60px rgba(0,0,0,.35); }
+#tileShine { position: absolute; inset: 0; border-radius: 122px; overflow: hidden; }
+#tileShine i { position: absolute; left: -300px; top: -200px; width: 260px; height: 900px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.1) 50%, rgba(255,255,255,0)); transform: rotate(22deg); }
+#defs { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
+#mark { position: absolute; left: 431.2px; top: 320.5px; width: 208.3px; height: 504.0px; }
+#mark .inner { position: absolute; left: 0; top: 0; width: 248px; height: 600px; transform: scale(0.8400); transform-origin: 0 0; }
+#mark .pc { position: absolute; display: block; overflow: visible; transform-origin: 50% 50%; }
+#mark .hl { position: absolute; display: block; border-radius: 50%; background: #fff; transform: rotate(var(--a)); transform-origin: 50% 50%; }
+#ring { position: absolute; left: 280px; top: 296px; width: 520px; height: 544px; border-radius: 112px; border: 4px solid rgba(255,196,78,.8); opacity: 0; }
+#word { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font: 800 92px/1 "Pop"; letter-spacing: -3px; color: #fff; }
+#word .l { display: inline-block; line-height: 1; }
+#word .dot { color: #FF4D92; }
+#word .ui { background: linear-gradient(90deg, #F8A23A, #EE1670); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#tag { position: absolute; left: 150px; right: 150px; top: 1000px; text-align: center; font: 600 34px/1.4 "Pop"; color: #FFFFFF; letter-spacing: -.3px; text-shadow: 0 2px 18px rgba(7,10,26,.9), 0 0 2px rgba(7,10,26,.9); }
+#tag b { color: #FFC44E; }
+#cta { position: absolute; left: 0; right: 0; top: 1138px; display: flex; justify-content: center; }
+#cta span { display: inline-flex; align-items: center; gap: 16px; height: 80px; padding: 0 40px; border-radius: 40px; background: rgba(7,10,26,.72); border: 2px solid rgba(255,255,255,.18); color: #fff; font: 600 34px/1 "Pop"; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+#cta span i { width: 14px; height: 14px; border-radius: 50%; background: #F8A23A; box-shadow: 0 0 16px rgba(248,162,58,.9); display: block; }
+#spark { position: absolute; width: 30px; height: 30px; }
+#spark path { fill: #FFD27A; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-start="0" data-duration="3.5">
+  <div id="bgclip" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+    <div id="bg"></div><div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+  </div>
+  <div id="stageclip" class="clip" data-start="0" data-duration="3.5" data-track-index="1">
+    <div id="tile"><div id="tileShine" data-layout-allow-overflow><i></i></div></div>
+    <div id="ring"></div>
+    <svg id="defs" aria-hidden="true"><defs>
+      <linearGradient id="cb-bean" gradientUnits="userSpaceOnUse" x1="420" y1="240" x2="600" y2="470"><stop offset="0" stop-color="#FFC44E"/><stop offset="0.5" stop-color="#F8A23A"/><stop offset="1" stop-color="#E36E1A"/></linearGradient>
+      <linearGradient id="cb-comma" gradientUnits="userSpaceOnUse" x1="440" y1="510" x2="580" y2="800"><stop offset="0" stop-color="#FF9A5C"/><stop offset="0.5" stop-color="#FA6A62"/><stop offset="1" stop-color="#EE1670"/></linearGradient>
+    </defs></svg>
+    <div id="mark" data-layout-allow-overflow><div class="inner"><svg class="pc p-bean" id="p-beanL" viewBox="382.0 222.0457305908203 149.8475341796875 251.77745056152344" style="left:6.0px;top:6.0457305908203125px;width:149.8475341796875px;height:251.77745056152344px"><path d="M520.0 226.9 C518.8 226.6 517.6 226.2 515.8 226.0 C513.9 225.9 511.8 225.9 509.0 226.1 C506.2 226.3 503.4 226.5 499.1 227.3 C494.9 228.0 488.3 229.3 483.4 230.8 C478.5 232.2 473.5 234.2 469.6 235.8 C465.8 237.4 464.5 237.9 460.4 240.3 C456.3 242.7 448.8 247.5 445.0 250.1 C441.2 252.7 440.0 253.9 437.5 256.0 C435.1 258.1 432.9 260.1 430.3 262.7 C427.7 265.3 424.4 268.8 421.9 271.6 C419.4 274.5 417.6 276.8 415.4 279.9 C413.1 282.9 410.9 286.4 408.7 290.0 C406.5 293.6 404.1 297.9 402.2 301.6 C400.3 305.3 398.9 308.4 397.3 312.2 C395.8 316.1 394.2 319.8 392.8 324.5 C391.3 329.2 389.8 334.9 388.7 340.5 C387.5 346.1 386.4 350.8 386.0 358.0 C385.6 365.2 385.7 376.7 386.1 383.6 C386.5 390.5 387.6 394.7 388.6 399.4 C389.5 404.1 390.6 408.0 391.8 411.9 C393.1 415.7 394.7 419.7 395.9 422.5 C397.0 425.3 397.2 425.7 398.8 428.5 C400.5 431.3 403.4 436.2 405.7 439.5 C408.1 442.8 410.6 445.7 412.9 448.3 C415.3 450.9 417.4 453.0 419.6 455.0 C421.9 457.0 423.7 458.5 426.5 460.4 C429.3 462.3 433.8 464.9 436.4 466.4 C439.0 467.9 440.8 468.7 442.2 469.3 C443.7 469.9 444.3 469.9 445.2 469.8 C446.2 469.8 447.4 469.5 448.2 469.0 C449.1 468.5 450.0 467.7 450.6 466.8 C451.2 466.0 451.6 465.6 451.9 464.0 C452.1 462.4 452.0 459.4 451.8 457.1 C451.7 454.8 451.0 455.7 450.9 450.1 C450.7 444.6 450.3 431.2 451.0 423.8 C451.6 416.3 453.4 410.3 454.6 405.6 C455.7 401.0 456.6 398.9 457.7 395.9 C458.8 392.9 459.5 390.9 461.2 387.5 C462.9 384.1 465.9 378.8 468.0 375.4 C470.1 372.0 471.4 370.3 473.8 367.2 C476.2 364.2 477.9 361.8 482.2 357.2 C486.5 352.5 495.1 344.6 499.7 339.5 C504.4 334.4 507.5 330.0 510.1 326.5 C512.6 323.0 513.6 321.0 515.0 318.5 C516.4 316.0 517.1 314.9 518.5 311.8 C519.8 308.6 521.9 303.5 523.1 299.9 C524.3 296.2 524.8 294.3 525.6 290.0 C526.4 285.7 527.5 280.8 527.8 274.2 C528.2 267.8 528.0 256.2 527.8 251.0 C527.7 245.8 527.1 245.5 527.1 243.0 C527.0 240.5 527.4 237.5 527.4 235.9 C527.3 234.2 527.2 234.1 526.8 233.1 C526.4 232.2 525.8 231.0 525.2 230.2 C524.5 229.3 523.9 228.7 523.0 228.2 C522.1 227.7 521.2 227.3 520.0 226.9 Z" fill="url(#cb-bean)"/></svg>
+<svg class="pc p-bean" id="p-beanR" viewBox="470.01220703125 233.0457305908203 158.8475341796875 252.8292694091797" style="left:94.01220703125px;top:17.045730590820312px;width:158.8475341796875px;height:252.8292694091797px"><path d="M558.8 237.6 C557.0 236.8 556.6 237.0 555.6 237.0 C554.7 237.1 553.8 237.3 553.0 237.9 C552.2 238.4 551.2 239.4 550.6 240.2 C550.0 241.1 549.6 242.3 549.3 243.1 C549.1 244.0 548.8 241.2 549.2 245.2 C549.6 249.2 551.5 261.1 552.0 267.1 C552.4 273.1 552.1 277.2 551.9 281.1 C551.7 285.1 551.4 287.1 550.8 290.8 C550.2 294.4 549.3 299.2 548.3 303.0 C547.4 306.8 546.3 309.9 545.1 313.2 C543.8 316.6 542.8 319.3 540.8 323.2 C538.7 327.2 535.3 333.0 532.6 337.0 C530.0 341.0 529.5 341.9 524.9 347.0 C520.4 352.1 510.6 361.5 505.2 367.4 C499.9 373.3 496.0 378.0 492.7 382.5 C489.4 387.0 487.8 389.6 485.5 394.4 C483.2 399.1 480.2 407.0 478.7 411.1 C477.3 415.3 477.3 416.3 476.7 419.4 C476.1 422.4 475.5 425.5 475.1 429.4 C474.7 433.3 474.2 438.1 474.2 442.9 C474.2 447.6 475.0 454.2 475.0 457.8 C475.0 461.3 474.2 462.1 474.1 464.1 C473.9 466.2 473.9 468.5 474.0 470.0 C474.1 471.5 474.2 472.0 474.6 473.0 C474.9 474.0 475.5 475.1 476.1 475.9 C476.8 476.8 477.4 477.4 478.3 478.0 C479.1 478.5 479.6 478.9 481.1 479.4 C482.6 479.8 484.2 480.4 487.4 480.8 C490.5 481.2 495.6 481.9 500.0 481.9 C504.4 481.9 509.3 481.3 513.8 480.8 C518.2 480.2 522.6 479.3 526.6 478.4 C530.6 477.4 534.1 476.4 537.8 475.1 C541.4 473.9 545.2 472.4 548.5 471.0 C551.8 469.6 554.8 468.0 557.5 466.5 C560.2 465.1 561.7 464.1 564.5 462.2 C567.3 460.4 570.8 458.2 574.2 455.5 C577.7 452.8 582.7 448.3 585.3 446.0 C587.9 443.6 587.3 444.3 589.7 441.5 C592.1 438.7 597.1 432.6 599.6 429.1 C602.2 425.7 603.2 423.9 605.0 420.9 C606.8 417.9 608.7 414.6 610.5 411.0 C612.3 407.4 614.2 402.9 615.7 399.4 C617.1 395.8 618.0 393.4 619.1 389.8 C620.2 386.1 621.4 381.1 622.1 377.4 C622.9 373.6 623.3 370.9 623.8 367.4 C624.2 363.9 624.7 360.0 624.9 356.2 C625.0 352.5 625.3 350.2 624.9 344.6 C624.4 339.1 622.9 328.5 622.0 323.0 C621.1 317.5 620.2 315.3 619.2 311.6 C618.1 308.0 617.1 304.8 615.7 301.1 C614.2 297.4 612.1 292.7 610.5 289.5 C608.9 286.3 607.9 284.6 606.1 281.8 C604.4 278.9 602.1 275.3 600.1 272.4 C598.0 269.5 596.5 267.4 593.8 264.4 C591.0 261.4 586.5 256.9 583.5 254.1 C580.5 251.4 578.7 250.1 575.8 247.9 C572.8 245.8 568.7 243.1 565.9 241.3 C563.0 239.6 560.5 238.3 558.8 237.6 Z" fill="url(#cb-bean)"/></svg>
+<svg class="pc" id="p-comma" viewBox="389.0396423339844 497.0335388183594 230.74996948242188 314.8292541503906" style="left:13.039642333984375px;top:281.0335388183594px;width:230.74996948242188px;height:314.8292541503906px"><path d="M534.9 504.6 C531.1 503.7 526.4 502.8 522.5 502.2 C518.6 501.6 515.1 501.2 511.5 501.0 C507.9 500.9 504.3 500.9 500.8 501.0 C497.2 501.2 494.8 501.3 490.1 502.1 C485.5 502.9 478.0 504.3 472.8 505.8 C467.5 507.2 462.6 509.1 458.6 510.7 C454.6 512.4 451.9 513.9 448.9 515.6 C445.9 517.2 443.8 518.4 440.5 520.7 C437.2 523.0 432.3 526.8 429.1 529.5 C426.0 532.2 424.0 534.3 421.8 536.7 C419.6 539.1 417.8 541.4 415.9 543.9 C414.0 546.4 412.2 548.9 410.4 551.6 C408.6 554.4 406.8 557.4 405.3 560.4 C403.7 563.3 402.5 565.8 401.0 569.4 C399.6 573.0 397.8 577.6 396.7 581.9 C395.5 586.1 394.7 590.6 394.1 594.8 C393.5 598.9 393.0 602.8 393.0 607.0 C393.0 611.2 393.7 616.6 394.1 620.1 C394.5 623.7 394.9 625.1 395.7 628.2 C396.5 631.4 397.6 635.6 398.9 639.0 C400.2 642.4 401.8 645.7 403.4 648.8 C405.0 651.8 406.8 654.7 408.7 657.4 C410.6 660.1 412.4 662.5 414.5 664.8 C416.6 667.2 419.0 669.5 421.3 671.6 C423.6 673.6 425.9 675.4 428.4 677.2 C430.8 679.0 433.3 680.7 436.1 682.3 C438.9 683.9 441.6 685.4 445.1 686.9 C448.6 688.3 453.1 690.1 457.0 691.2 C460.9 692.4 465.0 693.1 468.6 693.7 C472.3 694.3 476.0 694.7 479.0 694.7 C482.0 694.7 484.7 694.0 486.9 693.9 C489.0 693.8 490.6 693.8 492.0 694.2 C493.4 694.6 494.4 695.3 495.3 696.3 C496.2 697.3 497.0 699.2 497.3 700.2 C497.7 701.3 497.6 701.2 497.6 702.8 C497.5 704.3 497.4 706.5 496.8 709.4 C496.3 712.3 495.4 716.3 494.2 720.2 C493.1 724.2 491.5 728.8 489.8 733.0 C488.0 737.2 486.7 740.4 483.8 745.2 C480.9 750.1 475.7 757.9 472.5 762.2 C469.4 766.6 468.6 767.5 465.0 771.4 C461.4 775.3 453.9 782.3 450.8 785.7 C447.8 789.1 447.7 790.2 446.9 792.0 C446.1 793.8 446.0 795.1 446.0 796.6 C446.1 798.2 446.6 799.8 447.3 801.2 C448.0 802.7 449.2 804.2 450.4 805.2 C451.7 806.2 453.6 807.0 454.9 807.5 C456.2 807.9 457.0 807.9 458.1 807.9 C459.3 807.8 458.9 808.1 461.8 807.3 C464.6 806.5 470.8 804.5 475.0 802.9 C479.2 801.4 481.8 800.4 486.8 798.0 C491.7 795.6 498.8 792.1 504.9 788.5 C510.9 784.9 518.4 779.7 523.1 776.4 C527.9 773.0 530.1 771.1 533.5 768.3 C536.9 765.5 539.8 763.2 543.7 759.5 C547.6 755.9 552.0 751.7 556.7 746.6 C561.4 741.4 567.5 734.4 572.0 728.6 C576.4 722.9 580.1 717.2 583.4 712.1 C586.7 707.0 589.2 702.6 591.8 698.0 C594.3 693.4 596.5 688.9 598.6 684.2 C600.7 679.6 602.5 675.9 604.6 670.0 C606.7 664.1 609.5 655.1 611.2 648.8 C612.8 642.4 613.8 636.3 614.6 631.9 C615.4 627.4 615.6 626.9 615.8 622.0 C616.0 617.1 616.0 607.1 615.8 602.4 C615.6 597.6 615.4 597.6 614.6 593.6 C613.9 589.6 612.5 582.8 611.2 578.2 C609.9 573.7 608.5 569.9 606.9 566.1 C605.3 562.4 603.5 558.9 601.7 555.6 C599.8 552.3 597.8 549.2 595.8 546.2 C593.8 543.3 592.2 541.2 589.4 538.2 C586.7 535.1 581.9 530.4 579.5 528.1 C577.2 525.9 577.9 526.6 575.5 524.8 C573.1 523.0 568.5 519.6 564.9 517.3 C561.2 515.1 557.1 513.0 553.8 511.4 C550.4 509.8 548.1 509.0 545.0 507.8 C541.9 506.7 538.6 505.6 534.9 504.6 Z" fill="url(#cb-comma)"/></svg>
+<i class="hl" id="cb-shineB" style="left:45px;top:49px;width:44px;height:12px;--a:-41deg;opacity:0.75"></i>
+<i class="hl" id="cb-shineB2" style="left:47px;top:64px;width:14px;height:6px;--a:-41deg;opacity:0.55"></i>
+<i class="hl" id="cb-shineC" style="left:49px;top:322px;width:24px;height:8px;--a:-35deg;opacity:0.6"></i></div></div>
+    <svg id="spark" style="left:0;top:0" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+  </div>
+  <div id="textclip" class="clip" data-start="0" data-duration="3.5" data-track-index="2">
+    <div id="word" data-layout-allow-occlusion></div>
+    <div id="tag">UI animations, built in code.<br><b>Comment "CODE"</b> for the source.</div>
+    <div id="cta"><span><i></i>@codebrew.ui</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  const W = "codebrew.ui";
+  const word = document.getElementById("word");
+  const letters = [];
+  for (const ch of W) {
+    const s = document.createElement("span");
+    if (ch === ".") { s.className = "l dot"; s.textContent = ch; s.setAttribute("data-layout-allow-occlusion", ""); }
+    else if (ch === "u" || ch === "i") { s.className = "l ui"; s.textContent = ch; }
+    else { s.className = "l"; s.textContent = ch; }
+    word.appendChild(s); letters.push(s);
+  }
+  // group last two letters ("ui") so they animate as one gradient token
+  const ui = [letters[9], letters[10]];
+  const L = [letters[0], letters[1], letters[2], letters[3], letters[4], letters[5], letters[6], letters[7], letters[8], ui];
+
+  const tl = gsap.timeline({ paused: true });
+  const ir = { immediateRender: false };
+  const cx = 540, cy = 568; // tile center
+
+  // initial
+  gsap.set("#tile", { transformOrigin: "50% 50%" });
+  gsap.set("#mark", { transformOrigin: "50% 50%" });
+  gsap.set("#p-comma", { transformOrigin: "60% 20%", opacity: 0, scale: 0.2, rotation: 28, y: -30 });
+  gsap.set(".p-bean", { opacity: 0, y: -420, rotation: -14 });
+  gsap.set(["#cb-shineB", "#cb-shineC"], { opacity: 0, scale: 0.4 });
+  gsap.set(["#cb-shineB2"], { opacity: 0 });
+  gsap.set("#tileShine i", { x: 0 });
+  gsap.set("#ring", { transformOrigin: "50% 50%" });
+  gsap.set("#spark", { opacity: 0, transformOrigin: "50% 50%" });
+  gsap.set(L, { opacity: 0, y: 44 });
+  gsap.set(["#tag", "#cta"], { opacity: 0, y: 26 });
+
+  // ambient
+  tl.fromTo("#o1", { x: -40, y: 0 }, { x: 40, y: 30, duration: 3.5, ease: "sine.inOut", ...ir }, 0);
+  tl.fromTo("#o2", { x: 40, y: 0 }, { x: -40, y: -30, duration: 3.5, ease: "sine.inOut", ...ir }, 0);
+
+  // 0.00 tile rises
+  tl.fromTo("#tile", { y: 40, scale: 0.92, opacity: 1 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "expo.out", ...ir }, 0);
+  tl.fromTo("#ring", { opacity: 0.55, scale: 0.9 }, { opacity: 0, scale: 1.18, duration: 0.9, ease: "power2.out", ...ir }, 0.35);
+
+  // 0.30 bean drops and bounces (both halves together)
+  tl.fromTo([".p-bean"], { y: -420, opacity: 0, rotation: -14 }, { y: 0, opacity: 1, rotation: 0, duration: 0.65, ease: "bounce.out", ...ir }, 0.1);
+  tl.fromTo("#cb-shineB", { opacity: 0, scale: 0.4 }, { opacity: 0.75, scale: 1, duration: 0.35, ease: "back.out(2)", ...ir }, 0.8);
+  tl.fromTo("#tile", { scale: 1 }, { scale: 0.985, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.in", ...ir }, 0.82);
+
+  tl.fromTo("#cb-shineB2", { opacity: 0, scale: 0.4 }, { opacity: 0.55, scale: 1, duration: 0.35, ease: "back.out(2)", ...ir }, 0.85);
+  // 1.05 comma draws in: scale from the head (top) and the tail swings to rest
+  tl.fromTo("#p-comma", { opacity: 0, scale: 0.2, rotation: 28, y: -30 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.7, ease: "back.out(1.6)", ...ir }, 0.85);
+  tl.fromTo("#cb-shineC", { opacity: 0, scale: 0.4 }, { opacity: 0.6, scale: 1, duration: 0.35, ease: "back.out(2)", ...ir }, 1.2);
+  tl.fromTo("#tile", { scale: 1 }, { scale: 0.985, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.in", ...ir }, 1.45);
+
+  // 1.75 light sweep across the tile
+  tl.fromTo("#tileShine i", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut", ...ir }, 1.35);
+  tl.fromTo("#spark", { opacity: 0, scale: 0, x: 300, y: 380 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)", ...ir }, 1.5);
+  tl.fromTo("#spark", { x: 300, y: 380 }, { x: 120, y: 350, duration: 0.5, ease: "power2.out", ...ir }, 2.0);
+  tl.fromTo("#spark", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.2, duration: 0.3, ...ir }, 1.85);
+
+  // 2.05 wordmark cascades
+  tl.fromTo(L, { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.035, ease: "expo.out", ...ir }, 1.35);
+  tl.fromTo("#tag", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", ...ir }, 1.7);
+  tl.fromTo("#cta", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", ...ir }, 1.85);
+
+  // 3.2 everything still; final micro pulse on the handle dot
+  tl.fromTo("#cta i", { boxShadow: "0 0 10px rgba(248,162,58,.7)" }, { boxShadow: "0 0 26px rgba(248,162,58,1)", duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut", ...ir }, 2.0);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["outro"] = tl;
+})();
+</script>
+</body>
+</html>

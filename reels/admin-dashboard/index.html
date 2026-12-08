@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e8f0ff; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip, #titleclip, #panelclip, #curclip, #ctaclip { position: absolute; inset: 0; }
+#bgclip { z-index: 0; } #titleclip { z-index: 1; } #panelclip { z-index: 2; } #curclip { z-index: 3; } #ctaclip { z-index: 4; }
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #f2f6ff 0%, #dde8ff 60%, #cfdcff 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6; }
+#b1 { width: 640px; height: 640px; left: -220px; top: 160px; background: #a9c4ff; }
+#b2 { width: 560px; height: 560px; right: -200px; top: 1100px; background: #9ee6ff; }
+#grid { position: absolute; left: 0; top: -60px; width: 1080px; height: 2040px; background-image: radial-gradient(rgba(37,99,235,.14) 2px, transparent 2px); background-size: 46px 46px; }
+
+#handle { position: absolute; top: 226px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(255,255,255,.8); color: #1d4ed8; font: 600 30px "Pop"; border: 2px solid rgba(37,99,235,.25); }
+#title { position: absolute; top: 310px; left: 0; right: 0; text-align: center; font: 800 108px/1.05 "Pop"; color: #0f1d40; letter-spacing: -2px; }
+#title em { font-style: normal; background: linear-gradient(90deg, #2563eb, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#badge { position: absolute; top: 440px; left: 0; right: 0; text-align: center; }
+#badge span { display: inline-block; padding: 4px 34px; border-radius: 999px; background: #2563eb; color: #fff; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #1e3a8a; }
+
+#panel { position: absolute; left: 60px; top: 570px; width: 960px; height: 960px; border-radius: 44px; background: #fff; box-shadow: 0 40px 90px rgba(30,58,138,.25), 0 0 0 3px rgba(37,99,235,.1); overflow: hidden; }
+#side { position: absolute; left: 0; top: 0; width: 140px; height: 960px; background: #0f1d40; display: flex; flex-direction: column; align-items: center; padding-top: 34px; gap: 22px; }
+#logo { width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, #2563eb, #06b6d4); display: grid; place-items: center; color: #fff; font: 800 34px "Pop"; margin-bottom: 18px; }
+.ic { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; position: relative; z-index: 1; }
+.ic svg { width: 38px; height: 38px; }
+#act { position: absolute; left: 32px; top: 0; width: 76px; height: 76px; border-radius: 20px; background: #2563eb; }
+
+#main { position: absolute; left: 168px; top: 28px; width: 764px; }
+#hdr { height: 82px; position: relative; }
+#hello { font: 800 38px/1.2 "Pop"; color: #0f1d40; }
+#hsub { font: 400 24px "Pop"; color: #4b587a; }
+#bell { position: absolute; right: 92px; top: 8px; width: 62px; height: 62px; border-radius: 18px; background: #eef3ff; display: grid; place-items: center; }
+#bell svg { width: 32px; height: 32px; }
+#bdot { position: absolute; right: 8px; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: #ef4444; border: 3px solid #eef3ff; }
+#avatar { position: absolute; right: 0; top: 4px; width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #c2410c, #b91c1c); color: #fff; display: grid; place-items: center; font: 800 30px "Pop"; }
+
+#stats { margin-top: 18px; display: flex; gap: 20px; }
+.st { width: 241px; height: 186px; border-radius: 26px; padding: 22px 22px; background: #f5f8ff; border: 2px solid #e2e9fb; position: relative; }
+.st .lab { font: 600 22px "Pop"; color: #4b587a; display: flex; align-items: center; gap: 10px; }
+.st .lab i { width: 36px; height: 36px; border-radius: 10px; display: inline-block; }
+.st .val { margin-top: 14px; font: 800 42px "Pop"; color: #0f1d40; }
+.st .dl { margin-top: 6px; display: inline-block; padding: 2px 12px; border-radius: 999px; background: #dcfce7; color: #166534; font: 600 20px "Pop"; }
+
+.cardx { border-radius: 26px; background: #f5f8ff; border: 2px solid #e2e9fb; position: relative; }
+#chart { margin-top: 20px; height: 330px; padding: 20px 24px; }
+.ctit { font: 800 26px "Pop"; color: #0f1d40; }
+#week { position: absolute; right: 22px; top: 18px; padding: 4px 16px; border-radius: 12px; background: #fff; border: 2px solid #e2e9fb; font: 600 20px "Pop"; color: #4b587a; }
+#csvg { position: absolute; left: 24px; top: 74px; width: 712px; height: 230px; overflow: visible; }
+#tip { position: absolute; left: 0; top: 0; padding: 6px 16px; border-radius: 12px; background: #0f1d40; color: #fff; font: 600 22px "Pop"; white-space: nowrap; }
+
+#row { margin-top: 20px; display: flex; gap: 20px; }
+#donutc, #barc { width: 372px; height: 244px; padding: 18px 22px; }
+#dsvg { position: absolute; left: 20px; top: 62px; width: 170px; height: 170px; }
+#dpct { position: absolute; left: 20px; top: 62px; width: 170px; height: 170px; display: grid; place-items: center; font: 800 32px "Pop"; color: #0f1d40; }
+#leg { position: absolute; left: 210px; top: 82px; display: flex; flex-direction: column; gap: 14px; }
+#leg div { font: 600 20px "Pop"; color: #4b587a; display: flex; align-items: center; gap: 10px; }
+#leg i { width: 18px; height: 18px; border-radius: 6px; display: inline-block; }
+#bars { position: absolute; left: 22px; right: 22px; bottom: 22px; height: 150px; display: flex; align-items: flex-end; justify-content: space-between; }
+.bar { width: 34px; border-radius: 10px 10px 4px 4px; background: #bcd0ff; transform-origin: 50% 100%; }
+#btip { position: absolute; left: 0; top: 0; padding: 4px 14px; border-radius: 10px; background: #2563eb; color: #fff; font: 600 20px "Pop"; white-space: nowrap; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 64px; height: 80px; }
+#cta { position: absolute; top: 1570px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #0f1d40; color: #fff; font: 600 38px "Pop"; }
+#cta b { color: #7dd3fc; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="v1-sfx-0" src="./assets/whoosh.mp3" data-start="0.3" data-duration="0.7" data-track-index="32" data-volume="0.22"></audio>
+  <audio id="v1-sfx-1" src="./assets/pop.mp3" data-start="2" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="v1-sfx-2" src="./assets/pop.mp3" data-start="2.4" data-duration="0.18" data-track-index="34" data-volume="0.3"></audio>
+  <audio id="v1-sfx-3" src="./assets/pop.mp3" data-start="2.8" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="v1-sfx-4" src="./assets/pop.mp3" data-start="3.2" data-duration="0.18" data-track-index="36" data-volume="0.3"></audio>
+  <audio id="v1-sfx-5" src="./assets/click.mp3" data-start="6" data-duration="0.06" data-track-index="37" data-volume="0.35"></audio>
+  <audio id="v1-sfx-6" src="./assets/click.mp3" data-start="8.2" data-duration="0.06" data-track-index="38" data-volume="0.35"></audio>
+  <audio id="v1-sfx-7" src="./assets/success.mp3" data-start="9.5" data-duration="1" data-track-index="39" data-volume="0.35"></audio>
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="31" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="32" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="34" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="36" data-volume="0.3"></audio>
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85" data-fade-out="1.2"></audio>
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grid"></div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="handle"><span>@codebrew.ui</span></div>
+    <div id="title">Admin <em>Dashboard</em></div>
+    <div id="badge"><span>V1</span></div>
+  </div>
+
+  <div id="panelclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="panel">
+      <div id="side">
+        <div id="logo">C</div>
+        <div style="position:relative">
+          <div id="act"></div>
+          <div style="display:flex;flex-direction:column;gap:22px;padding:0 32px">
+            <div class="ic" id="i0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <div class="ic" id="i1"><svg viewBox="0 0 24 24" fill="none" stroke="#9fb3e6" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div class="ic" id="i2"><svg viewBox="0 0 24 24" fill="none" stroke="#9fb3e6" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6"/><path d="M17 4a4 4 0 0 1 0 8M22 21c-.5-2.5-2-4.3-4-5.3"/></svg></div>
+            <div class="ic" id="i3"><svg viewBox="0 0 24 24" fill="none" stroke="#9fb3e6" stroke-width="2.2"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div>
+            <div class="ic" id="i4"><svg viewBox="0 0 24 24" fill="none" stroke="#9fb3e6" stroke-width="2.2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div id="main">
+        <div id="hdr">
+          <div id="hello">Good Morning, Esi</div>
+          <div id="hsub">Here's what's happening today</div>
+          <div id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div id="bdot"></div></div>
+          <div id="avatar">E</div>
+        </div>
+        <div id="stats">
+          <div class="st" id="st0"><div class="lab"><i style="background:#dbe7ff"></i>Revenue</div><div class="val" id="v0">$0</div><div class="dl" id="d0">+14.2%</div></div>
+          <div class="st" id="st1"><div class="lab"><i style="background:#cffafe"></i>Orders</div><div class="val" id="v1">0</div><div class="dl">+8.6%</div></div>
+          <div class="st" id="st2"><div class="lab"><i style="background:#fde7f3"></i>Users</div><div class="val" id="v2">0</div><div class="dl">+21.3%</div></div>
+        </div>
+        <div class="cardx" id="chart">
+          <div class="ctit">Revenue Overview</div>
+          <div id="week">This Week</div>
+          <svg id="csvg" viewBox="0 0 712 230">
+            <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".28"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+            <g id="gl" stroke="#dfe6f7" stroke-width="2"><line x1="0" y1="20" x2="712" y2="20"/><line x1="0" y1="85" x2="712" y2="85"/><line x1="0" y1="150" x2="712" y2="150"/><line x1="0" y1="215" x2="712" y2="215"/></g>
+            <path id="area" d="M0 0" fill="url(#ag)"/>
+            <path id="line" d="M0 0" fill="none" stroke="#2563eb" stroke-width="6" stroke-linejoin="round"/>
+            <circle id="pring" r="14" fill="#2563eb" opacity=".25"/>
+            <circle id="pdot" r="10" fill="#fff" stroke="#2563eb" stroke-width="5"/>
+          </svg>
+          <div id="tip">$12.4k</div>
+        </div>
+        <div id="row">
+          <div class="cardx" id="donutc">
+            <div class="ctit">By Category</div>
+            <svg id="dsvg" viewBox="0 0 170 170">
+              <circle cx="85" cy="85" r="64" fill="none" stroke="#e2e9fb" stroke-width="24"/>
+              <circle class="seg" id="g0" cx="85" cy="85" r="64" fill="none" stroke="#2563eb" stroke-width="24"/>
+              <circle class="seg" id="g1" cx="85" cy="85" r="64" fill="none" stroke="#06b6d4" stroke-width="24"/>
+              <circle class="seg" id="g2" cx="85" cy="85" r="64" fill="none" stroke="#f472b6" stroke-width="24"/>
+            </svg>
+            <div id="dpct">0%</div>
+            <div id="leg"><div><i style="background:#2563eb"></i>Design 45%</div><div><i style="background:#06b6d4"></i>Dev 30%</div><div><i style="background:#f472b6"></i>Other 25%</div></div>
+          </div>
+          <div class="cardx" id="barc">
+            <div class="ctit">Weekly Orders</div>
+            <div id="bars"></div>
+            <div id="btip">312 orders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#0f1d40" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="4" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+const ir = { immediateRender: false };
+// line chart geometry (built once)
+const vals = [40, 62, 50, 78, 68, 96, 86];
+const pts = vals.map((v, i) => [10 + i * 115, 215 - v * 2]);
+let d = `M${pts[0][0]} ${pts[0][1]}`;
+for (let i = 0; i < pts.length - 1; i++) {
+  const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+  const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+  const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+  d += ` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`;
+}
+const line = document.getElementById("line");
+line.setAttribute("d", d);
+document.getElementById("area").setAttribute("d", d + ` L${pts[6][0]} 215 L${pts[0][0]} 215 Z`);
+const L = line.getTotalLength();
+gsap.set(line, { strokeDasharray: L, strokeDashoffset: L });
+const peak = pts[5];
+gsap.set(["#pdot", "#pring"], { attr: { cx: peak[0], cy: peak[1] }, opacity: 0 });
+gsap.set("#tip", { x: 24 + peak[0] - 150, y: 74 + peak[1] - 8, opacity: 0 });
+
+// bars
+const bh = [60, 82, 70, 106, 90, 98, 74];
+const barsEl = document.getElementById("bars");
+bh.forEach((h, i) => { const b = document.createElement("div"); b.className = "bar"; b.id = "bar" + i; b.style.height = h + "px"; barsEl.appendChild(b); });
+gsap.set(".bar", { scaleY: 0 });
+gsap.set("#btip", { x: 104, y: 76, opacity: 0 });
+
+// donut
+const C = 2 * Math.PI * 64, fr = [0.45, 0.30, 0.25];
+let acc = 0;
+fr.forEach((f, i) => {
+  const len = C * f - 4;
+  gsap.set("#g" + i, { strokeDasharray: `${len} ${C}`, strokeDashoffset: len, rotation: -90 + acc * 360, transformOrigin: "50% 50%" });
+  acc += f;
+});
+
+gsap.set("#cursor", { x: 980, y: 1760, opacity: 0 });
+gsap.set("#cta", { opacity: 0 });
+gsap.set(["#area", "#gl"], { opacity: 0 });
+
+const tl = gsap.timeline({ paused: true });
+// ambient
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 170, y: 120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -150, y: -140, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#grid", { y: 0 }, { y: 46, duration: 15, ease: "none" }, 0);
+
+// titles
+tl.fromTo("#title", { y: 34, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+
+// panel
+tl.fromTo("#panel", { y: 140, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" }, 0.2);
+tl.fromTo("#side", { x: -140 }, { x: 0, duration: 0.6, ease: "power3.out" }, 0.6);
+tl.fromTo(".ic, #logo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.07, ease: "power3.out" }, 0.75);
+tl.fromTo("#act", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.0);
+tl.fromTo("#hdr", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.9);
+
+// stats
+tl.fromTo(".st", { y: 40, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, stagger: 0.13, ease: "back.out(2)" }, 1.3);
+const fmt = [v => "$" + Math.round(v).toLocaleString("en-US"), v => Math.round(v).toLocaleString("en-US"), v => Math.round(v).toLocaleString("en-US")];
+const targets = [48250, 1240, 3580];
+targets.forEach((tv, i) => {
+  const o = { v: 0 }, el = document.getElementById("v" + i);
+  tl.fromTo(o, { v: 0 }, { v: tv, duration: 1.7, ease: "power2.out", onUpdate: () => { el.textContent = fmt[i](o.v); }, ...ir }, 1.45 + i * 0.13);
+});
+
+// chart
+tl.fromTo("#chart", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 2.4);
+tl.fromTo("#gl", { opacity: 0 }, { opacity: 1, duration: 0.4, ...ir }, 2.7);
+tl.fromTo(line, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", ...ir }, 2.9);
+tl.fromTo("#area", { opacity: 0 }, { opacity: 1, duration: 0.6, ...ir }, 4.1);
+tl.fromTo("#pdot", { opacity: 0, attr: { r: 0 } }, { opacity: 1, attr: { r: 10 }, duration: 0.35, ease: "back.out(3)", ...ir }, 4.4);
+tl.fromTo("#pring", { opacity: 0.35, attr: { r: 14 } }, { opacity: 0, attr: { r: 38 }, duration: 1.1, repeat: 9, ease: "power1.out", ...ir }, 4.5);
+tl.fromTo("#tip", { opacity: 0, y: 74 + peak[1] + 12 }, { opacity: 1, y: 74 + peak[1] - 8, duration: 0.4, ease: "back.out(2)", ...ir }, 4.6);
+
+// bottom row
+tl.fromTo("#donutc, #barc", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: "power3.out" }, 4.8);
+fr.forEach((f, i) => {
+  const len = C * f - 4;
+  tl.fromTo("#g" + i, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out", ...ir }, 5.2 + i * 0.5);
+});
+const dp = { v: 0 }, dpe = document.getElementById("dpct");
+tl.fromTo(dp, { v: 0 }, { v: 100, duration: 1.5, ease: "none", onUpdate: () => { dpe.textContent = Math.round(dp.v) + "%"; }, ...ir }, 5.2);
+tl.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.6, stagger: 0.08, ease: "back.out(1.8)", ...ir }, 5.4);
+
+// cursor hovers bar 3
+const PX = 60, PY = 570, MX = PX + 168, MY = PY + 28;
+const barX = MX + 392 + 22 + 3 * ((372 - 44 - 34) / 6) + 17; // approx center of bar 3
+const rowY = MY + 82 + 18 + 186 + 20 + 330 + 20;
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, ...ir }, 6.8);
+tl.fromTo("#cursor", { x: 980, y: 1760 }, { x: barX - 6, y: rowY + 140, duration: 0.8, ease: "power3.inOut", ...ir }, 6.8);
+tl.fromTo("#bar3", { backgroundColor: "#bcd0ff" }, { backgroundColor: "#2563eb", duration: 0.2, ...ir }, 7.6);
+tl.fromTo("#btip", { opacity: 0, y: 92 }, { opacity: 1, y: 76, duration: 0.3, ease: "back.out(2)", ...ir }, 7.65);
+
+// click Analytics in sidebar
+tl.fromTo("#cursor", { x: barX - 6, y: rowY + 140 }, { x: PX + 66, y: PY + 34 + 70 + 18 + 98 + 34, duration: 0.8, ease: "power3.inOut", ...ir }, 8.5);
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ...ir }, 9.35);
+tl.fromTo("#act", { y: 0 }, { y: 98, duration: 0.45, ease: "back.out(2)", ...ir }, 9.4);
+tl.fromTo("#i0 svg", { stroke: "#ffffff" }, { stroke: "#9fb3e6", duration: 0.2, ...ir }, 9.45);
+tl.fromTo("#i1 svg", { stroke: "#9fb3e6" }, { stroke: "#ffffff", duration: 0.2, ...ir }, 9.45);
+
+// bell + live revenue bump
+tl.fromTo("#bell", { rotation: 0 }, { keyframes: [{ rotation: 16, duration: 0.08 }, { rotation: -14, duration: 0.1 }, { rotation: 10, duration: 0.1 }, { rotation: -6, duration: 0.1 }, { rotation: 0, duration: 0.1 }], ...ir }, 10.1);
+tl.fromTo("#bdot", { scale: 1 }, { scale: 1.5, duration: 0.2, yoyo: true, repeat: 3, ...ir }, 10.1);
+const o2 = { v: 48250 }, v0 = document.getElementById("v0");
+tl.fromTo(o2, { v: 48250 }, { v: 48910, duration: 0.9, ease: "power2.out", onUpdate: () => { v0.textContent = fmt[0](o2.v); }, ...ir }, 10.4);
+tl.set("#d0", { textContent: "+15.6%" }, 10.4);
+tl.fromTo("#st0", { borderColor: "#e2e9fb" }, { borderColor: "#22c55e", duration: 0.25, yoyo: true, repeat: 3, ...ir }, 10.4);
+tl.fromTo("#cursor", { x: PX + 66, y: PY + 34 + 70 + 18 + 98 + 34 }, { x: 990, y: 1780, duration: 0.8, ease: "power2.in", ...ir }, 10.6);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, ...ir }, 11.2);
+
+// CTA
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", ...ir }, 11.6);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", ...ir }, 12.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

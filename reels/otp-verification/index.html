@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #efe6ff; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#confclip { position: absolute; inset: 0; z-index: 1; } #titleclip { position: absolute; inset: 0; z-index: 2; } #cardclip { position: absolute; inset: 0; z-index: 3; } #curclip, #ctaclip { position: absolute; inset: 0; z-index: 4; }
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #f6f0ff 0%, #eadcff 55%, #dcc6ff 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+#b1 { width: 620px; height: 620px; left: -200px; top: 120px; background: #c4a6ff; }
+#b2 { width: 560px; height: 560px; right: -180px; top: 980px; background: #f0abfc; }
+#b3 { width: 480px; height: 480px; left: 260px; top: 1500px; background: #a5b4fc; }
+.dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(124,58,237,.16) 2px, transparent 2px); background-size: 44px 44px; }
+.spark { position: absolute; width: 34px; height: 34px; }
+.spark path { fill: #a855f7; }
+
+#titles { position: absolute; inset: 0; }
+#handle { position: absolute; top: 236px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(255,255,255,.75); color: #5b21b6; font: 600 30px "Pop"; border: 2px solid rgba(124,58,237,.25); }
+#t-otp { position: absolute; top: 296px; left: 0; right: 0; text-align: center; font: 800 210px/1 "Pop"; letter-spacing: -6px;
+  background: linear-gradient(90deg, #7c3aed, #c026d3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-ver { position: absolute; top: 506px; left: 0; right: 0; text-align: center; font: 800 100px/1.05 "Pop"; color: #2a1b4d; letter-spacing: -2px; }
+#t-badge { position: absolute; top: 632px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 6px 34px; border-radius: 999px; background: #7c3aed; color: #fff; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #4c1d95; }
+
+#cardwrap { position: absolute; left: 100px; top: 760px; width: 880px; }
+#confetti { position: absolute; left: 540px; top: 1130px; width: 0; height: 0; }
+.cf { position: absolute; width: 22px; height: 12px; border-radius: 3px; left: 0; top: 0; }
+#card { position: relative; width: 880px; background: #fff; border-radius: 48px; padding: 50px 60px; box-shadow: 0 40px 80px rgba(76,29,149,.22), 0 0 0 3px rgba(124,58,237,.12);
+  display: flex; flex-direction: column; align-items: center; }
+#env { width: 150px; height: 120px; }
+#c-title { margin-top: 18px; font: 800 64px/1.1 "Pop"; color: #2a1b4d; }
+#c-sub { margin-top: 10px; font: 400 34px/1.35 "Pop"; color: #4b3f68; text-align: center; }
+#c-sub b { color: #6d28d9; font-weight: 600; }
+#boxes { margin-top: 38px; display: flex; gap: 20px; position: relative; }
+.box { width: 110px; height: 126px; border-radius: 24px; border: 4px solid #ddd0f7; background: #faf7ff; display: grid; place-items: center; position: relative; }
+.box .d { font: 600 64px "Mono"; color: #2a1b4d; opacity: 0; }
+#caret { position: absolute; width: 5px; height: 60px; background: #7c3aed; left: 52px; top: 33px; border-radius: 3px; }
+#btn { margin-top: 38px; width: 760px; height: 108px; border-radius: 28px; background: linear-gradient(90deg, #7c3aed, #a21caf); color: #fff; font: 600 42px "Pop";
+  display: grid; place-items: center; box-shadow: 0 10px 0 #4c1d95; position: relative; }
+#btn-label { display: flex; align-items: center; gap: 16px; }
+#spin { position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 7px solid rgba(255,255,255,.35); border-top-color: #fff; opacity: 0; left: 351px; top: 25px; }
+#resend { margin-top: 26px; font: 400 32px "Pop"; color: #4b3f68; }
+#resend b { color: #7c3aed; font-weight: 600; font-family: "Mono"; }
+
+#success { position: absolute; inset: 0; border-radius: 48px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+#check { width: 260px; height: 260px; }
+#s-title { margin-top: 30px; font: 800 70px/1.1 "Pop"; color: #14532d; }
+#s-sub { margin-top: 14px; font: 400 36px "Pop"; color: #3f4f46; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; }
+#cta { position: absolute; top: 1572px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #2a1b4d; color: #fff; font: 600 38px "Pop"; }
+#cta b { color: #f0abfc; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="v1-sfx-0" src="./assets/typing.mp3" data-start="2" data-duration="1.8" data-track-index="32" data-volume="0.22"></audio>
+  <audio id="v1-sfx-1" src="./assets/pop.mp3" data-start="4" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="v1-sfx-2" src="./assets/pop.mp3" data-start="4.6" data-duration="0.18" data-track-index="34" data-volume="0.3"></audio>
+  <audio id="v1-sfx-3" src="./assets/pop.mp3" data-start="5.2" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="v1-sfx-4" src="./assets/pop.mp3" data-start="5.8" data-duration="0.18" data-track-index="36" data-volume="0.3"></audio>
+  <audio id="v1-sfx-5" src="./assets/pop.mp3" data-start="6.4" data-duration="0.18" data-track-index="37" data-volume="0.3"></audio>
+  <audio id="v1-sfx-6" src="./assets/pop.mp3" data-start="7" data-duration="0.18" data-track-index="38" data-volume="0.3"></audio>
+  <audio id="v1-sfx-7" src="./assets/click.mp3" data-start="8.3" data-duration="0.06" data-track-index="39" data-volume="0.35"></audio>
+  <audio id="v1-sfx-8" src="./assets/success.mp3" data-start="9.1" data-duration="1" data-track-index="40" data-volume="0.35"></audio>
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="31" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="32" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="34" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="36" data-volume="0.3"></audio>
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85" data-fade-out="1.2"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div class="dots" id="dots"></div>
+    <svg class="spark" id="s1" style="left:120px;top:420px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s2" style="left:900px;top:360px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s3" style="left:150px;top:660px;width:24px;height:24px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s4" style="left:910px;top:640px;width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="titles">
+      <div id="handle"><span>@codebrew.ui</span></div>
+      <div id="t-otp">OTP</div>
+      <div id="t-ver">Verification</div>
+      <div id="t-badge"><span>V1</span></div>
+    </div>
+  </div>
+
+  <div id="confclip" class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="confetti"></div>
+  </div>
+
+  <div id="cardclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <div id="cardwrap">
+      <div id="card">
+        <svg id="env" viewBox="0 0 150 120">
+          <rect x="6" y="14" width="138" height="98" rx="16" fill="#ede4ff" stroke="#7c3aed" stroke-width="6"/>
+          <path d="M10 22 L75 72 L140 22" fill="none" stroke="#7c3aed" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="126" cy="20" r="18" fill="#c026d3"/>
+          <text x="126" y="27" text-anchor="middle" font-family="Pop" font-weight="800" font-size="20" fill="#fff">1</text>
+        </svg>
+        <div id="c-title">Verify OTP</div>
+        <div id="c-sub">We've sent a 6-digit code to<br><b>esi@codebrew.dev</b></div>
+        <div id="boxes">
+          <div class="box" id="x0"><span class="d">4</span></div>
+          <div class="box" id="x1"><span class="d">8</span></div>
+          <div class="box" id="x2"><span class="d">2</span></div>
+          <div class="box" id="x3"><span class="d">9</span></div>
+          <div class="box" id="x4"><span class="d">1</span></div>
+          <div class="box" id="x5"><span class="d">7</span></div>
+          <div id="caret"></div>
+        </div>
+        <div id="btn"><div id="btn-label">Verify OTP <span>&rarr;</span></div><div id="spin"></div></div>
+        <div id="resend">Resend code in <b id="timer">00:30</b></div>
+        <div id="success">
+          <svg id="check" viewBox="0 0 260 260">
+            <circle id="ring" cx="130" cy="130" r="110" fill="#dcfce7" stroke="#16a34a" stroke-width="12" d="M0 0"/>
+            <path id="tick" d="M78 134 L114 170 L184 96" fill="none" stroke="#16a34a" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/>
+          </svg>
+          <div id="s-title">Verified!</div>
+          <div id="s-sub">Your account is secure.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="4">
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#1f1235" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="5" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+// deterministic PRNG
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const conf = document.getElementById("confetti");
+const colors = ["#7c3aed", "#c026d3", "#f59e0b", "#22c55e", "#3b82f6", "#f472b6"];
+const parts = [];
+for (let i = 0; i < 46; i++) {
+  const d = document.createElement("div"); d.className = "cf";
+  d.style.background = colors[i % colors.length]; conf.appendChild(d);
+  const ang = rnd() * Math.PI * 2, dist = 480 + rnd() * 260;
+  parts.push({ el: d, x: Math.cos(ang) * dist, y: Math.sin(ang) * dist * 1.15, r: rnd() * 720 - 360 });
+}
+
+gsap.set("#cursor", { x: 860, y: 1700, opacity: 0 });
+gsap.set(".cf", { opacity: 0 });
+
+const tl = gsap.timeline({ paused: true });
+
+// background keeps drifting
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 160, y: 120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -140, y: -160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0 }, { x: -120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#dots", { y: 0 }, { y: 88, duration: 15, ease: "none" }, 0);
+["#s1","#s2","#s3","#s4"].forEach((s, i) => {
+  tl.fromTo(s, { scale: 1, rotation: 0 }, { scale: 0.5, rotation: 90, duration: 1.1, repeat: 13, yoyo: true, ease: "sine.inOut" }, i * 0.3);
+});
+
+// titles: readable at frame 0, settle with position/scale
+tl.fromTo("#t-otp", { y: 30, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-ver", { y: 40 }, { y: 0, duration: 0.7, ease: "power3.out" }, 0.05);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+
+// card pops in
+tl.fromTo("#cardwrap", { y: 160, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.6)" }, 0.25);
+tl.fromTo("#env", { y: 0, rotation: 0 }, { y: -10, rotation: -4, duration: 0.6, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1.0);
+
+// caret blink through typing
+tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.35, repeat: 17, yoyo: true, ease: "steps(1)" }, 1.0);
+
+// typing digits
+const t0 = 2.3, step = 0.55;
+for (let i = 0; i < 6; i++) {
+  const t = t0 + i * step;
+  tl.set(`#x${i}`, { borderColor: "#7c3aed", backgroundColor: "#f3ecff" }, t - step + (i === 0 ? step - 0.6 : 0));
+  tl.fromTo(`#x${i} .d`, { opacity: 0, y: 24, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t);
+  tl.fromTo(`#x${i}`, { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+  tl.set(`#x${i}`, { borderColor: "#a78bfa", backgroundColor: "#faf7ff" }, t + 0.32);
+  if (i < 5) tl.set("#caret", { x: (i + 1) * 130 }, t + 0.05);
+}
+tl.set("#caret", { display: "none" }, t0 + 5 * step + 0.05);
+
+// timer ticking 00:30 -> 00:16
+for (let s = 1; s <= 14; s++) {
+  const v = 30 - s;
+  tl.set("#timer", { textContent: "00:" + String(v).padStart(2, "0") }, s * 0.62);
+}
+
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 5.7);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 8.1);
+// cursor to button, click
+tl.fromTo("#cursor", { x: 860, y: 1700 }, { x: 600, y: 1345, duration: 0.9, ease: "power3.inOut", immediateRender: false }, 5.9);
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 6.9);
+tl.fromTo("#btn", { scale: 1, y: 0 }, { scale: 0.96, y: 6, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 6.9);
+tl.fromTo("#btn-label", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 7.05);
+tl.fromTo("#spin", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 7.1);
+tl.fromTo("#spin", { rotation: 0 }, { rotation: 720, duration: 1.5, ease: "none", immediateRender: false }, 7.1);
+tl.fromTo("#cursor", { x: 600, y: 1345 }, { x: 900, y: 1760, duration: 0.8, ease: "power2.in", immediateRender: false }, 7.6);
+// boxes turn green
+for (let i = 0; i < 6; i++) tl.set(`#x${i}`, { borderColor: "#22c55e", backgroundColor: "#f0fdf4" }, 7.9 + i * 0.07);
+
+// success
+tl.fromTo(["#env","#c-title","#c-sub","#boxes","#btn","#resend"], { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 8.7);
+tl.fromTo("#success", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, 8.7);
+const ringLen = 2 * Math.PI * 110;
+gsap.set("#ring", { strokeDasharray: ringLen, strokeDashoffset: ringLen });
+const tickLen = 51 + 99;
+gsap.set("#tick", { strokeDasharray: tickLen, strokeDashoffset: tickLen });
+tl.fromTo("#ring", { strokeDashoffset: ringLen }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 8.8);
+tl.fromTo("#tick", { strokeDashoffset: tickLen }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 9.25);
+tl.fromTo("#check", { scale: 0.6 }, { scale: 1, duration: 0.6, ease: "back.out(2.5)", immediateRender: false }, 8.8);
+tl.fromTo("#s-title", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 9.4);
+tl.fromTo("#s-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 9.55);
+tl.fromTo("#check", { rotation: 0 }, { rotation: 6, duration: 0.9, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, 9.8);
+
+// confetti behind the card
+parts.forEach((p, i) => {
+  tl.fromTo(p.el, { x: 0, y: 0, rotation: 0, opacity: 1 }, { x: p.x, y: p.y, rotation: p.r, duration: 1.6, ease: "power3.out", immediateRender: false }, 9.0 + (i % 6) * 0.02);
+  tl.fromTo(p.el, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 10.4 + (i % 5) * 0.08);
+});
+tl.fromTo("#cardwrap", { scale: 1 }, { scale: 1.03, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 9.0);
+
+// CTA
+gsap.set("#cta", { opacity: 0 });
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 11.4);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 12.0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

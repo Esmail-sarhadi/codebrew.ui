@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f0f12; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#stageclip { position: absolute; inset: 0; z-index: 2; }
+#titleclip { position: absolute; inset: 0; z-index: 3; }
+#curclip { position: absolute; inset: 0; z-index: 4; }
+#ctaclip { position: absolute; inset: 0; z-index: 5; }
+
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #131318 0%, #0f0f12 55%, #0b0b0e 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+#b1 { width: 640px; height: 640px; left: -220px; top: 160px; background: #fbbf24; opacity: .22; }
+#b2 { width: 600px; height: 600px; right: -220px; top: 1000px; background: #f97316; opacity: .16; }
+#b3 { width: 520px; height: 520px; left: 280px; top: 1420px; background: #fbbf24; opacity: .14; }
+.dots { position: absolute; left: 0; top: -88px; width: 1080px; height: 2096px; background-image: radial-gradient(rgba(251,191,36,.14) 2px, transparent 2px); background-size: 44px 44px; }
+.spark { position: absolute; width: 30px; height: 30px; }
+.spark path { fill: #fbbf24; }
+#glow { position: absolute; left: 140px; top: 590px; width: 800px; height: 600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(251,191,36,.45), rgba(251,191,36,0)); }
+#burst { position: absolute; left: 540px; top: 890px; width: 0; height: 0; }
+.bp { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; }
+
+#titles { position: absolute; inset: 0; }
+#handle { position: absolute; top: 228px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 9px 28px; border-radius: 999px; background: rgba(251,191,36,.12); color: #fde68a; font: 600 30px "Pop"; border: 2px solid rgba(251,191,36,.35); }
+#t-1 { position: absolute; top: 282px; left: 0; right: 0; text-align: center; font: 800 108px/1 "Pop"; color: #fff; letter-spacing: -3px; }
+#t-2 { position: absolute; top: 390px; left: 0; right: 0; text-align: center; font: 800 122px/1 "Pop"; letter-spacing: -4px; }
+#t-2 span { background: linear-gradient(90deg, #fbbf24, #f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 522px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 4px 36px; border-radius: 999px; background: #fbbf24; color: #1a1204; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #b45309; }
+
+#stage { position: absolute; left: 0; top: 600px; width: 1080px; height: 980px; perspective: 2400px; perspective-origin: 50% 50%; }
+#scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.p3 { position: absolute; transform-style: preserve-3d; }
+#cardIntro { left: 160px; top: 50px; width: 760px; height: 480px; }
+#cardLift, #cardFloat, #cardTilt, #flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; border-radius: 36px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(125deg, #2b2b34 0%, #44444f 28%, #24242c 47%, #4a4a56 63%, #2a2a32 100%);
+  box-shadow: 0 50px 90px rgba(0,0,0,.6), inset 0 0 0 3px rgba(251,191,36,.35), inset 0 2px 0 rgba(255,255,255,.25); }
+.brush { position: absolute; inset: 0; z-index: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, rgba(0,0,0,0) 2px 6px); }
+.hi { position: absolute; left: -120px; top: -160px; width: 520px; height: 420px; border-radius: 50%; z-index: 0; background: radial-gradient(closest-side, rgba(255,255,255,.18), rgba(255,255,255,0)); }
+.sheen { position: absolute; left: 0; top: -150px; width: 220px; height: 800px; z-index: 1; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.38) 50%, rgba(255,255,255,0)); }
+.fc { position: absolute; z-index: 2; }
+#brand { left: 48px; top: 44px; font: 600 24px "Pop"; letter-spacing: 5px; color: #e8e8f0; }
+#contactless { right: 48px; top: 36px; width: 58px; height: 58px; }
+#chip { left: 48px; top: 118px; width: 100px; height: 76px; }
+#numrow { left: 48px; top: 232px; display: flex; gap: 26px; font: 600 50px/1 "Mono"; color: #c4c4d0; }
+.grp { display: flex; gap: 2px; }
+.dg { display: inline-block; width: 30px; text-align: center; }
+.lab { font: 600 16px "Pop"; letter-spacing: 3px; color: #d4d4de; }
+#l-holder { left: 48px; top: 330px; }
+#c-name { left: 48px; top: 358px; font: 600 32px/1.2 "Pop"; letter-spacing: 3px; color: #c4c4d0; transform-origin: left center; white-space: nowrap; }
+#l-exp { left: 420px; top: 330px; }
+#c-exp { left: 420px; top: 358px; font: 600 32px/1.2 "Mono"; color: #c4c4d0; transform-origin: left center; }
+#wordmark { right: 48px; bottom: 34px; font: 800 66px/1 "Pop"; font-style: italic; letter-spacing: -1px; color: #fff; }
+
+#back { }
+#mag { left: 0; top: 52px; width: 760px; height: 96px; background: #09090c; z-index: 2; }
+#sigstrip { left: 48px; top: 196px; width: 470px; height: 76px; border-radius: 10px; background: repeating-linear-gradient(0deg, #f4f4f8 0 12px, #e2e2ea 12px 24px); }
+#sigtxt { left: 70px; top: 214px; font: 600 italic 34px/1.2 "Pop"; color: #1a1a20; z-index: 3; }
+#cvvlab { left: 560px; top: 160px; font: 600 18px "Pop"; letter-spacing: 3px; color: #e8e8f0; }
+#cvvbox { left: 560px; top: 196px; width: 150px; height: 76px; border-radius: 10px; background: #fff; }
+#b-cvv { left: 560px; top: 196px; width: 150px; height: 76px; display: grid; place-items: center; font: 600 46px/1 "Mono"; color: #52525e; z-index: 3; }
+#backtxt { left: 48px; top: 330px; width: 520px; font: 400 17px/1.5 "Pop"; color: #d4d4de; }
+#backmark { right: 48px; bottom: 34px; font: 800 44px/1 "Pop"; font-style: italic; color: #e8e8f0; }
+#badge { position: absolute; left: 676px; top: -46px; width: 128px; height: 128px; opacity: 0; }
+
+#panelWrap { left: 110px; top: 560px; width: 860px; height: 396px; }
+#panel { position: absolute; inset: 0; border-radius: 40px; background: #1a1a20; padding: 26px 30px; box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 0 0 2px rgba(251,191,36,.18), inset 0 2px 0 rgba(255,255,255,.08); }
+.row { display: flex; gap: 30px; }
+.field { display: block; }
+.lbl { font: 600 22px/1.3 "Pop"; color: #a1a1b0; height: 30px; letter-spacing: 1px; }
+.box { height: 76px; display: flex; align-items: center; padding: 0 24px; border-radius: 20px; border: 3px solid #34343f; background: #23232b; font: 600 38px/1 "Mono"; color: #fff; white-space: nowrap; }
+.ph { color: #8b8b99; }
+.caret { display: none; width: 4px; height: 42px; margin-left: 3px; background: #fbbf24; border-radius: 2px; }
+#f-num { width: 800px; }
+#row2 { margin-top: 20px; }
+#f-name { width: 360px; } #f-exp { width: 190px; } #f-cvv { width: 190px; }
+#btn { margin-top: 20px; width: 800px; height: 92px; border-radius: 26px; background: linear-gradient(90deg, #fbbf24, #f97316); box-shadow: 0 8px 0 #b45309; position: relative; overflow: hidden; display: grid; place-items: center; }
+#btn-label { font: 800 40px/1 "Pop"; color: #1f1300; }
+#spin { position: absolute; left: 385px; top: 17px; width: 58px; height: 58px; border-radius: 50%; border: 7px solid rgba(31,19,0,.25); border-top-color: #1f1300; opacity: 0; }
+#btn-ok { position: absolute; inset: 0; background: #15803d; display: flex; align-items: center; justify-content: center; gap: 14px; font: 800 38px/1 "Pop"; color: #fff; opacity: 0; }
+#btn-ok svg { width: 46px; height: 46px; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; }
+#cta { position: absolute; top: 1582px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #fbbf24; color: #1a1204; font: 600 38px "Pop"; box-shadow: 0 8px 0 #b45309; }
+#cta b { font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="21" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="23" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="25" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="26" data-volume="0.3"></audio>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="20" data-volume="0.9"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div class="dots" id="dots"></div>
+    <div id="glow"></div>
+    <svg class="spark" id="s1" style="left:110px;top:440px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s2" style="left:920px;top:380px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s3" style="left:90px;top:1180px;width:24px;height:24px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <svg class="spark" id="s4" style="left:950px;top:1260px;width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+    <div id="burst"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="stage">
+      <div id="scene">
+
+        <div id="panelWrap" class="p3">
+          <div id="panel">
+            <div class="field" id="f-num"><div class="lbl">Card number</div>
+              <div class="box"><span class="ph" id="ph-num">0000 0000 0000 0000</span><span id="v-num"></span><i class="caret" id="c-num"></i></div></div>
+            <div class="row" id="row2">
+              <div class="field" id="f-name"><div class="lbl">Name on card</div>
+                <div class="box"><span class="ph" id="ph-name">Full name</span><span id="v-name"></span><i class="caret" id="c-name2"></i></div></div>
+              <div class="field" id="f-exp"><div class="lbl">Expiry</div>
+                <div class="box"><span class="ph" id="ph-exp">MM/YY</span><span id="v-exp"></span><i class="caret" id="c-exp2"></i></div></div>
+              <div class="field" id="f-cvv"><div class="lbl">CVV</div>
+                <div class="box"><span class="ph" id="ph-cvv">000</span><span id="v-cvv"></span><i class="caret" id="c-cvv"></i></div></div>
+            </div>
+            <div id="btn">
+              <div id="btn-label">Pay $49.00</div>
+              <div id="spin"></div>
+              <div id="btn-ok"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="none" stroke="#fff" stroke-width="4"/><path d="M12 24 L20 32 L34 15" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span>Payment successful</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cardIntro" class="p3">
+          <div id="cardLift"><div id="cardFloat"><div id="cardTilt"><div id="flip">
+
+            <div class="face" id="front">
+              <div class="brush"></div><div class="hi"></div><div class="sheen" id="sheenF"></div>
+              <div class="fc" id="brand">NOVA BANK</div>
+              <svg class="fc" id="contactless" viewBox="0 0 58 58"><g fill="none" stroke="#fde68a" stroke-width="5" stroke-linejoin="round"><path d="M18 18 Q26 29 18 40"/><path d="M27 12 Q40 29 27 46"/><path d="M36 6 Q54 29 36 52"/></g></svg>
+              <svg class="fc" id="chip" viewBox="0 0 100 76">
+                <defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
+                <rect x="2" y="2" width="96" height="72" rx="14" fill="url(#gc)" stroke="#92400e" stroke-width="3"/>
+                <g fill="none" stroke="#92400e" stroke-width="3"><path d="M2 26 H34 V50 H2"/><path d="M98 26 H66 V50 H98"/><path d="M34 2 V74"/><path d="M66 2 V74"/><path d="M34 38 H66"/></g>
+              </svg>
+              <div class="fc" id="numrow">
+                <div class="grp"><span class="dg" id="d0">•</span><span class="dg" id="d1">•</span><span class="dg" id="d2">•</span><span class="dg" id="d3">•</span></div>
+                <div class="grp"><span class="dg" id="d4">•</span><span class="dg" id="d5">•</span><span class="dg" id="d6">•</span><span class="dg" id="d7">•</span></div>
+                <div class="grp"><span class="dg" id="d8">•</span><span class="dg" id="d9">•</span><span class="dg" id="d10">•</span><span class="dg" id="d11">•</span></div>
+                <div class="grp"><span class="dg" id="d12">•</span><span class="dg" id="d13">•</span><span class="dg" id="d14">•</span><span class="dg" id="d15">•</span></div>
+              </div>
+              <div class="fc lab" id="l-holder">CARD HOLDER</div>
+              <div class="fc" id="c-name">YOUR NAME</div>
+              <div class="fc lab" id="l-exp">VALID THRU</div>
+              <div class="fc" id="c-exp">MM/YY</div>
+              <div class="fc" id="wordmark">NOVA</div>
+            </div>
+
+            <div class="face" id="back">
+              <div class="brush"></div><div class="hi"></div><div class="sheen" id="sheenB"></div>
+              <div class="fc" id="mag"></div>
+              <div class="fc" id="sigstrip"></div>
+              <div class="fc" id="sigtxt">Esi Sadi</div>
+              <div class="fc" id="cvvlab">CVV</div>
+              <div class="fc" id="cvvbox"></div>
+              <div class="fc" id="b-cvv">•••</div>
+              <div class="fc" id="backtxt">Authorized signature. This card is property of Nova Bank and must be returned on request.</div>
+              <div class="fc" id="backmark">NOVA</div>
+            </div>
+
+          </div>
+          <svg id="badge" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="58" fill="#15803d" stroke="#fff" stroke-width="8"/>
+            <path d="M34 66 L55 87 L94 44" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+          </svg>
+          </div></div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="titles">
+      <div id="handle"><span>@codebrew.ui</span></div>
+      <div id="t-1">Credit Card</div>
+      <div id="t-2"><span>Checkout</span></div>
+      <div id="t-badge"><span>3D</span></div>
+    </div>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#1f1235" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="4" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+const burst = document.getElementById("burst");
+const bparts = [];
+for (let i = 0; i < 30; i++) {
+  const d = document.createElement("div"); d.className = "bp";
+  const s = 6 + rnd() * 10; d.style.width = s + "px"; d.style.height = s + "px";
+  if (i % 3 === 0) d.style.background = "#f97316";
+  burst.appendChild(d);
+  const ang = rnd() * Math.PI * 2, dist = 380 + rnd() * 260;
+  bparts.push({ el: d, x: Math.cos(ang) * dist, y: Math.sin(ang) * dist * 0.8 });
+}
+
+gsap.set(".bp", { opacity: 0 });
+gsap.set("#glow", { opacity: 0, scale: 0.6 });
+gsap.set("#back", { rotationY: 180 });
+gsap.set("#panelWrap", { rotationX: -3, z: -30 });
+gsap.set("#cardIntro", { z: 110 });
+gsap.set("#sheenF", { rotation: 22, x: -400 });
+gsap.set("#sheenB", { rotation: 22, x: -400 });
+gsap.set("#cursor", { x: 900, y: 1660, opacity: 0 });
+gsap.set("#cta", { opacity: 0 });
+gsap.set("#badge", { scale: 0, z: 60, transformOrigin: "50% 50%" });
+gsap.set("#c-name", { transformOrigin: "0% 50%" });
+gsap.set("#c-exp", { transformOrigin: "0% 50%" });
+
+const tl = gsap.timeline({ paused: true });
+
+// background always moving
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 180, y: 140, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -160, y: -180, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0, y: 0 }, { x: -200, y: -60, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#dots", { y: 0 }, { y: 88, duration: 15, ease: "none" }, 0);
+["#s1", "#s2", "#s3", "#s4"].forEach((s, i) => {
+  tl.fromTo(s, { scale: 1, rotation: 0 }, { scale: 0.5, rotation: 90, duration: 1.1, repeat: 12, yoyo: true, ease: "sine.inOut" }, i * 0.3);
+});
+
+// titles: readable at frame 0
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+tl.fromTo("#t-1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.06);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+
+// camera orbit of the whole 3D stage
+tl.fromTo("#scene", { rotationY: -4, rotationX: 3 }, { rotationY: 4, rotationX: -2, duration: 15, ease: "sine.inOut" }, 0);
+
+// panel and card enter
+gsap.set("#panel", { opacity: 0 });
+gsap.set(["#front", "#back"], { opacity: 0 });
+tl.fromTo("#panel", { y: 110, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.4);
+tl.fromTo(["#front", "#back"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, 0.2);
+tl.fromTo("#cardIntro", { y: 90, scale: 0.85 }, { y: 0, scale: 1, duration: 1.0, ease: "back.out(1.5)" }, 0.2);
+tl.fromTo("#flip", { rotationY: 60 }, { rotationY: 0, duration: 1.1, ease: "power3.out" }, 0.2);
+
+// gentle float all the time
+tl.fromTo("#cardFloat", { y: -14 }, { y: 14, duration: 1.9, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0);
+tl.fromTo("#cardFloat", { rotationZ: -1.5 }, { rotationZ: 1.5, duration: 2.7, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0);
+tl.fromTo("#panelWrap", { y: 5 }, { y: -5, duration: 2.3, repeat: 6, yoyo: true, ease: "sine.inOut" }, 0);
+
+// specular sheen sweeps
+tl.fromTo("#sheenF", { x: -400 }, { x: 1000, duration: 1.4, repeat: 5, repeatDelay: 1.0, ease: "power1.inOut", immediateRender: false }, 0.5);
+tl.fromTo("#sheenB", { x: -400 }, { x: 1000, duration: 1.4, repeat: 5, repeatDelay: 1.0, ease: "power1.inOut", immediateRender: false }, 0.5);
+
+// caret blink
+tl.fromTo(".caret", { opacity: 1 }, { opacity: 0, duration: 0.35, repeat: 38, yoyo: true, ease: "steps(1)" }, 1.0);
+
+// focus helpers
+const boxes = { num: "#f-num .box", name: "#f-name .box", exp: "#f-exp .box", cvv: "#f-cvv .box" };
+const carets = { num: "#c-num", name: "#c-name2", exp: "#c-exp2", cvv: "#c-cvv" };
+const focusOn = (k, t) => {
+  tl.set(boxes[k], { borderColor: "#fbbf24", backgroundColor: "#2c2a24", boxShadow: "0 0 0 6px rgba(251,191,36,.2)" }, t);
+  tl.set(carets[k], { display: "inline-block" }, t);
+};
+const focusOff = (k, t) => {
+  tl.set(boxes[k], { borderColor: "#34343f", backgroundColor: "#23232b", boxShadow: "0 0 0 0px rgba(251,191,36,0)" }, t);
+  tl.set(carets[k], { display: "none" }, t);
+};
+
+// card number: 1.5 - 4.5 s
+const num = "4532881266401975";
+const fmt = n => num.slice(0, n).replace(/(\d{4})(?=\d)/g, "$1 ");
+focusOn("num", 1.3);
+tl.set("#ph-num", { display: "none" }, 1.55);
+const tiltY = [-7, 6, -5, 4], tiltX = [3, -2, 3, -1];
+for (let g = 0; g < 4; g++) {
+  const gs = 1.6 + g * 0.78;
+  const fy = g === 0 ? 0 : tiltY[g - 1], fx = g === 0 ? 0 : tiltX[g - 1];
+  tl.fromTo("#cardTilt", { rotationY: fy, rotationX: fx }, { rotationY: tiltY[g], rotationX: tiltX[g], duration: 0.5, ease: "power2.inOut", immediateRender: false }, gs);
+}
+tl.fromTo("#cardTilt", { rotationY: 4, rotationX: -1 }, { rotationY: 0, rotationX: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 4.55);
+for (let j = 0; j < 16; j++) {
+  const g = Math.floor(j / 4), k = j % 4;
+  const t = 1.6 + g * 0.78 + k * 0.15;
+  tl.set("#v-num", { textContent: fmt(j + 1) }, t);
+  tl.set("#d" + j, { textContent: num[j], color: "#fbbf24" }, t);
+  tl.set("#d" + j, { color: "#ffffff" }, t + 0.35);
+  tl.fromTo("#d" + j, { scale: 1.7, y: -12 }, { scale: 1, y: 0, duration: 0.28, ease: "back.out(3)", immediateRender: false }, t);
+}
+focusOff("num", 4.7);
+
+// name + expiry: 4.8 - 6.0 s
+focusOn("name", 4.8);
+tl.set("#ph-name", { display: "none" }, 4.88);
+const nm = "ESI SADI";
+for (let i = 0; i < nm.length; i++) {
+  const t = 4.9 + i * 0.075;
+  tl.set("#v-name", { textContent: nm.slice(0, i + 1) }, t);
+  tl.set("#c-name", { textContent: nm.slice(0, i + 1), color: "#ffffff" }, t);
+  tl.fromTo("#c-name", { scale: 1.08 }, { scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t);
+}
+focusOff("name", 5.55);
+focusOn("exp", 5.55);
+tl.set("#ph-exp", { display: "none" }, 5.6);
+const ex = "08/29";
+for (let i = 0; i < ex.length; i++) {
+  const t = 5.6 + i * 0.08;
+  tl.set("#v-exp", { textContent: ex.slice(0, i + 1) }, t);
+  tl.set("#c-exp", { textContent: ex.slice(0, i + 1), color: "#ffffff" }, t);
+  tl.fromTo("#c-exp", { scale: 1.12 }, { scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t);
+}
+focusOff("exp", 6.2);
+
+// cursor to CVV, click at 6.3 -> flip to back
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 5.6);
+tl.fromTo("#cursor", { x: 900, y: 1660 }, { x: 894, y: 1391, duration: 0.65, ease: "power3.inOut", immediateRender: false }, 5.6);
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 6.25);
+focusOn("cvv", 6.3);
+tl.fromTo("#flip", { rotationY: 0 }, { rotationY: 180, duration: 0.8, ease: "power3.inOut", immediateRender: false }, 6.3);
+tl.fromTo("#cardTilt", { rotationX: 0 }, { rotationX: -6, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 6.3);
+
+// CVV typed into both
+tl.set("#ph-cvv", { display: "none" }, 7.0);
+const cv = "382";
+for (let i = 0; i < cv.length; i++) {
+  const t = 7.05 + i * 0.16;
+  tl.set("#v-cvv", { textContent: cv.slice(0, i + 1) }, t);
+  tl.set("#b-cvv", { textContent: cv.slice(0, i + 1) + "•••".slice(i + 1), color: "#111118" }, t);
+  tl.fromTo("#b-cvv", { scale: 1.2 }, { scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t);
+}
+tl.fromTo("#cursor", { x: 894, y: 1391 }, { x: 660, y: 1500, duration: 0.75, ease: "power3.inOut", immediateRender: false }, 7.7);
+
+// flip back at 7.8
+tl.fromTo("#flip", { rotationY: 180 }, { rotationY: 360, duration: 0.8, ease: "power3.inOut", immediateRender: false }, 7.8);
+focusOff("cvv", 8.3);
+
+// pay click 8.5 -> spinner
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 8.5);
+tl.fromTo("#btn", { scale: 1, y: 0 }, { scale: 0.96, y: 6, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 8.5);
+tl.fromTo("#btn-label", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 8.65);
+tl.fromTo("#spin", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 8.65);
+tl.fromTo("#spin", { rotation: 0 }, { rotation: 720, duration: 0.95, ease: "none", immediateRender: false }, 8.65);
+tl.fromTo("#cursor", { x: 660, y: 1500 }, { x: 930, y: 1700, duration: 0.7, ease: "power2.in", immediateRender: false }, 8.9);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 9.2);
+
+// success at 9.6
+tl.fromTo("#spin", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 9.55);
+tl.fromTo("#btn-ok", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 9.6);
+tl.fromTo("#btn", { scale: 1 }, { scale: 1.03, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 9.6);
+["num", "name", "exp", "cvv"].forEach((k, i) => tl.set(boxes[k], { borderColor: "#22c55e" }, 9.6 + i * 0.06));
+tl.fromTo("#flip", { rotationY: 0 }, { rotationY: 360, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 9.6);
+tl.fromTo("#cardLift", { y: 0, z: 0, scale: 1 }, { y: -36, z: 90, scale: 1.04, duration: 0.7, ease: "power2.out", immediateRender: false }, 9.6);
+tl.fromTo("#badge", { scale: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(3)", immediateRender: false }, 10.4);
+tl.fromTo("#glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.1, duration: 0.9, ease: "power2.out", immediateRender: false }, 9.6);
+tl.fromTo("#cardTilt", { rotationY: 0 }, { rotationY: 8, duration: 2.2, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.8);
+bparts.forEach((p, i) => {
+  tl.fromTo(p.el, { x: 0, y: 0, opacity: 1 }, { x: p.x, y: p.y, duration: 1.5, ease: "power3.out", immediateRender: false }, 9.7 + (i % 6) * 0.02);
+  tl.fromTo(p.el, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 10.6 + (i % 5) * 0.08);
+});
+
+// CTA
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 11.5);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 12.1);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

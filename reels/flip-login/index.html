@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #eef2ff; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#titleclip { position: absolute; inset: 0; z-index: 2; }
+#stageclip { position: absolute; inset: 0; z-index: 3; }
+#curclip { position: absolute; inset: 0; z-index: 4; }
+#ctaclip { position: absolute; inset: 0; z-index: 5; }
+
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #eef2ff 0%, #e4eaff 50%, #dbe4ff 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+#b1 { width: 620px; height: 620px; left: -220px; top: 140px; background: #a5b4fc; }
+#b2 { width: 560px; height: 560px; right: -200px; top: 1000px; background: #7dd3fc; }
+#b3 { width: 480px; height: 480px; left: 280px; top: 1500px; background: #c7d2fe; }
+.dots { position: absolute; left: 0; top: -88px; width: 1080px; height: 2096px; background-image: radial-gradient(rgba(79,70,229,.15) 2px, transparent 2px); background-size: 44px 44px; }
+#bgstage { position: absolute; inset: 0; perspective: 1800px; }
+#bgorbit { position: absolute; inset: 0; transform-style: preserve-3d; }
+.shape { position: absolute; border: 3px solid rgba(255,255,255,.75); box-shadow: 0 24px 40px rgba(79,70,229,.12); }
+
+#handle { position: absolute; top: 228px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(255,255,255,.8); color: #3730a3; font: 600 30px "Pop"; border: 2px solid rgba(79,70,229,.25); }
+#t1 { position: absolute; top: 300px; left: 0; right: 0; text-align: center; font: 800 108px/1.1 "Pop"; letter-spacing: -3px; color: #14123a; }
+#t2 { position: absolute; top: 410px; left: 0; right: 0; text-align: center; font: 800 108px/1.25 "Pop"; letter-spacing: -3px; }
+#t2 span { background: linear-gradient(90deg, #4f46e5, #0284c7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 548px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 4px 38px; border-radius: 999px; background: #4f46e5; color: #fff; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #3730a3; }
+
+#ground { position: absolute; left: 190px; top: 1490px; width: 700px; height: 70px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(55,48,163,.5) 0%, rgba(55,48,163,0) 70%); filter: blur(8px); }
+#stage { position: absolute; left: 0; top: 620px; width: 1080px; height: 900px; perspective: 2200px; }
+.p3d { position: absolute; inset: 0; transform-style: preserve-3d; }
+#orbit { position: absolute; inset: 0; transform-style: preserve-3d; }
+#entry { position: absolute; left: 130px; top: 0; width: 820px; height: 900px; transform-style: preserve-3d; visibility: hidden; }
+.slab { position: absolute; inset: 0; border-radius: 48px; background: #c7d2fe; }
+.face { position: absolute; inset: 0; border-radius: 48px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(160deg, #ffffff 0%, #f2f4ff 100%); box-shadow: 0 40px 80px rgba(79,70,229,.28), 0 0 0 3px rgba(79,70,229,.14); }
+.sheen { position: absolute; left: 0; top: -100px; width: 820px; height: 1100px; background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.95) 49%, rgba(165,180,252,.22) 54%, rgba(255,255,255,0) 64%); }
+.logo { position: absolute; left: 374px; top: 64px; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #0ea5e9); display: grid; place-items: center; box-shadow: 0 10px 0 rgba(55,48,163,.25); }
+.logo svg { width: 38px; height: 38px; }
+.ttl { position: absolute; left: 0; right: 0; text-align: center; font: 800 60px/1.15 "Pop"; color: #14123a; letter-spacing: -1px; }
+.sub { position: absolute; left: 0; right: 0; text-align: center; font: 400 30px/1.4 "Pop"; color: #4b4f80; }
+.field { position: absolute; left: 64px; width: 692px; border-radius: 30px; border: 4px solid #dfe3fb; background: #f5f6ff; display: flex; align-items: center; padding-left: 32px; }
+.ico { width: 40px; height: 40px; margin-right: 20px; fill: none; stroke: #4f46e5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.val { position: relative; display: flex; align-items: center; height: 48px; font: 600 36px "Pop"; color: #14123a; }
+.ph { position: absolute; left: 0; top: 0; line-height: 48px; font-weight: 400; color: #5f6490; white-space: nowrap; }
+.tx { white-space: pre; line-height: 48px; }
+.caret { display: none; width: 4px; height: 44px; background: #4f46e5; margin-left: 3px; border-radius: 2px; }
+.pds { display: flex; gap: 10px; align-items: center; }
+.pd { width: 18px; height: 18px; border-radius: 50%; background: #14123a; }
+.btn { position: absolute; left: 64px; width: 692px; }
+.btn-bg { position: absolute; inset: 0; border-radius: 30px; background: linear-gradient(90deg, #4f46e5, #6366f1); box-shadow: 0 8px 0 #3730a3; }
+.btn-label { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 600 42px "Pop"; }
+#spin { position: absolute; left: 318px; top: 28px; width: 56px; height: 56px; border-radius: 50%; border: 7px solid rgba(255,255,255,.35); border-top-color: #fff; opacity: 0; }
+#btn-ok { position: absolute; inset: 0; border-radius: 30px; background: #15803d; box-shadow: 0 8px 0 #14532d; display: flex; align-items: center; justify-content: center; gap: 18px; color: #fff; font: 600 42px "Pop"; opacity: 0; }
+#btn-ok svg { width: 52px; height: 52px; }
+.link { position: absolute; left: 0; right: 0; text-align: center; font: 400 32px/46px "Pop"; color: #4b4f80; }
+.link b { color: #4f46e5; font-weight: 600; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; }
+.rip { position: absolute; left: 0; top: 0; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 6px solid #4f46e5; }
+#cta { position: absolute; top: 1572px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #14123a; color: #fff; font: 600 38px "Pop"; }
+#cta b { color: #a5b4fc; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="21" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="23" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="24" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="25" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="26" data-volume="0.3"></audio>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="20" data-volume="0.9"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div class="dots" id="dots"></div>
+    <div id="bgstage"><div id="bgorbit"></div></div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="handle"><span>@codebrew.ui</span></div>
+    <div id="t1">Flip Card</div>
+    <div id="t2"><span>Login Form</span></div>
+    <div id="t-badge"><span>3D</span></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <div id="ground"></div>
+    <div id="stage">
+      <div id="orbit" class="p3d">
+        <div id="entry">
+          <div id="tilt" class="p3d"><div id="zlift" class="p3d"><div id="flipper" class="p3d">
+            <div class="slab" style="transform:translateZ(-6px)"></div>
+            <div class="slab" style="transform:translateZ(-3px)"></div>
+            <div class="slab" style="transform:translateZ(0px)"></div>
+            <div class="slab" style="transform:translateZ(3px)"></div>
+            <div class="slab" style="transform:translateZ(6px)"></div>
+
+            <div id="front" class="face">
+              <div class="sheen" id="sheenF"></div>
+              <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+              <div class="ttl" style="top:156px">Welcome back</div>
+              <div class="sub" style="top:230px">Log in to your Nova account</div>
+              <div class="field" id="fe" style="top:312px;height:112px">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
+                <div class="val"><span class="ph" id="phe">Email</span><span class="tx" id="te"></span><span class="caret" id="ce"></span></div>
+              </div>
+              <div class="field" id="fp" style="top:448px;height:112px">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <div class="val"><span class="ph" id="php">Password</span><div class="pds" id="pds"><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd"></span></div><span class="caret" id="cp"></span></div>
+              </div>
+              <div class="btn" id="btn" style="top:604px;height:112px">
+                <div class="btn-bg"></div>
+                <div class="btn-label" id="btn-label">Login</div>
+                <div id="spin"></div>
+                <div id="btn-ok"><svg viewBox="0 0 48 48"><path id="tick" d="M10 25 L21 36 L40 12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/></svg><span>Welcome!</span></div>
+              </div>
+              <div class="link" id="lnk1" style="top:770px">Create an account</div>
+            </div>
+
+            <div id="back" class="face">
+              <div class="sheen" id="sheenB"></div>
+              <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+              <div class="ttl" style="top:156px">Create account</div>
+              <div class="field" id="fn" style="top:252px;height:104px">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                <div class="val"><span class="ph" id="phn">Full name</span><span class="tx" id="tn"></span><span class="caret" id="cn"></span></div>
+              </div>
+              <div class="field" id="fe2" style="top:376px;height:104px">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
+                <div class="val"><span class="ph" id="phe2">Email</span><span class="tx" id="te2"></span><span class="caret" id="ce2"></span></div>
+              </div>
+              <div class="field" id="fp2" style="top:500px;height:104px">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <div class="val"><span class="ph">Password</span></div>
+              </div>
+              <div class="btn" style="top:652px;height:108px">
+                <div class="btn-bg"></div>
+                <div class="btn-label">Sign Up</div>
+              </div>
+              <div class="link" id="lnk2" style="top:796px">Have an account? <b id="login-word">Log in</b></div>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="4">
+    <div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div>
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#14123a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="5" data-hidden>
+    <div id="cta"><span>Comment <b>"CODE"</b> to get the source</span></div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const tl = gsap.timeline({ paused: true });
+
+/* ---------- parallax background: 3 layers at different z ---------- */
+const orbitBg = document.getElementById("bgorbit");
+const pal = [["#c7d2fe","#a5b4fc"],["#bae6fd","#7dd3fc"],["#e0e7ff","#c7d2fe"],["#ddd6fe","#c4b5fd"],["#ffffff","#e0e7ff"]];
+const layers = [
+  { z: -1100, n: 8, min: 130, max: 230, op: 0.5, travel: 160, rot: 25, sway: 40 },
+  { z: -600,  n: 7, min: 150, max: 270, op: 0.6, travel: 340, rot: 45, sway: 70 },
+  { z: -150,  n: 5, min: 170, max: 300, op: 0.7, travel: 620, rot: 70, sway: 110 }
+];
+const shapes = [];
+layers.forEach((L, li) => {
+  const s = 1800 / (1800 - L.z);
+  for (let i = 0; i < L.n; i++) {
+    const size = L.min + rnd() * (L.max - L.min);
+    const xs = -80 + rnd() * 1240, ys = -80 + rnd() * 2080;
+    const x = 540 + (xs - 540) / s, y = 960 + (ys - 960) / s;
+    const el = document.createElement("div");
+    el.className = "shape";
+    const c = pal[Math.floor(rnd() * pal.length)];
+    el.style.width = size + "px"; el.style.height = size * (0.75 + rnd() * 0.5) + "px";
+    el.style.left = (x - size / 2) + "px"; el.style.top = (y - size / 2) + "px";
+    el.style.borderRadius = (28 + rnd() * 22) + "%";
+    el.style.background = "linear-gradient(135deg," + c[0] + "," + c[1] + ")";
+    el.style.opacity = L.op;
+    orbitBg.appendChild(el);
+    shapes.push({ el, L, dir: rnd() > 0.5 ? 1 : -1, r0: rnd() * 40 - 20 });
+  }
+});
+shapes.forEach(s => gsap.set(s.el, { z: s.L.z, rotation: s.r0 }));
+shapes.forEach(s => {
+  tl.fromTo(s.el, { y: 0 }, { y: -s.L.travel, duration: 15, ease: "none" }, 0);
+  tl.fromTo(s.el, { x: -s.L.sway * s.dir }, { x: s.L.sway * s.dir, duration: 15, ease: "sine.inOut" }, 0);
+  tl.fromTo(s.el, { rotation: s.r0 }, { rotation: s.r0 + s.L.rot * s.dir, duration: 15, ease: "none" }, 0);
+});
+tl.fromTo("#bgorbit", { rotationY: -6, rotationX: 3 }, { rotationY: 6, rotationX: -3, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 170, y: 120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -150, y: -160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0 }, { x: -130, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#dots", { y: 0 }, { y: 88, duration: 15, ease: "none" }, 0);
+
+/* ---------- titles (readable at t=0) ---------- */
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+tl.fromTo("#t1", { y: 30, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.08);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.18);
+tl.fromTo("#t-badge span", { rotation: 0 }, { rotation: 2, duration: 1.2, repeat: 11, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0.8);
+
+/* ---------- 3D card setup ---------- */
+gsap.set("#entry", { visibility: "hidden" });
+gsap.set("#back", { rotationY: 180, z: -9 });
+gsap.set("#front", { z: 9 });
+gsap.set("#ground", { opacity: 0 });
+gsap.set("#sheenF", { x: -900 });
+gsap.set("#sheenB", { x: -900 });
+
+tl.set("#entry", { visibility: "visible" }, 0.2);
+tl.fromTo("#entry", { rotationX: 50, rotationY: -40, y: 320, scale: 0.72 }, { rotationX: 0, rotationY: 0, y: 0, scale: 1, duration: 1.1, ease: "back.out(1.4)" }, 0.2);
+tl.fromTo("#ground", { opacity: 0 }, { opacity: 0.8, duration: 0.7, ease: "power2.out", immediateRender: false }, 0.6);
+tl.fromTo("#orbit", { rotationY: -7, rotationX: 4 }, { rotationY: 7, rotationX: -3, duration: 15, ease: "sine.inOut" }, 0);
+
+/* pointer-following tilt, whole video */
+const wp = [[1.3,0,0],[2.5,-4,7],[3.8,3,-6],[5.2,-3,5],[6.6,4,-7],[8.0,-3,6],[9.4,3,-4],[10.8,-4,6],[12.2,2,-7],[13.6,-3,5],[15,1,-2]];
+tl.fromTo("#tilt", { rotationX: 0, rotationY: 0 }, { rotationX: wp[0][1], rotationY: wp[0][2], duration: 0.01, ease: "none" }, 0);
+for (let i = 1; i < wp.length; i++) {
+  tl.fromTo("#tilt", { rotationX: wp[i-1][1], rotationY: wp[i-1][2] }, { rotationX: wp[i][1], rotationY: wp[i][2], duration: wp[i][0] - wp[i-1][0], ease: "sine.inOut", immediateRender: false }, wp[i-1][0]);
+}
+
+/* sheen passes */
+[[1.0,"#sheenF"],[3.6,"#sheenF"],[5.0,"#sheenB"],[7.2,"#sheenB"],[9.0,"#sheenF"],[11.0,"#sheenF"]].forEach(a => {
+  tl.fromTo(a[1], { x: -900 }, { x: 900, duration: 2.0, ease: "power1.inOut", immediateRender: false }, a[0]);
+});
+
+/* ---------- typing helpers ---------- */
+function type(sel, str, start, per) {
+  for (let i = 0; i < str.length; i++) tl.set(sel, { textContent: str.slice(0, i + 1) }, start + i * per);
+}
+function focus(field, ph, caret, start, end) {
+  tl.set(field, { borderColor: "#4f46e5", backgroundColor: "#ffffff", boxShadow: "0 0 0 6px rgba(79,70,229,.16)" }, start);
+  tl.set(caret, { display: "inline-block" }, start);
+  if (ph) tl.set(ph, { display: "none" }, start + 0.2);
+  const reps = Math.max(1, Math.floor((end - start) / 0.3) - 1);
+  tl.fromTo(caret, { opacity: 1 }, { opacity: 0, duration: 0.3, repeat: reps, yoyo: true, ease: "steps(1)", immediateRender: false }, start);
+  tl.set(caret, { display: "none" }, end);
+  tl.set(field, { borderColor: "#dfe3fb", backgroundColor: "#f5f6ff", boxShadow: "0 0 0 0px rgba(79,70,229,0)" }, end);
+}
+
+/* front: email 1.5-2.7, password 2.75-3.6 */
+focus("#fe", "#phe", "#ce", 1.5, 2.7);
+type("#te", "hello@nova.app", 1.7, 0.07);
+focus("#fp", "#php", "#cp", 2.75, 3.65);
+gsap.set(".pd", { scale: 0 });
+document.querySelectorAll(".pd").forEach((d, i) => {
+  tl.fromTo(d, { scale: 0 }, { scale: 1, duration: 0.18, ease: "back.out(3)", immediateRender: false }, 2.95 + i * 0.075);
+});
+
+/* ---------- cursor + clicks ---------- */
+gsap.set("#cursor", { x: 880 - 6, y: 1700 - 4, opacity: 0, transformOrigin: "9% 5%" });
+gsap.set(".rip", { opacity: 0 });
+const tip = (x, y) => ({ x: x - 6, y: y - 4 });
+function click(t, x, y, rip) {
+  tl.fromTo("#cursor", { scale: 1 }, { scale: 0.8, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, t);
+  tl.fromTo(rip, { x: x, y: y, scale: 0.3, opacity: 0.7 }, { scale: 1.7, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, t);
+}
+const A = [540, 1413], B = [690, 1439], C = [540, 1280];
+
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 3.45);
+tl.fromTo("#cursor", { x: 874, y: 1696 }, { ...tip(A[0], A[1]), duration: 0.55, ease: "power3.inOut", immediateRender: false }, 3.45);
+click(4.0, A[0], A[1], "#r1");
+tl.fromTo("#lnk1", { scale: 1 }, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 4.0);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 4.3);
+
+/* flip to back: click at 4.0 */
+tl.fromTo("#flipper", { rotationY: 0 }, { rotationY: 180, duration: 0.95, ease: "power2.inOut", immediateRender: false }, 4.12);
+tl.fromTo("#flipper", { rotationZ: 0 }, { rotationZ: -5, duration: 0.47, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 4.12);
+tl.fromTo("#zlift", { z: 0 }, { z: 150, duration: 0.47, ease: "power2.out", immediateRender: false }, 4.12);
+tl.fromTo("#zlift", { z: 150 }, { z: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, 4.59);
+tl.fromTo("#ground", { scaleX: 1 }, { scaleX: 1.25, duration: 0.47, ease: "power2.out", immediateRender: false }, 4.12);
+tl.fromTo("#ground", { scaleX: 1.25 }, { scaleX: 1, duration: 0.5, ease: "power2.in", immediateRender: false }, 4.59);
+tl.fromTo("#ground", { opacity: 0.8 }, { opacity: 0.4, duration: 0.47, ease: "power2.out", immediateRender: false }, 4.12);
+tl.fromTo("#ground", { opacity: 0.4 }, { opacity: 0.8, duration: 0.5, ease: "power2.in", immediateRender: false }, 4.59);
+
+/* back: name 5.25-6.45, email 6.55-8.0 */
+focus("#fn", "#phn", "#cn", 5.25, 6.45);
+type("#tn", "Alex Morgan", 5.45, 0.09);
+focus("#fe2", "#phe2", "#ce2", 6.55, 8.05);
+type("#te2", "alex@nova.app", 6.75, 0.09);
+
+/* click "Log in" at 8.5 */
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 7.9);
+tl.fromTo("#cursor", { x: 880 - 6, y: 1700 - 4 }, { ...tip(B[0], B[1]), duration: 0.6, ease: "power3.inOut", immediateRender: false }, 7.9);
+click(8.5, B[0], B[1], "#r2");
+tl.fromTo("#login-word", { scale: 1 }, { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 8.5);
+
+/* flip back */
+tl.fromTo("#flipper", { rotationY: 180 }, { rotationY: 0, duration: 0.95, ease: "power2.inOut", immediateRender: false }, 8.62);
+tl.fromTo("#flipper", { rotationZ: 0 }, { rotationZ: 5, duration: 0.47, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 8.62);
+tl.fromTo("#zlift", { z: 0 }, { z: 150, duration: 0.47, ease: "power2.out", immediateRender: false }, 8.62);
+tl.fromTo("#zlift", { z: 150 }, { z: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, 9.09);
+tl.fromTo("#ground", { scaleX: 1 }, { scaleX: 1.25, duration: 0.47, ease: "power2.out", immediateRender: false }, 8.62);
+tl.fromTo("#ground", { scaleX: 1.25 }, { scaleX: 1, duration: 0.5, ease: "power2.in", immediateRender: false }, 9.09);
+tl.fromTo("#ground", { opacity: 0.8 }, { opacity: 0.4, duration: 0.47, ease: "power2.out", immediateRender: false }, 8.62);
+tl.fromTo("#ground", { opacity: 0.4 }, { opacity: 0.8, duration: 0.5, ease: "power2.in", immediateRender: false }, 9.09);
+
+/* cursor to Login, click at 9.5 */
+tl.fromTo("#cursor", { x: B[0] - 6, y: B[1] - 4 }, { ...tip(C[0], C[1]), duration: 0.7, ease: "power3.inOut", immediateRender: false }, 8.75);
+click(9.5, C[0], C[1], "#r3");
+tl.fromTo("#btn", { scale: 1, y: 0 }, { scale: 0.96, y: 6, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 9.5);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 9.9);
+tl.fromTo("#cursor", { x: C[0] - 6, y: C[1] - 4 }, { x: 800, y: 1560, duration: 0.5, ease: "power2.in", immediateRender: false }, 9.9);
+
+/* spinner -> green Welcome! */
+tl.fromTo("#btn-label", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 9.62);
+tl.fromTo("#spin", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 9.65);
+tl.fromTo("#spin", { rotation: 0 }, { rotation: 720, duration: 1.0, ease: "none", immediateRender: false }, 9.65);
+tl.fromTo("#spin", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 10.6);
+gsap.set("#btn-ok", { opacity: 0 });
+const tickLen = 49;
+gsap.set("#tick", { strokeDasharray: tickLen, strokeDashoffset: tickLen });
+tl.fromTo("#btn-ok", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 10.65);
+tl.fromTo("#tick", { strokeDashoffset: tickLen }, { strokeDashoffset: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 10.8);
+tl.fromTo("#zlift", { z: 0 }, { z: 90, duration: 0.3, ease: "power2.out", immediateRender: false }, 10.7);
+tl.fromTo("#zlift", { z: 90 }, { z: 0, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 11.0);
+tl.fromTo("#ground", { scaleX: 1 }, { scaleX: 1.12, duration: 0.3, ease: "power2.out", immediateRender: false }, 10.7);
+tl.fromTo("#ground", { scaleX: 1.12 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 11.0);
+
+/* ---------- CTA ---------- */
+gsap.set("#cta", { opacity: 0 });
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 11.8);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 12.4);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

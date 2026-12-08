@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff4f2; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#stageclip { position: absolute; inset: 0; z-index: 2; }
+#titleclip { position: absolute; inset: 0; z-index: 3; }
+#curclip { position: absolute; inset: 0; z-index: 4; }
+#matchclip { position: absolute; inset: 0; z-index: 5; }
+#chipclip { position: absolute; inset: 0; z-index: 6; }
+#endclip { position: absolute; inset: 0; z-index: 7; }
+
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #fff4f2 0%, #ffe3dc 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+#b1 { width: 680px; height: 680px; left: -240px; top: 200px; background: #fb7185; opacity: .38; }
+#b2 { width: 640px; height: 640px; right: -240px; top: 980px; background: #fdba74; opacity: .5; }
+#b3 { width: 560px; height: 560px; left: 240px; top: 1380px; background: #f9a8d4; opacity: .38; }
+.bk { position: absolute; border-radius: 50%; }
+#k1 { width: 120px; height: 120px; left: 70px; top: 700px; border: 8px solid rgba(244,63,94,.22); }
+#k2 { width: 70px; height: 70px; left: 930px; top: 640px; background: rgba(249,115,22,.22); }
+#k3 { width: 160px; height: 160px; left: 880px; top: 1500px; border: 10px solid rgba(249,115,22,.2); }
+#k4 { width: 54px; height: 54px; left: 90px; top: 1560px; background: rgba(244,63,94,.2); }
+
+#bug { position: absolute; top: 222px; left: 0; right: 0; text-align: center; }
+#bug span { display: inline-flex; align-items: center; gap: 12px; padding: 8px 28px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.78); color: #1b1024; font: 600 30px "Pop"; border: 2px solid rgba(244,63,94,.18); box-shadow: 0 14px 30px rgba(160,30,70,.14); }
+#bug img { width: 44px; height: 44px; display: block; }
+#tblock { position: absolute; inset: 0; }
+#t-1 { position: absolute; top: 296px; left: 0; right: 0; text-align: center; font: 800 112px/1 "Pop"; color: #1b1024; letter-spacing: -3px; }
+#t-2 { position: absolute; top: 404px; left: 0; right: 0; text-align: center; font: 800 122px/1 "Pop"; letter-spacing: -4px; }
+#t-2 span { background: linear-gradient(90deg, #e11d48, #ea580c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 534px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 2px 38px; border-radius: 999px; background: linear-gradient(90deg, #e11d48, #ea580c); color: #fff; font: 800 42px/1.4 "Pop"; box-shadow: 0 8px 0 #9f1239; }
+
+#stage { position: absolute; left: 0; top: 620px; width: 1080px; height: 980px; perspective: 2400px; perspective-origin: 50% 50%; }
+#scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+#ground { position: absolute; left: 150px; top: 700px; width: 780px; height: 150px; border-radius: 50%; background: radial-gradient(closest-side, rgba(150,30,70,.34), rgba(150,30,70,0)); }
+#halo { position: absolute; left: 90px; top: 60px; width: 900px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); }
+#sparks { position: absolute; left: 540px; top: 370px; width: 0; height: 0; transform-style: preserve-3d; }
+.sp { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; }
+.sp svg { width: 34px; height: 34px; display: block; }
+#deck, #deckIn, #deckFloat { position: absolute; transform-style: preserve-3d; }
+#deck { left: 220px; top: 20px; width: 640px; height: 700px; }
+#deckIn, #deckFloat { inset: 0; }
+.card { position: absolute; left: 0; top: 0; width: 640px; height: 700px; border-radius: 44px; background: #fff;
+  box-shadow: 0 60px 90px -20px rgba(160,30,70,.30), 0 22px 34px rgba(160,30,70,.14), inset 0 0 0 2px rgba(255,255,255,.95), inset 0 3px 0 #fff; }
+.cover { position: absolute; left: 16px; top: 16px; width: 608px; height: 410px; border-radius: 32px; overflow: hidden; }
+.cover svg { position: absolute; left: 0; top: 0; width: 608px; height: 410px; }
+.sheen { position: absolute; left: 0; top: -200px; width: 120px; height: 800px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.5) 50%, rgba(255,255,255,0)); }
+.spec { position: absolute; inset: 0; border-radius: 44px; background: linear-gradient(135deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 36%); }
+.shade { position: absolute; inset: 0; border-radius: 44px; background: #5a1432; opacity: 0; }
+.nm { position: absolute; left: 34px; top: 442px; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.nm b { font: 800 46px/1.2 "Pop"; color: #1b1024; }
+.nm i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c9b3bd; }
+.nm span { font: 600 30px/1.2 "Pop"; color: #6b5a66; }
+.chips { position: absolute; left: 34px; top: 524px; display: flex; gap: 12px; }
+.chips span { padding: 6px 20px; border-radius: 999px; font: 600 25px/1.4 "Pop"; }
+.ft { position: absolute; left: 34px; right: 34px; top: 614px; display: flex; justify-content: space-between; font: 600 25px/1.2 "Mono"; color: #6b5a66; }
+.ft em { font-style: normal; color: #15803d; }
+.stamp { position: absolute; font: 800 70px/1 "Pop"; letter-spacing: 3px; padding: 8px 24px; border: 8px solid; border-radius: 18px; background: rgba(255,255,255,.88); z-index: 5; }
+#s1, #s4 { left: 34px; top: 54px; color: #15803d; border-color: #16a34a; }
+#s2 { right: 34px; top: 54px; color: #b91c1c; border-color: #dc2626; }
+#s3 { left: 146px; top: 150px; color: #1d4ed8; border-color: #2563eb; }
+
+#btns { position: absolute; left: 0; width: 1080px; top: 832px; height: 116px; display: flex; justify-content: center; align-items: center; gap: 40px; transform-style: preserve-3d; }
+.b { width: 116px; height: 116px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 26px 40px rgba(160,30,70,.22), inset 0 3px 0 #fff, inset 0 0 0 2px rgba(255,255,255,.9); }
+.b.mid { width: 100px; height: 100px; }
+.b svg { width: 52px; height: 52px; display: block; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; }
+.rip { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 6px solid #e11d48; opacity: 0; }
+
+#match { position: absolute; left: 70px; top: 640px; width: 940px; height: 920px; border-radius: 64px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,233,226,.97)); border: 2px solid rgba(244,63,94,.2); box-shadow: 0 50px 120px rgba(190,40,80,.32); }
+#m-hearts { position: absolute; left: 470px; top: 480px; width: 0; height: 0; z-index: 1; }
+.mh { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; }
+.mh svg { width: 100%; height: 100%; display: block; }
+.av { position: absolute; top: 125px; width: 250px; height: 250px; border-radius: 50%; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 50px rgba(160,30,70,.3); z-index: 2; }
+.av svg { width: 230px; height: 230px; display: block; }
+#av1 { left: 240px; } #av2 { left: 450px; }
+#m-badge { position: absolute; left: 422px; top: 202px; width: 96px; height: 96px; z-index: 4; }
+#m-title { position: absolute; top: 420px; left: 0; right: 0; text-align: center; font: 800 92px/1.1 "Pop"; color: #1b1024; letter-spacing: -2px; z-index: 3; }
+#m-title span { background: linear-gradient(90deg, #e11d48, #ea580c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#m-sub { position: absolute; top: 542px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #4a3a45; z-index: 3; }
+#m-pill { position: absolute; top: 626px; left: 0; right: 0; text-align: center; z-index: 3; }
+#m-pill span { display: inline-flex; align-items: center; gap: 14px; padding: 8px 30px 8px 18px; border-radius: 999px; background: #fff; border: 2px solid rgba(225,29,72,.2); font: 600 34px/1.3 "Mono"; color: #1b1024; }
+#m-pill svg { width: 36px; height: 36px; display: block; }
+#m-btn { position: absolute; top: 740px; left: 210px; width: 520px; height: 110px; border-radius: 999px; overflow: hidden; background: linear-gradient(90deg, #e11d48, #ea580c); box-shadow: 0 10px 0 #9f1239, 0 30px 50px rgba(225,29,72,.35); display: grid; place-items: center; font: 800 46px/1 "Pop"; color: #fff; z-index: 3; }
+#m-shine { position: absolute; left: 0; top: -40px; width: 90px; height: 200px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0)); }
+
+#chip { position: absolute; top: 1596px; left: 0; right: 0; text-align: center; }
+#chip span { display: inline-flex; align-items: center; gap: 12px; padding: 12px 30px; border-radius: 999px; background: #1b1024; color: #fff; font: 600 30px/1.2 "Pop"; box-shadow: 0 12px 26px rgba(27,16,36,.3); }
+#chip svg { width: 26px; height: 26px; display: block; }
+
+#end { position: absolute; inset: 0; background: #0b0a1a; overflow: hidden; }
+.eg { position: absolute; border-radius: 50%; filter: blur(120px); }
+#g1 { width: 760px; height: 760px; left: -160px; top: 360px; background: #7c3aed; opacity: .5; }
+#g2 { width: 700px; height: 700px; left: 480px; top: 760px; background: #06b6d4; opacity: .38; }
+.ering { position: absolute; left: 400px; top: 620px; width: 280px; height: 280px; border-radius: 50%; border: 4px solid rgba(124,58,237,.7); opacity: 0; }
+#elogoWrap { position: absolute; left: 410px; top: 630px; width: 260px; height: 260px; }
+#elogo { width: 260px; height: 260px; display: block; }
+#ename { position: absolute; top: 930px; left: 0; right: 0; text-align: center; font: 800 76px/1.1 "Pop"; color: #fff; letter-spacing: -2px; }
+#ename span { color: #22d3ee; }
+#el1 { position: absolute; top: 1048px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #ece9ff; }
+#el2 { position: absolute; top: 1108px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #c9c4f5; }
+</style>
+<style>#bug { z-index: 60 !important; margin-top: -16px; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="46" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="47" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="48" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="49" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="50" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="51" data-volume="0.3"></audio>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85"></audio>
+  <audio id="sfx-1" src="./assets/pop.mp3" data-start="2.0" data-duration="0.18" data-track-index="32" data-volume="0.3"></audio>
+  <audio id="sfx-2" src="./assets/swipe.mp3" data-start="2.35" data-duration="0.35" data-track-index="33" data-volume="0.25"></audio>
+  <audio id="sfx-3" src="./assets/pop.mp3" data-start="4.4" data-duration="0.18" data-track-index="34" data-volume="0.3"></audio>
+  <audio id="sfx-4" src="./assets/swipe.mp3" data-start="4.75" data-duration="0.35" data-track-index="35" data-volume="0.25"></audio>
+  <audio id="sfx-5" src="./assets/click.mp3" data-start="6.3" data-duration="0.06" data-track-index="36" data-volume="0.35"></audio>
+  <audio id="sfx-6" src="./assets/swipe.mp3" data-start="6.4" data-duration="0.35" data-track-index="37" data-volume="0.25"></audio>
+  <audio id="sfx-7" src="./assets/pop.mp3" data-start="6.5" data-duration="0.18" data-track-index="38" data-volume="0.3"></audio>
+  <audio id="sfx-8" src="./assets/click.mp3" data-start="8.6" data-duration="0.06" data-track-index="39" data-volume="0.35"></audio>
+  <audio id="sfx-9" src="./assets/pop.mp3" data-start="8.75" data-duration="0.18" data-track-index="40" data-volume="0.3"></audio>
+  <audio id="sfx-10" src="./assets/swipe.mp3" data-start="8.85" data-duration="0.35" data-track-index="41" data-volume="0.25"></audio>
+  <audio id="sfx-11" src="./assets/whoosh.mp3" data-start="9.3" data-duration="0.7" data-track-index="42" data-volume="0.22"></audio>
+  <audio id="sfx-12" src="./assets/success.mp3" data-start="10.1" data-duration="1.0" data-track-index="43" data-volume="0.35"></audio>
+  <audio id="sfx-13" src="./assets/riser.mp3" data-start="11.9" data-duration="1.3" data-track-index="44" data-volume="0.2"></audio>
+  <audio id="sfx-14" src="./assets/whoosh.mp3" data-start="13.2" data-duration="0.7" data-track-index="45" data-volume="0.22"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div class="bk" id="k1"></div><div class="bk" id="k2"></div><div class="bk" id="k3"></div><div class="bk" id="k4"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="stage"><div id="scene">
+      <div id="halo"></div>
+      <div id="ground"></div>
+      <div id="sparks"></div>
+      <div id="deck"><div id="deckIn"><div id="deckFloat">
+
+        <div class="card" id="c4">
+          <div class="cover">
+            <svg viewBox="0 0 608 410">
+              <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#bef264"/></linearGradient></defs>
+              <rect width="608" height="410" fill="url(#g4)"/>
+              <circle cx="520" cy="60" r="130" fill="#fff" opacity=".18"/><circle cx="70" cy="380" r="120" fill="#fff" opacity=".16"/>
+              <g fill="#064e3b" opacity=".92"><rect x="410" y="40" width="170" height="44" rx="12"/><rect x="410" y="96" width="170" height="44" rx="12"/><rect x="410" y="152" width="170" height="44" rx="12"/></g>
+              <g fill="#bef264"><circle cx="432" cy="62" r="6"/><circle cx="432" cy="118" r="6"/><circle cx="432" cy="174" r="6"/></g>
+              <g fill="#fff" opacity=".7"><rect x="454" y="58" width="90" height="8" rx="4"/><rect x="454" y="114" width="70" height="8" rx="4"/><rect x="454" y="170" width="100" height="8" rx="4"/></g>
+              <g fill="#fff" opacity=".92"><ellipse cx="90" cy="70" rx="52" ry="16"/><rect x="38" y="70" width="104" height="60"/><ellipse cx="90" cy="130" rx="52" ry="16"/></g>
+              <path d="M60 100 Q90 114 120 100" stroke="#10b981" stroke-width="4" fill="none"/>
+              <path d="M144 100 H260 M260 100 V230" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+              <path d="M150 410 C150 318 220 288 304 288 C388 288 458 318 458 410 Z" fill="#064e3b"/>
+              <rect x="280" y="250" width="48" height="50" rx="20" fill="#b9794c"/>
+              <ellipse cx="304" cy="200" rx="62" ry="70" fill="#c98f6b"/>
+              <path d="M240 195 C236 130 276 118 304 118 C340 118 372 135 368 195 C350 168 322 160 304 160 C286 160 258 168 240 195Z" fill="#1f1a2e"/>
+              <g fill="none" stroke="#1f1a2e" stroke-width="5"><circle cx="280" cy="205" r="16"/><circle cx="328" cy="205" r="16"/><path d="M296 205 H312"/></g>
+              <path d="M286 238 Q304 252 322 238" stroke="#3b1d2e" stroke-width="5" fill="none"/>
+            </svg>
+            <div class="sheen" id="sh4"></div>
+          </div>
+          <div class="nm"><b>Arash</b><i></i><span>Backend</span></div>
+          <div class="chips"><span style="background:#dcfce7;color:#166534">Node.js</span><span style="background:#dcfce7;color:#166534">Postgres</span><span style="background:#dcfce7;color:#166534">Docker</span></div>
+          <div class="ft"><span>4.8 rating</span><em>Online now</em></div>
+          <div class="spec"></div><div class="shade"></div>
+          <div class="stamp" id="s4">LIKE</div>
+        </div>
+
+        <div class="card" id="c3">
+          <div class="cover">
+            <svg viewBox="0 0 608 410">
+              <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+              <radialGradient id="sph" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbcfe8"/></radialGradient></defs>
+              <rect width="608" height="410" fill="url(#g3)"/>
+              <circle cx="90" cy="360" r="130" fill="#fff" opacity=".16"/><circle cx="540" cy="330" r="90" fill="#fff" opacity=".14"/>
+              <polygon points="480,50 540,80 480,110 420,80" fill="#fff"/><polygon points="420,80 480,110 480,175 420,145" fill="#ddd6fe"/><polygon points="540,80 480,110 480,175 540,145" fill="#c4b5fd"/>
+              <circle cx="96" cy="100" r="52" fill="url(#sph)"/>
+              <circle cx="520" cy="270" r="34" fill="none" stroke="#fff" stroke-width="14" opacity=".85"/>
+              <path d="M150 410 C150 318 220 288 304 288 C388 288 458 318 458 410 Z" fill="#fff"/>
+              <rect x="280" y="250" width="48" height="50" rx="20" fill="#e8a88a"/>
+              <ellipse cx="304" cy="200" rx="62" ry="70" fill="#f2bfa0"/>
+              <circle cx="304" cy="110" r="32" fill="#6d28d9"/>
+              <path d="M240 195 C236 130 276 118 304 118 C340 118 372 135 368 195 C350 168 322 160 304 160 C286 160 258 168 240 195Z" fill="#6d28d9"/>
+              <circle cx="282" cy="207" r="5" fill="#3b1d2e"/><circle cx="326" cy="207" r="5" fill="#3b1d2e"/>
+              <path d="M286 236 Q304 250 322 236" stroke="#3b1d2e" stroke-width="5" fill="none"/>
+            </svg>
+            <div class="sheen" id="sh3"></div>
+          </div>
+          <div class="nm"><b>Maya</b><i></i><span>3D Artist</span></div>
+          <div class="chips"><span style="background:#f3e8ff;color:#6b21a8">Blender</span><span style="background:#f3e8ff;color:#6b21a8">Cinema 4D</span><span style="background:#f3e8ff;color:#6b21a8">Octane</span></div>
+          <div class="ft"><span>4.9 rating</span><em>Online now</em></div>
+          <div class="spec"></div><div class="shade"></div>
+          <div class="stamp" id="s3">SUPER</div>
+        </div>
+
+        <div class="card" id="c2">
+          <div class="cover">
+            <svg viewBox="0 0 608 410">
+              <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf5"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+              <rect width="608" height="410" fill="url(#g2)"/>
+              <circle cx="80" cy="370" r="130" fill="#fff" opacity=".15"/><circle cx="540" cy="360" r="100" fill="#fff" opacity=".13"/>
+              <g fill="none" stroke="#fff" stroke-width="6" opacity=".92"><ellipse cx="500" cy="110" rx="90" ry="34"/><ellipse cx="500" cy="110" rx="90" ry="34" transform="rotate(60 500 110)"/><ellipse cx="500" cy="110" rx="90" ry="34" transform="rotate(120 500 110)"/></g>
+              <circle cx="500" cy="110" r="13" fill="#fff"/>
+              <rect x="36" y="50" width="160" height="96" rx="16" fill="#1e1b4b" opacity=".88"/>
+              <circle cx="56" cy="68" r="5" fill="#fb7185"/><circle cx="74" cy="68" r="5" fill="#fbbf24"/><circle cx="92" cy="68" r="5" fill="#34d399"/>
+              <rect x="52" y="90" width="80" height="8" rx="4" fill="#a5b4fc"/><rect x="66" y="108" width="100" height="8" rx="4" fill="#67e8f9"/><rect x="52" y="126" width="60" height="8" rx="4" fill="#f9a8d4"/>
+              <path d="M150 410 C150 318 220 288 304 288 C388 288 458 318 458 410 Z" fill="#1e1b4b"/>
+              <rect x="280" y="250" width="48" height="50" rx="20" fill="#b9794c"/>
+              <ellipse cx="304" cy="200" rx="62" ry="70" fill="#c98f6b"/>
+              <path d="M240 195 C236 130 276 118 304 118 C340 118 372 135 368 195 C350 168 322 160 304 160 C286 160 258 168 240 195Z" fill="#1f1a2e"/>
+              <circle cx="282" cy="207" r="5" fill="#1f1a2e"/><circle cx="326" cy="207" r="5" fill="#1f1a2e"/>
+              <path d="M286 236 Q304 250 322 236" stroke="#3b1d2e" stroke-width="5" fill="none"/>
+            </svg>
+            <div class="sheen" id="sh2"></div>
+          </div>
+          <div class="nm"><b>Omid</b><i></i><span>React Dev</span></div>
+          <div class="chips"><span style="background:#e0e7ff;color:#3730a3">React</span><span style="background:#e0e7ff;color:#3730a3">TypeScript</span><span style="background:#e0e7ff;color:#3730a3">Next.js</span></div>
+          <div class="ft"><span>4.7 rating</span><em>Online now</em></div>
+          <div class="spec"></div><div class="shade"></div>
+          <div class="stamp" id="s2">NOPE</div>
+        </div>
+
+        <div class="card" id="c1">
+          <div class="cover">
+            <svg viewBox="0 0 608 410">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b8b"/><stop offset="1" stop-color="#ffb067"/></linearGradient></defs>
+              <rect width="608" height="410" fill="url(#g1)"/>
+              <circle cx="520" cy="70" r="140" fill="#fff" opacity=".18"/><circle cx="70" cy="360" r="120" fill="#fff" opacity=".15"/>
+              <rect x="400" y="50" width="170" height="116" rx="20" fill="#fff" opacity=".95"/>
+              <rect x="418" y="68" width="70" height="10" rx="5" fill="#fb7185"/><rect x="418" y="92" width="134" height="26" rx="8" fill="#ffe4e8"/><rect x="418" y="128" width="90" height="22" rx="8" fill="#fed7aa"/>
+              <circle cx="60" cy="70" r="18" fill="#7c3aed"/><circle cx="104" cy="70" r="18" fill="#fff"/><circle cx="148" cy="70" r="18" fill="#fde047"/>
+              <path d="M70 150 L70 210 L88 194 L100 222 L112 216 L100 190 L124 190Z" fill="#1b1024" stroke="#fff" stroke-width="4"/>
+              <ellipse cx="304" cy="240" rx="82" ry="92" fill="#3b1d2e"/>
+              <path d="M150 410 C150 318 220 288 304 288 C388 288 458 318 458 410 Z" fill="#fff"/>
+              <rect x="280" y="250" width="48" height="50" rx="20" fill="#e8a88a"/>
+              <ellipse cx="304" cy="200" rx="62" ry="70" fill="#f6c7a6"/>
+              <path d="M240 195 C236 130 276 118 304 118 C340 118 372 135 368 195 C350 168 322 160 304 160 C286 160 258 168 240 195Z" fill="#3b1d2e"/>
+              <circle cx="282" cy="207" r="5" fill="#3b1d2e"/><circle cx="326" cy="207" r="5" fill="#3b1d2e"/>
+              <path d="M286 236 Q304 250 322 236" stroke="#b4234f" stroke-width="5" fill="none"/>
+            </svg>
+            <div class="sheen" id="sh1"></div>
+          </div>
+          <div class="nm"><b>Lina</b><i></i><span>UI Designer</span></div>
+          <div class="chips"><span style="background:#ffe4e8;color:#9f1239">Figma</span><span style="background:#ffe4e8;color:#9f1239">Motion</span><span style="background:#ffe4e8;color:#9f1239">Design Systems</span></div>
+          <div class="ft"><span>4.9 rating</span><em>Online now</em></div>
+          <div class="spec"></div><div class="shade"></div>
+          <div class="stamp" id="s1">LIKE</div>
+        </div>
+
+      </div></div></div>
+
+      <div id="btns">
+        <div class="b" id="bx"><svg viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#f43f5e" stroke-width="3.4" fill="none"/></svg></div>
+        <div class="b mid" id="bs"><svg viewBox="0 0 24 24"><path id="starp" d="M12 2.5 L14.9 8.6 L21.5 9.4 L16.6 14 L17.9 20.6 L12 17.3 L6.1 20.6 L7.4 14 L2.5 9.4 L9.1 8.6Z" fill="#2563eb"/></svg></div>
+        <div class="b" id="bh"><svg viewBox="0 0 24 24"><path id="heartp" d="M12 21 C5 15 2 11 2 7.5 C2 4.5 4.4 2.5 7 2.5 C9 2.5 10.9 3.6 12 5.5 C13.1 3.6 15 2.5 17 2.5 C19.6 2.5 22 4.5 22 7.5 C22 11 19 15 12 21Z" fill="#16a34a"/></svg></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="bug"><span><img src="./assets/logo-v2.png" alt="">@codebrew.ui</span></div>
+    <div id="tblock">
+      <div id="t-1">Swipe</div>
+      <div id="t-2"><span>Cards UI</span></div>
+      <div id="t-badge"><span>Physics</span></div>
+    </div>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="rip" id="r4"></div>
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#1f1235" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="matchclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="4">
+    <div id="match">
+      <div id="m-hearts"></div>
+      <div class="av" id="av1"><svg viewBox="0 0 250 250">
+        <rect width="250" height="250" fill="#7c3aed"/><circle cx="200" cy="50" r="70" fill="#fff" opacity=".18"/>
+        <path d="M40 250 C40 190 90 168 125 168 C160 168 210 190 210 250Z" fill="#fff"/><rect x="108" y="140" width="34" height="36" rx="14" fill="#e8a88a"/>
+        <ellipse cx="125" cy="108" rx="46" ry="52" fill="#f6c7a6"/><path d="M78 100 C76 56 104 48 125 48 C150 48 174 58 172 100 C158 82 142 76 125 76 C108 76 92 82 78 100Z" fill="#1f1a2e"/>
+        <circle cx="108" cy="112" r="4" fill="#1f1a2e"/><circle cx="142" cy="112" r="4" fill="#1f1a2e"/><path d="M110 134 Q125 146 140 134" stroke="#3b1d2e" stroke-width="4" fill="none"/></svg></div>
+      <div class="av" id="av2"><svg viewBox="0 0 250 250">
+        <rect width="250" height="250" fill="#10b981"/><circle cx="50" cy="50" r="70" fill="#fff" opacity=".2"/>
+        <path d="M40 250 C40 190 90 168 125 168 C160 168 210 190 210 250Z" fill="#064e3b"/><rect x="108" y="140" width="34" height="36" rx="14" fill="#b9794c"/>
+        <ellipse cx="125" cy="108" rx="46" ry="52" fill="#c98f6b"/><path d="M78 100 C76 56 104 48 125 48 C150 48 174 58 172 100 C158 82 142 76 125 76 C108 76 92 82 78 100Z" fill="#1f1a2e"/>
+        <g fill="none" stroke="#1f1a2e" stroke-width="4"><circle cx="107" cy="112" r="13"/><circle cx="143" cy="112" r="13"/><path d="M120 112 H130"/></g><path d="M110 138 Q125 148 140 138" stroke="#3b1d2e" stroke-width="4" fill="none"/></svg></div>
+      <svg id="m-badge" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#e11d48" stroke="#fff" stroke-width="6"/><path d="M48 70 C28 54 22 44 22 36 C22 29 27 24 33 24 C39 24 44 27 48 33 C52 27 57 24 63 24 C69 24 74 29 74 36 C74 44 68 54 48 70Z" fill="#fff"/></svg>
+      <div id="m-title">It's a <span>Match!</span></div>
+      <div id="m-sub">You and Arash liked each other</div>
+      <div id="m-pill"><span><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><path id="mtick" d="M10 19 L16 25 L27 12" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round"/></svg><b id="m-num" style="font-weight:600">0</b>% match</span></div>
+      <div id="m-btn"><span>Say hello</span><div id="m-shine"></div></div>
+    </div>
+  </div>
+
+  <div id="chipclip" class="clip" data-start="0" data-duration="15" data-track-index="5">
+    <div id="chip"><span>source in comments <svg viewBox="0 0 26 26"><path d="M13 3 V21 M5 13 L13 21 L21 13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg></span></div>
+  </div>
+
+  <div id="endclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="6" data-hidden>
+    <div id="end">
+      <div class="eg" id="g1"></div><div class="eg" id="g2"></div>
+      <div class="ering" id="er1"></div><div class="ering" id="er2"></div>
+      <div id="elogoWrap"><img id="elogo" src="./assets/logo-v2.png" alt=""></div>
+      <div id="ename">codebrew<span>.ui</span></div>
+      <div id="el1">Comment "CODE" for the source</div>
+      <div id="el2">Follow for daily UI</div>
+    </div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+const sparkCols = ["#2563eb", "#38bdf8", "#fbbf24", "#60a5fa"];
+const sparks = [];
+const spEl = document.getElementById("sparks");
+for (let i = 0; i < 16; i++) {
+  const d = document.createElement("div"); d.className = "sp";
+  d.innerHTML = '<svg viewBox="0 0 34 34"><path d="M17 0 L21 13 L34 17 L21 21 L17 34 L13 21 L0 17 L13 13Z" fill="' + sparkCols[i % 4] + '"/></svg>';
+  spEl.appendChild(d);
+  const a = (i / 16) * Math.PI * 2 + rnd() * 0.3, dist = 400 + rnd() * 240;
+  sparks.push({ el: d, x: Math.cos(a) * dist, y: Math.sin(a) * dist, s: 0.8 + rnd() * 0.8 });
+}
+const heartCols = ["#f43f5e", "#fb923c", "#fb7185", "#c084fc", "#e11d48"];
+const hearts = [];
+const mhEl = document.getElementById("m-hearts");
+for (let i = 0; i < 28; i++) {
+  const d = document.createElement("div"); d.className = "mh";
+  d.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21 C5 15 2 11 2 7.5 C2 4.5 4.4 2.5 7 2.5 C9 2.5 10.9 3.6 12 5.5 C13.1 3.6 15 2.5 17 2.5 C19.6 2.5 22 4.5 22 7.5 C22 11 19 15 12 21Z" fill="' + heartCols[i % 5] + '"/></svg>';
+  mhEl.appendChild(d);
+  const wave = i < 18 ? 0 : 1;
+  const a = rnd() * Math.PI * 2, dist = (wave ? 240 : 300) + rnd() * 160;
+  hearts.push({ el: d, wave, x: Math.cos(a) * dist, y: Math.sin(a) * dist * 0.8 - 40, s: 0.6 + rnd() * 0.9, r: (rnd() - 0.5) * 120 });
+}
+
+gsap.set(".sp", { opacity: 0, scale: 0 });
+gsap.set(".mh", { opacity: 0, scale: 0 });
+gsap.set(".stamp", { opacity: 0, scale: 0.5 });
+gsap.set("#s1", { rotation: -16 }); gsap.set("#s4", { rotation: -16 });
+gsap.set("#s2", { rotation: 16 }); gsap.set("#s3", { rotation: -10 });
+gsap.set(".sheen", { rotation: 20, x: -400 });
+const D = [{ y: 0, s: 1, z: 0, sh: 0 }, { y: 56, s: 0.94, z: -60, sh: 0.08 }, { y: 104, s: 0.88, z: -120, sh: 0.16 }, { y: 148, s: 0.82, z: -180, sh: 0.24 }];
+["#c1", "#c2", "#c3", "#c4"].forEach((id, i) => {
+  gsap.set(id, { y: D[i].y, scale: D[i].s, z: D[i].z });
+  gsap.set(id + " .shade", { opacity: D[i].sh });
+});
+gsap.set("#cursor", { x: 820, y: 1250, opacity: 0, transformOrigin: "6px 4px" });
+gsap.set("#r1", { x: 455, y: 885 }); gsap.set("#r2", { x: 545, y: 885 });
+gsap.set("#r3", { x: 495, y: 1460 }); gsap.set("#r4", { x: 645, y: 1460 });
+gsap.set("#match", { opacity: 0 });
+gsap.set("#av1", { x: -620 }); gsap.set("#av2", { x: 620 });
+gsap.set("#m-badge", { scale: 0 });
+gsap.set("#m-title", { opacity: 0, scale: 0.7, y: 30 });
+gsap.set("#m-sub", { opacity: 0, y: 20 });
+gsap.set("#m-pill", { opacity: 0, y: 20 });
+gsap.set("#m-btn", { opacity: 0, scale: 0.6, y: 30 });
+gsap.set("#m-shine", { rotation: 20, x: -200 });
+gsap.set("#chip", { opacity: 0, y: 30 });
+const tick = document.getElementById("mtick");
+const TL = tick.getTotalLength();
+gsap.set(tick, { strokeDasharray: TL, strokeDashoffset: TL });
+gsap.set("#end", { clipPath: "circle(0% at 50% 42%)" });
+gsap.set("#elogo", { scale: 0 });
+gsap.set(["#ename", "#el1", "#el2"], { opacity: 0, y: 40 });
+
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 200, y: 160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -180, y: -200, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0, y: 0 }, { x: -220, y: -80, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#k1", { y: 0, rotation: 0 }, { y: -120, rotation: 120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#k2", { y: 0, x: 0 }, { y: 140, x: -60, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#k3", { y: 0, rotation: 0 }, { y: -160, rotation: -90, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#k4", { y: 0, x: 0 }, { y: -100, x: 80, duration: 15, ease: "sine.inOut" }, 0);
+
+tl.fromTo("#bug", { y: -20 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
+tl.fromTo("#t-1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.06);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+gsap.set("#tblock", { transformOrigin: "50% 296px" });
+tl.fromTo("#tblock", { scale: 1, y: 0 }, { scale: 0.86, y: -6, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 1.5);
+
+tl.fromTo("#scene", { rotationY: -16, rotationX: 8, scale: 1 }, { rotationY: -4, rotationX: 2, duration: 1.1, ease: "power2.inOut" }, 0);
+tl.fromTo("#scene", { rotationY: -4, rotationX: 2, scale: 1 }, { rotationY: 9, rotationX: 3, scale: 1.03, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 1.55);
+tl.fromTo("#scene", { rotationY: 9, rotationX: 3, scale: 1.03 }, { rotationY: -2, rotationX: 2, scale: 1, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 2.5);
+tl.fromTo("#scene", { rotationY: -2, rotationX: 2, scale: 1 }, { rotationY: -9, rotationX: 3, scale: 1.03, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 3.8);
+tl.fromTo("#scene", { rotationY: -9, rotationX: 3, scale: 1.03 }, { rotationY: 0, rotationX: -4, scale: 1, duration: 1.05, ease: "power2.inOut", immediateRender: false }, 4.85);
+tl.fromTo("#scene", { rotationY: 0, rotationX: -4, scale: 1 }, { rotationY: 3, rotationX: 5, scale: 1.06, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 6.35);
+tl.fromTo("#scene", { rotationY: 3, rotationX: 5, scale: 1.06 }, { rotationY: 0, rotationX: 2, scale: 1, duration: 1.2, ease: "power2.inOut", immediateRender: false }, 7.2);
+tl.fromTo("#scene", { rotationY: 0, rotationX: 2, scale: 1 }, { rotationY: 0, rotationX: 1, scale: 1.14, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 8.95);
+tl.fromTo("#scene", { rotationY: 0, rotationX: 1, scale: 1.14 }, { rotationY: 5, rotationX: 2, scale: 1.06, duration: 3.4, ease: "sine.inOut", immediateRender: false }, 9.8);
+
+tl.fromTo("#deckIn", { y: 90, scale: 0.94 }, { y: 0, scale: 1, duration: 1.1, ease: "expo.out" }, 0);
+tl.fromTo("#c1", { rotation: -5 }, { rotation: 0, duration: 1.0, ease: "expo.out" }, 0);
+tl.fromTo("#c2", { rotation: 8 }, { rotation: 0, duration: 1.0, ease: "expo.out" }, 0);
+tl.fromTo("#c3", { rotation: -10 }, { rotation: 0, duration: 1.0, ease: "expo.out" }, 0);
+tl.fromTo("#c4", { rotation: 12 }, { rotation: 0, duration: 1.0, ease: "expo.out" }, 0);
+tl.fromTo("#deckFloat", { y: -8 }, { y: 8, duration: 1.875, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0);
+tl.fromTo("#deckFloat", { rotationZ: -0.8 }, { rotationZ: 0.8, duration: 2.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0);
+tl.fromTo("#bx", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.1);
+tl.fromTo("#bs", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.2);
+tl.fromTo("#bh", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.3);
+[0.5, 1.0, 1.5, 2.0].forEach((st, i) => {
+  tl.fromTo("#sh" + (i + 1), { x: -400 }, { x: 900, duration: 1.1, repeat: 4, repeatDelay: 1.7, ease: "power1.inOut" }, st);
+});
+
+const promote = (id, a, b, t) => {
+  tl.fromTo(id, { y: D[a].y, scale: D[a].s, z: D[a].z }, { y: D[b].y, scale: D[b].s, z: D[b].z, duration: 1.1, ease: "elastic.out(1,0.6)", immediateRender: false }, t);
+  tl.fromTo(id + " .shade", { opacity: D[a].sh }, { opacity: D[b].sh, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+};
+const stampPop = (id, t) => tl.fromTo(id, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t);
+const press = (t) => tl.fromTo("#cursor", { scale: 1 }, { scale: 0.84, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, t);
+const ripple = (id, t) => {
+  tl.fromTo(id, { scale: 0.3, opacity: 0.85 }, { scale: 1.7, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, t);
+};
+
+// moment 1: LIKE
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.75);
+tl.fromTo("#cursor", { x: 820, y: 1250 }, { x: 494, y: 926, duration: 0.75, ease: "power3.inOut", immediateRender: false }, 0.75);
+press(1.5); ripple("#r1", 1.5);
+tl.fromTo("#cursor", { x: 494, y: 926 }, { x: 774, y: 952, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 1.6);
+tl.fromTo("#c1", { x: 0, y: 0, rotation: 0 }, { x: 280, y: 26, rotation: 14, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 1.6);
+stampPop("#s1", 2.0);
+tl.fromTo("#c1", { x: 280 }, { x: 1250, duration: 0.8, ease: "power2.out", immediateRender: false }, 2.35);
+tl.fromTo("#c1", { y: 26 }, { y: 220, duration: 0.8, ease: "power1.in", immediateRender: false }, 2.35);
+tl.fromTo("#c1", { rotation: 14 }, { rotation: 42, duration: 0.8, ease: "back.out(2.4)", immediateRender: false }, 2.35);
+tl.fromTo("#cursor", { x: 774, y: 952 }, { x: 860, y: 1010, duration: 0.45, ease: "power2.out", immediateRender: false }, 2.35);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 2.45);
+tl.set("#c1", { display: "none" }, 3.3);
+promote("#c2", 1, 0, 2.45); promote("#c3", 2, 1, 2.5); promote("#c4", 3, 2, 2.55);
+
+// moment 2: NOPE
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 3.45);
+tl.fromTo("#cursor", { x: 840, y: 1250 }, { x: 584, y: 926, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 3.45);
+press(3.95); ripple("#r2", 3.95);
+tl.fromTo("#cursor", { x: 584, y: 926 }, { x: 304, y: 952, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.0);
+tl.fromTo("#c2", { x: 0, y: 0, rotation: 0 }, { x: -280, y: 26, rotation: -14, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.0);
+stampPop("#s2", 4.4);
+tl.fromTo("#c2", { x: -280 }, { x: -1250, duration: 0.8, ease: "power2.out", immediateRender: false }, 4.75);
+tl.fromTo("#c2", { y: 26 }, { y: 220, duration: 0.8, ease: "power1.in", immediateRender: false }, 4.75);
+tl.fromTo("#c2", { rotation: -14 }, { rotation: -42, duration: 0.8, ease: "back.out(2.4)", immediateRender: false }, 4.75);
+tl.fromTo("#cursor", { x: 304, y: 952 }, { x: 220, y: 1010, duration: 0.45, ease: "power2.out", immediateRender: false }, 4.75);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 4.85);
+tl.set("#c2", { display: "none" }, 5.6);
+promote("#c3", 1, 0, 4.85); promote("#c4", 2, 1, 4.9);
+
+// moment 3: SUPER via star
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 5.5);
+tl.fromTo("#cursor", { x: 820, y: 1380 }, { x: 534, y: 1501, duration: 0.7, ease: "power3.inOut", immediateRender: false }, 5.5);
+tl.fromTo("#bs", { scale: 1 }, { scale: 1.12, duration: 0.15, ease: "power2.out", immediateRender: false }, 6.1);
+press(6.3); ripple("#r3", 6.3);
+tl.fromTo("#bs", { scale: 1.12 }, { scale: 0.88, duration: 0.1, ease: "power2.in", immediateRender: false }, 6.3);
+tl.fromTo("#bs", { scale: 0.88 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 6.4);
+tl.fromTo("#bs", { backgroundColor: "#ffffff" }, { backgroundColor: "#2563eb", duration: 0.15, immediateRender: false }, 6.3);
+tl.fromTo("#starp", { fill: "#2563eb" }, { fill: "#ffffff", duration: 0.15, immediateRender: false }, 6.3);
+tl.fromTo("#bs", { backgroundColor: "#2563eb" }, { backgroundColor: "#ffffff", duration: 0.4, immediateRender: false }, 7.2);
+tl.fromTo("#starp", { fill: "#ffffff" }, { fill: "#2563eb", duration: 0.4, immediateRender: false }, 7.2);
+tl.fromTo("#cursor", { x: 534, y: 1501 }, { x: 600, y: 1570, duration: 0.45, ease: "power2.out", immediateRender: false }, 6.5);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 6.55);
+stampPop("#s3", 6.4);
+tl.fromTo("#c3", { y: 0 }, { y: -1250, duration: 0.8, ease: "back.in(1.7)", immediateRender: false }, 6.4);
+tl.fromTo("#c3", { rotation: 0 }, { rotation: -10, duration: 0.8, ease: "power2.in", immediateRender: false }, 6.4);
+tl.fromTo("#c3", { scale: 1 }, { scale: 0.9, duration: 0.8, ease: "power2.in", immediateRender: false }, 6.4);
+tl.fromTo("#c3", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 6.7);
+tl.set("#c3", { display: "none" }, 7.3);
+sparks.forEach((p, i) => {
+  const t = 6.5 + (i % 4) * 0.03;
+  tl.fromTo(p.el, { x: 0, y: 0, scale: 0, rotation: 0 }, { x: p.x, y: p.y, scale: p.s, rotation: 180, duration: 1.0, ease: "expo.out", immediateRender: false }, t);
+  tl.fromTo(p.el, { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, t);
+  tl.fromTo(p.el, { opacity: 1 }, { opacity: 0, duration: 0.5, immediateRender: false }, t + 0.6);
+});
+promote("#c4", 1, 0, 6.55);
+
+// moment 4: heart + match
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 7.5);
+tl.fromTo("#cursor", { x: 820, y: 1570 }, { x: 684, y: 1501, duration: 0.9, ease: "power3.inOut", immediateRender: false }, 7.5);
+tl.fromTo("#bh", { scale: 1 }, { scale: 1.1, duration: 0.15, ease: "power2.out", immediateRender: false }, 8.4);
+press(8.6); ripple("#r4", 8.6);
+tl.fromTo("#bh", { scale: 1.1 }, { scale: 0.88, duration: 0.1, ease: "power2.in", immediateRender: false }, 8.6);
+tl.fromTo("#bh", { scale: 0.88 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 8.7);
+tl.fromTo("#bh", { backgroundColor: "#ffffff" }, { backgroundColor: "#16a34a", duration: 0.15, immediateRender: false }, 8.6);
+tl.fromTo("#heartp", { fill: "#16a34a" }, { fill: "#ffffff", duration: 0.15, immediateRender: false }, 8.6);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 8.85);
+stampPop("#s4", 8.75);
+tl.fromTo("#c4", { x: 0 }, { x: 1250, duration: 0.8, ease: "back.in(1.4)", immediateRender: false }, 8.85);
+tl.fromTo("#c4", { y: 0 }, { y: 120, duration: 0.8, ease: "power1.in", immediateRender: false }, 8.85);
+tl.fromTo("#c4", { rotation: 0 }, { rotation: 26, duration: 0.8, ease: "power2.in", immediateRender: false }, 8.85);
+
+tl.fromTo("#match", { opacity: 0, scale: 0.86, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "expo.out", immediateRender: false }, 9.35);
+tl.fromTo("#av1", { x: -620 }, { x: 0, duration: 0.75, ease: "back.out(1.2)", immediateRender: false }, 9.45);
+tl.fromTo("#av2", { x: 620 }, { x: 0, duration: 0.75, ease: "back.out(1.2)", immediateRender: false }, 9.45);
+tl.fromTo("#av1", { rotation: 0, scale: 1 }, { rotation: -6, scale: 1.1, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 10.1);
+tl.fromTo("#av2", { rotation: 0, scale: 1 }, { rotation: 6, scale: 1.1, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 10.1);
+tl.fromTo("#av1", { y: 0 }, { y: -8, duration: 1.5, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.6);
+tl.fromTo("#av2", { y: 0 }, { y: 8, duration: 1.5, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 10.6);
+tl.fromTo("#m-badge", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(3)", immediateRender: false }, 10.1);
+tl.fromTo("#m-title", { opacity: 0, scale: 0.7, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 10.15);
+tl.fromTo("#m-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 10.35);
+tl.fromTo("#m-pill", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 10.5);
+const proxy = { v: 0 };
+tl.fromTo(proxy, { v: 0 }, { v: 98, duration: 0.8, ease: "power2.out", immediateRender: false, onUpdate: () => { document.getElementById("m-num").textContent = String(Math.round(proxy.v)); } }, 10.55);
+tl.fromTo(tick, { strokeDashoffset: TL }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, 11.0);
+tl.fromTo("#m-btn", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(2.5)", immediateRender: false }, 10.7);
+tl.fromTo("#m-btn", { scale: 1 }, { scale: 1.04, duration: 0.6, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 11.3);
+tl.fromTo("#m-shine", { x: -200 }, { x: 700, duration: 0.9, repeat: 2, repeatDelay: 0.5, ease: "power1.inOut", immediateRender: false }, 11.4);
+hearts.forEach((p, i) => {
+  const t = (p.wave ? 11.4 : 10.1) + (i % 6) * 0.025;
+  tl.fromTo(p.el, { x: 0, y: 0, scale: 0, rotation: 0 }, { x: p.x, y: p.y, scale: p.s, rotation: p.r, duration: 1.4, ease: "expo.out", immediateRender: false }, t);
+  tl.fromTo(p.el, { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, t);
+  tl.fromTo(p.el, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, t + 0.9);
+});
+
+// chip + end card
+tl.fromTo("#chip", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)", immediateRender: false }, 10.6);
+tl.fromTo("#chip", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 12.9);
+
+tl.fromTo("#end", { clipPath: "circle(0% at 50% 42%)" }, { clipPath: "circle(130% at 50% 42%)", duration: 0.8, ease: "power3.inOut" }, 13.2);
+tl.fromTo("#elogo", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.2)", immediateRender: false }, 13.55);
+tl.fromTo("#ename", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 13.75);
+tl.fromTo("#el1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 13.95);
+tl.fromTo("#el2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 14.1);
+tl.fromTo("#elogoWrap", { y: 0 }, { y: -16, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 13.6);
+tl.fromTo("#g1", { x: 0, y: 0 }, { x: 140, y: -90, duration: 1.8, ease: "sine.inOut" }, 13.2);
+tl.fromTo("#g2", { x: 0, y: 0 }, { x: -140, y: 80, duration: 1.8, ease: "sine.inOut" }, 13.2);
+tl.fromTo("#er1", { scale: 0.7, opacity: 0.6 }, { scale: 2.4, opacity: 0, duration: 1.4, ease: "power2.out", repeat: 1, repeatDelay: 0.05 }, 13.55);
+tl.fromTo("#er2", { scale: 0.7, opacity: 0.6 }, { scale: 2.4, opacity: 0, duration: 1.4, ease: "power2.out", repeat: 1, repeatDelay: 0.05 }, 14.0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

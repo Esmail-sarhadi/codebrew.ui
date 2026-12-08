@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07226b; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#stageclip { position: absolute; inset: 0; z-index: 2; }
+#titleclip { position: absolute; inset: 0; z-index: 3; }
+#touchclip { position: absolute; inset: 0; z-index: 4; }
+#endclip { position: absolute; inset: 0; z-index: 10; }
+#defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- background ---------- */
+.bgl { position: absolute; inset: 0; }
+#bgDay { background: linear-gradient(180deg, #07226b 0%, #0f3fae 32%, #1d6fe0 62%, #4aa8f5 100%); }
+#bgRain { background: linear-gradient(180deg, #0a101c 0%, #16233a 35%, #22344f 65%, #35506f 100%); opacity: 0; }
+#bgNight { background: linear-gradient(180deg, #05030f 0%, #0d0a2b 40%, #1b1450 75%, #2d2070 100%); opacity: 0; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+#b1 { width: 640px; height: 640px; left: -220px; top: 520px; background: #38bdf8; opacity: .28; }
+#b2 { width: 600px; height: 600px; right: -240px; top: 1060px; background: #6366f1; opacity: .3; }
+#b3 { width: 520px; height: 520px; left: 300px; top: 1380px; background: #22d3ee; opacity: .2; }
+#bgStars { position: absolute; inset: 0; opacity: 0; }
+.bs { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+#flash { position: absolute; inset: 0; background: #dbe8ff; opacity: 0; }
+
+/* ---------- stage ---------- */
+#stage { position: absolute; left: 0; top: 600px; width: 1080px; height: 1000px; perspective: 2400px; perspective-origin: 50% 50%; }
+#cam { position: absolute; inset: 0; transform-style: preserve-3d; }
+.orb { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(150,205,255,.38), rgba(150,205,255,0)); }
+.cardw { position: absolute; left: 130px; top: 10px; width: 820px; height: 980px; transform-style: preserve-3d; }
+.cardf { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cdrop { position: absolute; left: 50px; top: 80px; width: 740px; height: 930px; border-radius: 60px; background: rgba(0,8,50,.5); filter: blur(44px); }
+.cback { position: absolute; left: 34px; top: 34px; width: 752px; height: 912px; border-radius: 52px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 2px rgba(255,255,255,.22); }
+.face { position: absolute; inset: 0; border-radius: 56px; overflow: hidden;
+  background: linear-gradient(165deg, rgba(255,255,255,.3) 0%, rgba(120,165,255,.16) 20%, rgba(10,26,92,.64) 44%, rgba(6,14,62,.8) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.3), inset 0 3px 0 rgba(255,255,255,.6), inset 0 -50px 90px rgba(130,175,255,.12); }
+.glint { position: absolute; left: -140px; top: -180px; width: 560px; height: 460px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.2), rgba(255,255,255,0)); }
+.sheen { position: absolute; left: 0; top: -200px; width: 230px; height: 1400px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.2) 50%, rgba(255,255,255,0)); }
+.scene3d { position: absolute; left: 0; top: 0; width: 820px; height: 300px; transform-style: preserve-3d; }
+
+.win { position: absolute; left: 14px; top: 14px; width: 792px; height: 276px; border-radius: 44px; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+.win.day { background: linear-gradient(180deg, #1b5fd6 0%, #3b8df0 55%, #8cc8ff 100%); }
+.win.rain { background: linear-gradient(180deg, #5d7494 0%, #8ea4c0 100%); }
+.win.night { background: linear-gradient(180deg, #0a0626 0%, #1c1459 60%, #4b2a8c 100%); }
+.windark { position: absolute; inset: 0; background: linear-gradient(180deg, #0e1626 0%, #2b3a52 100%); opacity: 0; }
+.far { position: absolute; inset: 0; }
+.bd { position: absolute; bottom: 36px; }
+.lw { position: absolute; width: 5px; height: 7px; background: #fde68a; opacity: .85; }
+.gnd { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: linear-gradient(180deg, rgba(160,200,255,.12), rgba(160,200,255,.4)); }
+.gndn { background: linear-gradient(180deg, rgba(120,90,220,.12), rgba(120,90,220,.4)); }
+.rp { position: absolute; width: 150px; height: 34px; margin-left: -75px; margin-top: -17px; border-radius: 50%; border: 3px solid rgba(235,245,255,.85); opacity: 0; }
+.rb, .rf { position: absolute; left: 0; top: 0; width: 3px; border-radius: 2px; opacity: 0; transform-origin: 50% 0%; }
+.rb { background: linear-gradient(180deg, rgba(200,225,255,0), rgba(200,225,255,.9)); }
+.rf { background: linear-gradient(180deg, rgba(235,245,255,0), rgba(235,245,255,1)); }
+.rainF { position: absolute; left: 14px; top: 14px; width: 792px; height: 276px; overflow: hidden; border-radius: 44px; }
+.wflash { position: absolute; inset: 0; background: #e6f0ff; opacity: 0; }
+.st { position: absolute; width: 22px; height: 22px; }
+.st svg { display: block; width: 100%; height: 100%; }
+
+.cl { position: absolute; }
+.cs { display: block; width: 100%; aspect-ratio: 260 / 120; overflow: visible; filter: drop-shadow(0 16px 16px rgba(4,14,60,.4)); }
+.sunw { position: absolute; left: 220px; top: -40px; width: 380px; height: 380px; }
+.rays { position: absolute; inset: 0; }
+.rays svg { display: block; width: 380px; height: 380px; }
+.core { position: absolute; left: 102px; top: 102px; width: 176px; height: 176px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fffbd0 0%, #fde047 42%, #fb923c 100%);
+  box-shadow: 0 0 60px 20px rgba(253,224,71,.65), 0 0 140px 60px rgba(251,146,60,.35), inset -12px -16px 30px rgba(234,88,12,.4); }
+.shock { position: absolute; left: 90px; top: 90px; width: 200px; height: 200px; margin: 0; border-radius: 50%; border: 5px solid rgba(253,224,71,.85); opacity: 0; }
+.moonw { position: absolute; left: 325px; top: 65px; width: 170px; height: 170px; }
+.moonhalo { position: absolute; left: -120px; top: -120px; width: 410px; height: 410px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,210,255,.4), rgba(200,210,255,0)); }
+.moon { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffffff 0%, #e8edff 45%, #b9c3e6 100%); box-shadow: 0 0 50px 14px rgba(190,200,255,.5), inset -14px -16px 26px rgba(90,100,160,.45); }
+.crt { position: absolute; border-radius: 50%; background: rgba(130,140,190,.38); }
+.bolt { position: absolute; left: 340px; top: 70px; width: 130px; height: 230px; opacity: 0; filter: drop-shadow(0 0 14px rgba(255,248,170,.95)); }
+
+.city { position: absolute; left: 56px; top: 312px; display: flex; align-items: center; gap: 14px; font: 800 54px/1.1 "Pop"; letter-spacing: -1px; color: #fff; }
+.city svg { width: 34px; height: 34px; }
+.sub { position: absolute; left: 58px; top: 376px; font: 600 24px/1.3 "Pop"; color: #d6e4ff; }
+.temp { position: absolute; left: 46px; top: 412px; font: 800 196px/1 "Pop"; letter-spacing: -8px; color: #fff; text-shadow: 0 10px 30px rgba(0,10,60,.45); }
+.cond { position: absolute; right: 56px; top: 470px; text-align: right; font: 800 56px/1.1 "Pop"; color: #fff; }
+.hl { position: absolute; right: 56px; top: 540px; text-align: right; font: 600 28px/1.3 "Pop"; color: #e1ecff; }
+.hstrip { position: absolute; left: 28px; top: 626px; width: 764px; height: 146px; border-radius: 34px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), inset 0 2px 0 rgba(255,255,255,.35); }
+.hview { position: absolute; left: 22px; top: 0; width: 720px; height: 146px; overflow: hidden; }
+.htrack { position: absolute; left: 0; top: 0; width: 1200px; height: 146px; }
+.hi { position: absolute; top: 9px; width: 120px; height: 128px; text-align: center; }
+.hi .ht { position: absolute; left: 0; right: 0; top: 8px; font: 600 24px/1.3 "Pop"; color: #dce8ff; }
+.hi .ic { position: absolute; left: 35px; top: 44px; width: 50px; height: 50px; }
+.hi .hv { position: absolute; left: 0; right: 0; top: 94px; font: 600 30px/1.2 "Mono"; color: #fff; }
+.sel { position: absolute; top: 9px; width: 106px; height: 128px; border-radius: 28px; background: linear-gradient(180deg, #2563eb, #4338ca); box-shadow: 0 12px 30px rgba(67,56,202,.65), inset 0 2px 0 rgba(255,255,255,.4); }
+.sel2 { opacity: 0; }
+.crip { position: absolute; top: 33px; width: 80px; height: 80px; border-radius: 50%; border: 4px solid rgba(255,255,255,.9); opacity: 0; }
+.drow { position: absolute; left: 56px; width: 708px; height: 36px; display: flex; align-items: center; }
+.dd { width: 110px; font: 600 26px/1 "Pop"; color: #fff; }
+.di { width: 36px; height: 36px; margin-right: 22px; }
+.dlo { width: 56px; text-align: right; font: 600 26px/1 "Mono"; color: #c9daff; }
+.dbar { flex: 1; height: 10px; border-radius: 5px; background: rgba(255,255,255,.18); position: relative; margin: 0 18px; }
+.dfill { position: absolute; top: 0; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7dd3fc, #fbbf24); }
+.dhi { width: 56px; font: 600 26px/1 "Mono"; color: #fff; }
+
+/* ---------- titles ---------- */
+#brand { position: absolute; top: 222px; left: 0; right: 0; text-align: center; }
+#brand span { display: inline-flex; align-items: center; gap: 14px; padding: 10px 30px 10px 14px; border-radius: 999px; background: rgba(8,16,60,.55); border: 2px solid rgba(255,255,255,.3); color: #fff; font: 600 30px/1 "Pop"; }
+#brand img { width: 44px; height: 44px; display: block; }
+#tg { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; transform-origin: 540px 296px; }
+#t-1 { position: absolute; top: 298px; left: 0; right: 0; text-align: center; font: 800 104px/1 "Pop"; color: #fff; letter-spacing: -3px; }
+#t-2 { position: absolute; top: 404px; left: 0; right: 0; text-align: center; font: 800 116px/1 "Pop"; letter-spacing: -3px; }
+#t-2 span { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 550px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 2px 40px; border-radius: 999px; background: #fff; color: #0b2a7a; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 rgba(8,20,90,.55); }
+#chip { position: absolute; top: 1644px; left: 0; right: 0; text-align: center; opacity: 0; }
+#chip span { display: inline-block; padding: 12px 32px; border-radius: 999px; background: rgba(8,16,60,.78); border: 2px solid rgba(255,255,255,.35); color: #fff; font: 600 30px/1.2 "Pop"; }
+#chip i { display: inline-block; font-style: normal; margin-left: 6px; }
+
+/* ---------- touch ---------- */
+#tdot { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin-left: -52px; margin-top: -52px; border-radius: 50%; background: rgba(255,255,255,.28); border: 3px solid rgba(255,255,255,.8); box-shadow: 0 10px 30px rgba(0,10,60,.35); opacity: 0; }
+#tring { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin-left: -52px; margin-top: -52px; border-radius: 50%; border: 4px solid rgba(255,255,255,.85); opacity: 0; }
+
+/* ---------- end card ---------- */
+#endp { position: absolute; inset: 0; background: #0b0a1a; overflow: hidden; }
+.eg { position: absolute; border-radius: 50%; filter: blur(80px); }
+#eg1 { width: 760px; height: 760px; left: -200px; top: 380px; background: #7c3aed; opacity: .5; }
+#eg2 { width: 700px; height: 700px; right: -220px; top: 900px; background: #06b6d4; opacity: .38; }
+#elogo { position: absolute; left: 410px; top: 630px; width: 260px; height: 260px; border-radius: 58px; box-shadow: 0 30px 80px rgba(124,58,237,.55); }
+#ering { position: absolute; left: 410px; top: 630px; width: 260px; height: 260px; border-radius: 58px; border: 4px solid rgba(6,182,212,.8); opacity: 0; }
+#ename { position: absolute; top: 940px; left: 0; right: 0; text-align: center; font: 800 76px/1.1 "Pop"; color: #fff; letter-spacing: -2px; }
+#ename b { color: #06b6d4; font-weight: 800; }
+#el1 { position: absolute; top: 1056px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #e7e5ff; }
+#el2 { position: absolute; top: 1112px; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #c4b5fd; }
+</style>
+<style>#brand { z-index: 60 !important; margin-top: -16px; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="45" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="46" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="47" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="48" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="49" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="50" data-volume="0.3"></audio>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85"></audio>
+  <audio id="sfx-1" src="./assets/whoosh.mp3" data-start="0.15" data-duration="0.7" data-track-index="32" data-volume="0.22"></audio>
+  <audio id="sfx-2" src="./assets/pop.mp3" data-start="2.3" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="sfx-3" src="./assets/click.mp3" data-start="3.7" data-duration="0.06" data-track-index="34" data-volume="0.35"></audio>
+  <audio id="sfx-4" src="./assets/whoosh.mp3" data-start="4.0" data-duration="0.7" data-track-index="35" data-volume="0.22"></audio>
+  <audio id="sfx-5" src="./assets/pop.mp3" data-start="6.4" data-duration="0.18" data-track-index="36" data-volume="0.3"></audio>
+  <audio id="sfx-6" src="./assets/whoosh.mp3" data-start="7.0" data-duration="0.7" data-track-index="37" data-volume="0.12"></audio>
+  <audio id="sfx-7" src="./assets/click.mp3" data-start="8.0" data-duration="0.06" data-track-index="38" data-volume="0.35"></audio>
+  <audio id="sfx-8" src="./assets/whoosh.mp3" data-start="8.2" data-duration="0.7" data-track-index="39" data-volume="0.22"></audio>
+  <audio id="sfx-9" src="./assets/pop.mp3" data-start="10.2" data-duration="0.18" data-track-index="40" data-volume="0.3"></audio>
+  <audio id="sfx-10" src="./assets/pop.mp3" data-start="11.5" data-duration="0.18" data-track-index="41" data-volume="0.3"></audio>
+  <audio id="sfx-11" src="./assets/riser.mp3" data-start="11.9" data-duration="1.3" data-track-index="42" data-volume="0.2"></audio>
+  <audio id="sfx-12" src="./assets/whoosh.mp3" data-start="13.2" data-duration="0.7" data-track-index="43" data-volume="0.22"></audio>
+  <audio id="sfx-13" src="./assets/success.mp3" data-start="13.55" data-duration="1.0" data-track-index="44" data-volume="0.35"></audio>
+
+  <svg id="defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+    <defs>
+      <linearGradient id="cshade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120">
+        <stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a143c" stop-opacity=".38"/>
+      </linearGradient>
+      <g id="cg"><circle cx="62" cy="80" r="34"/><circle cx="112" cy="54" r="44"/><circle cx="168" cy="60" r="38"/><circle cx="212" cy="82" r="30"/><rect x="30" y="80" width="212" height="32" rx="16"/></g>
+      <symbol id="cloud" viewBox="0 0 260 120"><use href="#cg" fill="currentColor"/><use href="#cg" fill="url(#cshade)"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#fde047"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4" stroke="#fde047" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 48 48"><g fill="#e6efff"><circle cx="17" cy="30" r="9"/><circle cx="28" cy="24" r="11"/><circle cx="38" cy="31" r="7"/><rect x="10" y="30" width="34" height="9" rx="4.5"/></g></symbol>
+      <symbol id="i-part" viewBox="0 0 48 48"><circle cx="18" cy="17" r="9" fill="#fde047"/><g fill="#e6efff" transform="translate(8 6) scale(.82)"><circle cx="17" cy="30" r="9"/><circle cx="28" cy="24" r="11"/><circle cx="38" cy="31" r="7"/><rect x="10" y="30" width="34" height="9" rx="4.5"/></g></symbol>
+      <symbol id="i-rain" viewBox="0 0 48 48"><g fill="#cbd5e1" transform="translate(0 -7)"><circle cx="17" cy="30" r="9"/><circle cx="28" cy="24" r="11"/><circle cx="38" cy="31" r="7"/><rect x="10" y="30" width="34" height="9" rx="4.5"/></g><path d="M16 36l-3 7M26 36l-3 7M36 36l-3 7" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+      <symbol id="i-storm" viewBox="0 0 48 48"><g fill="#cbd5e1" transform="translate(0 -7)"><circle cx="17" cy="30" r="9"/><circle cx="28" cy="24" r="11"/><circle cx="38" cy="31" r="7"/><rect x="10" y="30" width="34" height="9" rx="4.5"/></g><path d="M27 31l-7 11h5l-2 7 10-13h-5l3-5z" fill="#fde047"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z" fill="#e0e7ff"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#fff"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bgDay" class="bgl"></div>
+    <div id="bgRain" class="bgl"></div>
+    <div id="bgNight" class="bgl"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div id="bgStars"></div>
+    <div id="flash"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="stage"><div id="cam"></div></div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="brand"><span><img src="./assets/logo-v2.png" alt="" />@codebrew.ui</span></div>
+    <div id="tg">
+      <div id="t-1">3D Weather</div>
+      <div id="t-2"><span>App UI</span></div>
+      <div id="t-badge"><span>V1</span></div>
+    </div>
+    <div id="chip"><span>source in comments <i id="chipArrow">↓</i></span></div>
+  </div>
+
+  <div id="touchclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <div id="tring"></div><div id="tdot"></div>
+  </div>
+
+  <div id="endclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="4" data-hidden>
+    <div id="endp">
+      <div class="eg" id="eg1"></div><div class="eg" id="eg2"></div>
+      <div id="ering"></div>
+      <img id="elogo" src="./assets/logo-v2.png" alt="" />
+      <div id="ename">codebrew<b>.ui</b></div>
+      <div id="el1">Comment "CODE" for the source</div>
+      <div id="el2">Follow for daily UI</div>
+    </div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 21; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const END = 15;
+
+/* ---------- builders ---------- */
+const cloudEl = (id, l, t, w, color) => `<div class="cl" id="${id}" style="left:${l}px;top:${t}px;width:${w}px"><svg class="cs" viewBox="0 0 260 120" style="color:${color}"><use href="#cloud" width="260" height="120"/></svg></div>`;
+const skyline = (col, lit, sd) => {
+  let s = sd; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  let h = "", x = -10;
+  while (x < 800) {
+    const w = 34 + r() * 40, hh = 34 + r() * 70;
+    h += `<div class="bd" style="left:${x}px;width:${w}px;height:${hh}px;background:${col}"></div>`;
+    if (lit) for (let j = 0; j < 3; j++) h += `<i class="lw" style="left:${x + 6 + r() * (w - 16)}px;bottom:${42 + r() * (hh - 14)}px"></i>`;
+    x += w + 2 + r() * 6;
+  }
+  return h;
+};
+const starEl = (id, l, t, s) => `<div class="st" id="${id}" style="left:${l}px;top:${t}px;width:${s}px;height:${s}px"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></div>`;
+const mountains = `<svg style="position:absolute;left:0;top:0" width="792" height="276" viewBox="0 0 792 276"><polygon points="0,200 90,150 170,185 270,120 360,170 450,110 560,175 650,135 792,190 792,276 0,276" fill="#5aa3f0" opacity=".55"/><polygon points="0,235 120,190 230,225 340,175 470,230 590,195 700,225 792,205 792,276 0,276" fill="#2a6fd6"/></svg>`;
+
+const farStars = []; let farHtml = "";
+for (let i = 0; i < 26; i++) { const id = "fs" + i; farStars.push(id); farHtml += starEl(id, 20 + rnd() * 750, 14 + rnd() * 170, 8 + rnd() * 10); }
+const frontStars = []; let frontHtml = "";
+for (let i = 0; i < 9; i++) { const id = "ns" + i; frontStars.push(id); frontHtml += starEl(id, 20 + rnd() * 780, 10 + rnd() * 200, 14 + rnd() * 12); }
+const backRain = [], frontRain = []; let brHtml = "", frHtml = "";
+for (let i = 0; i < 46; i++) { const id = "rb" + i; backRain.push({ id, left: rnd() * 870, ph: rnd(), len: 22 + rnd() * 20, d: 0.42 + rnd() * 0.18 }); brHtml += `<div class="rb" id="${id}"></div>`; }
+for (let i = 0; i < 34; i++) { const id = "rf" + i; frontRain.push({ id, left: rnd() * 870, ph: rnd(), len: 44 + rnd() * 30, d: 0.3 + rnd() * 0.12 }); frHtml += `<div class="rf" id="${id}"></div>`; }
+const ripples = [[120, 252], [260, 262], [400, 250], [540, 264], [680, 254], [330, 268]];
+let rpHtml = ""; ripples.forEach((p, i) => { rpHtml += `<div class="rp" id="rp${i}" style="left:${p[0]}px;top:${p[1]}px"></div>`; });
+
+const sunRays = (() => { let s = `<svg viewBox="0 0 380 380">`; for (let i = 0; i < 12; i++) { const long = i % 2 === 0; s += `<line x1="190" y1="${190 - 108}" x2="190" y2="${190 - (long ? 156 : 140)}" stroke="#fde68a" stroke-width="${long ? 14 : 10}" stroke-linecap="round" transform="rotate(${i * 30} 190 190)"/>`; } return s + `</svg>`; })();
+const craters = `<div class="crt" style="left:44px;top:50px;width:34px;height:34px"></div><div class="crt" style="left:96px;top:96px;width:48px;height:48px"></div><div class="crt" style="left:100px;top:30px;width:22px;height:22px"></div><div class="crt" style="left:38px;top:110px;width:20px;height:20px"></div>`;
+
+const cities = [
+  { k: "a", name: "Tehran", sub: "Iran · Tue, 8 Dec", temp: 24, from: 14, cond: "Sunny", hl: "H 27°  L 14°", cls: "day",
+    hours: [["Now", 24, "sun"], ["1 PM", 25, "sun"], ["2 PM", 26, "sun"], ["3 PM", 27, "part"], ["4 PM", 26, "part"], ["5 PM", 24, "sun"], ["6 PM", 21, "sun"], ["7 PM", 19, "moon"], ["8 PM", 17, "moon"], ["9 PM", 16, "moon"]],
+    days: [["Wed", 15, 26, "sun"], ["Thu", 14, 25, "part"], ["Fri", 12, 21, "cloud"], ["Sat", 10, 19, "rain"]],
+    far: mountains + `<div class="gnd"></div>`,
+    scene: cloudEl("a-c3", 130, 24, 210, "#eaf2ff") +
+      `<div class="sunw" id="a-sun"><div class="rays" id="a-rays">${sunRays}</div><div class="core" id="a-core"></div><div class="shock" id="a-shock"></div></div>` +
+      cloudEl("a-c2", 520, 66, 250, "#f4f8ff") + cloudEl("a-c1", -50, 126, 300, "#ffffff") },
+  { k: "b", name: "London", sub: "United Kingdom · Tue, 8 Dec", temp: 12, from: 20, cond: "Rain", hl: "H 13°  L 8°", cls: "rain",
+    hours: [["Now", 12, "rain"], ["1 PM", 12, "rain"], ["2 PM", 11, "storm"], ["3 PM", 11, "rain"], ["4 PM", 12, "cloud"], ["5 PM", 11, "rain"], ["6 PM", 10, "rain"], ["7 PM", 10, "cloud"], ["8 PM", 9, "cloud"], ["9 PM", 9, "moon"]],
+    days: [["Wed", 7, 11, "rain"], ["Thu", 6, 10, "cloud"], ["Fri", 6, 13, "part"], ["Sat", 8, 14, "sun"]],
+    far: `<div class="windark" id="b-dark"></div><div class="far">${skyline("#0f1a2c", false, 77)}</div><div class="gnd"></div>${brHtml}${rpHtml}<div class="wflash" id="b-wf"></div>`,
+    scene: cloudEl("b-g1", 110, 30, 240, "#9fb0c8") + cloudEl("b-g2", 470, 70, 260, "#b4c2d6") +
+      cloudEl("b-d4", 140, 100, 300, "#2f3a50") + cloudEl("b-d2", 300, -14, 380, "#3b475f") +
+      `<svg class="bolt" id="b-bolt" viewBox="0 0 130 230"><polygon points="76,0 36,96 66,96 24,226 104,76 72,76 100,0" fill="#fff7b0"/></svg>` +
+      `<div class="rainF" id="b-rf">${frHtml}</div>` +
+      cloudEl("b-d1", -60, 22, 340, "#4a566e") + cloudEl("b-d3", 500, 52, 300, "#56637d") },
+  { k: "c", name: "Tokyo", sub: "Japan · Wed, 9 Dec", temp: 8, from: 14, cond: "Clear", hl: "H 14°  L 5°", cls: "night",
+    hours: [["Now", 8, "moon"], ["10 PM", 8, "moon"], ["11 PM", 7, "moon"], ["12 AM", 7, "cloud"], ["1 AM", 6, "moon"], ["2 AM", 6, "moon"], ["3 AM", 5, "moon"], ["4 AM", 5, "cloud"], ["5 AM", 5, "moon"], ["6 AM", 6, "part"]],
+    days: [["Thu", 7, 15, "part"], ["Fri", 9, 12, "rain"], ["Sat", 5, 11, "cloud"], ["Sun", 4, 13, "sun"]],
+    far: `<div class="far">${farHtml}</div><div class="far">${skyline("#0a0724", true, 311)}</div><div class="gnd gndn"></div>`,
+    scene: `<div class="moonw" id="c-moon"><div class="moonhalo"></div><div class="moon">${craters}</div></div>` +
+      frontHtml + cloudEl("c-c2", 540, 84, 270, "#4b4f9c") + cloudEl("c-c1", -40, 150, 290, "#5e62b4") }
+];
+const SEL = 6;
+const cardHtml = (c) => {
+  let hrs = "", dys = "";
+  c.hours.forEach((h, i) => { hrs += `<div class="hi" id="${c.k}-h${i}" style="left:${i * 120}px"><div class="ht">${h[0]}</div><svg class="ic" viewBox="0 0 48 48"><use href="#i-${h[2]}"/></svg><div class="hv">${h[1]}°</div></div>`; });
+  c.days.forEach((d, i) => { dys += `<div class="drow" id="${c.k}-d${i}" style="top:${792 + i * 40}px"><div class="dd">${d[0]}</div><svg class="di" viewBox="0 0 48 48"><use href="#i-${d[3]}"/></svg><div class="dlo">${d[1]}°</div><div class="dbar"><div class="dfill" style="left:${d[1] / 30 * 100}%;width:${(d[2] - d[1]) / 30 * 100}%"></div></div><div class="dhi">${d[2]}°</div></div>`; });
+  return `<div class="cardw" id="cw${c.k}"><div class="cardf" id="cf${c.k}">
+    <div class="cdrop" id="dr${c.k}"></div><div class="cback" id="bk${c.k}"></div>
+    <div class="face">
+      <div class="win ${c.cls}">${c.far}</div>
+      <div class="glint"></div><div class="sheen" id="sheen${c.k}"></div>
+      <div class="city"><svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#fff"/></svg><span>${c.name}</span></div>
+      <div class="sub">${c.sub}</div>
+      <div class="temp" id="${c.k}-temp">${c.from}°</div>
+      <div class="cond">${c.cond}</div>
+      <div class="hl">${c.hl}</div>
+      <div class="hstrip"><div class="hview"><div class="htrack" id="${c.k}-htrack">
+        <div class="sel" id="${c.k}-sel" style="left:7px"></div>
+        <div class="sel sel2" id="${c.k}-sel2" style="left:${SEL * 120 + 7}px"></div>
+        <div class="crip" id="${c.k}-crip" style="left:${SEL * 120 + 20}px"></div>
+        ${hrs}</div></div></div>
+      ${dys}
+    </div>
+    <div class="scene3d" id="sc${c.k}">${c.scene}</div>
+  </div></div>`;
+};
+let deck = "";
+for (let i = 0; i < 5; i++) { const sz = 120 + rnd() * 140; deck += `<div class="orb" id="orb${i}" style="left:${-60 + rnd() * 1000}px;top:${-40 + rnd() * 900}px;width:${sz}px;height:${sz}px"></div>`; }
+cities.forEach(c => { deck += cardHtml(c); });
+document.getElementById("cam").innerHTML = deck;
+
+let bst = ""; const bgStarIds = [];
+for (let i = 0; i < 38; i++) { const id = "bst" + i; bgStarIds.push(id); const sz = 4 + rnd() * 6; bst += `<div class="bs" id="${id}" style="left:${rnd() * 1060}px;top:${rnd() * 1000}px;width:${sz}px;height:${sz}px"></div>`; }
+document.getElementById("bgStars").innerHTML = bst;
+
+/* ---------- initial states ---------- */
+const $ = (s) => document.getElementById(s);
+gsap.set(".cback", { z: -70 });
+gsap.set(".cdrop", { z: -110 });
+gsap.set(".scene3d", { z: 8 });
+gsap.set(".sheen", { rotation: 22, x: -400 });
+gsap.set("#orb0,#orb1,#orb2,#orb3,#orb4", { z: -320 });
+gsap.set("#cwb", { x: 1000, rotationY: -60, z: -200 });
+gsap.set("#cwc", { x: 1000, rotationY: -60, z: -200 });
+gsap.set("#a-sun", { z: 50 }); gsap.set("#a-c3", { z: 0 }); gsap.set("#a-c2", { z: 80 }); gsap.set("#a-c1", { z: 130 });
+gsap.set("#b-g1", { z: 10 }); gsap.set("#b-g2", { z: 24 }); gsap.set("#b-d4", { z: 40, x: -700, y: -60 }); gsap.set("#b-d2", { z: 70, x: 700, y: -60 });
+gsap.set("#b-rf", { z: 110 }); gsap.set("#b-bolt", { z: 100 });
+gsap.set("#b-d1", { z: 120, x: -700, y: -60 }); gsap.set("#b-d3", { z: 135, x: 700, y: -60 });
+gsap.set("#c-moon", { z: 40 }); gsap.set("#c-c2", { z: 60 }); gsap.set("#c-c1", { z: 110 });
+frontStars.forEach((s, i) => gsap.set("#" + s, { z: 30 + (i % 3) * 25 }));
+gsap.set("#tdot", { x: 830, y: 1330, opacity: 0 });
+gsap.set("#tring", { x: 830, y: 1330, opacity: 0 });
+gsap.set("#chip", { opacity: 0 });
+gsap.set("#endp", { clipPath: "circle(0px at 540px 760px)" });
+gsap.set("#elogo", { scale: 0, rotation: -14 });
+["a-sel2", "b-sel2", "c-sel2"].forEach(i => gsap.set("#" + i, { scale: 0.4 }));
+gsap.set("#c-sel2", { scale: 0.4 });
+const hrsA = cities[0].hours.map((_, i) => "#a-h" + i), dysA = cities[0].days.map((_, i) => "#a-d" + i);
+gsap.set(hrsA, { opacity: 0, y: 24 });
+gsap.set(dysA, { opacity: 0, x: -30 });
+gsap.set(".temp", { transformOrigin: "0% 50%" });
+
+const tl = gsap.timeline({ paused: true });
+const loop = (el, from, to, dur, start, endT, ease) => {
+  const rep = Math.max(1, Math.floor((endT - start) / dur) - 1);
+  tl.fromTo(el, from, Object.assign({}, to, { duration: dur, repeat: rep, yoyo: true, ease: ease || "sine.inOut", immediateRender: false }), start);
+};
+const count = (id, a, b, t, dur) => {
+  const el = $(id), p = { v: a };
+  tl.fromTo(p, { v: a }, { v: b, duration: dur, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(p.v) + "°"; } }, t);
+  tl.fromTo(el, { scale: 1 }, { scale: 1.1, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t + dur);
+};
+
+/* ---------- background ---------- */
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 160, y: -120, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -140, y: -160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0, y: 0 }, { x: -200, y: -80, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#bgRain", { opacity: 0 }, { opacity: 1, duration: 1.3, ease: "power2.inOut" }, 4.2);
+tl.fromTo("#bgNight", { opacity: 0 }, { opacity: 1, duration: 1.3, ease: "power2.inOut" }, 8.3);
+tl.fromTo("#bgStars", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.out" }, 8.6);
+bgStarIds.forEach((s, i) => loop("#" + s, { scale: 0.5, opacity: 0.35 }, { scale: 1.2, opacity: 1 }, 0.5 + (i % 5) * 0.12, 8.5 + (i % 7) * 0.05, END));
+for (let i = 0; i < 5; i++) tl.fromTo("#orb" + i, { y: 0, x: 0 }, { y: -90 - i * 14, x: (i % 2 ? 50 : -50), duration: 15, ease: "sine.inOut" }, 0);
+
+/* ---------- titles ---------- */
+tl.fromTo("#brand", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+tl.fromTo("#t-1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.06);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#tg", { scale: 1, y: 0 }, { scale: 0.8, y: -6, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 1.4);
+
+/* ---------- camera ---------- */
+tl.fromTo("#cam", { rotationY: -16, rotationX: 7, z: -40 }, { rotationY: 6, rotationX: -3, z: 60, duration: 2.6, ease: "power2.inOut" }, 0);
+tl.fromTo("#cam", { rotationY: 6, rotationX: -3, z: 60 }, { rotationY: -12, rotationX: -10, z: 80, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 2.6);
+tl.fromTo("#cam", { rotationY: -12, rotationX: -10, z: 80 }, { rotationY: 16, rotationX: 4, z: 20, duration: 1.6, ease: "power2.inOut", immediateRender: false }, 4.0);
+tl.fromTo("#cam", { rotationY: 16, rotationX: 4, z: 20 }, { rotationY: -14, rotationX: -11, z: 90, duration: 2.2, ease: "power2.inOut", immediateRender: false }, 5.6);
+tl.fromTo("#cam", { rotationY: -14, rotationX: -11, z: 90 }, { rotationY: 18, rotationX: 5, z: 0, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 7.8);
+tl.fromTo("#cam", { rotationY: 18, rotationX: 5, z: 0 }, { rotationY: -8, rotationX: -8, z: 60, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 9.2);
+tl.fromTo("#cam", { rotationY: -8, rotationX: -8, z: 60 }, { rotationY: -4, rotationX: 10, z: 220, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 10.6);
+tl.fromTo("#cam", { rotationY: -4, rotationX: 10, z: 220 }, { rotationY: 14, rotationX: -4, z: -40, duration: 1.2, ease: "power2.inOut", immediateRender: false }, 12.0);
+
+/* ---------- common card motion ---------- */
+cities.forEach(c => {
+  tl.fromTo("#sheen" + c.k, { x: -400 }, { x: 1100, duration: 1.3, repeat: 5, repeatDelay: 0.9, ease: "power1.inOut", immediateRender: false }, 0.5);
+  loop("#cf" + c.k, { y: -12, rotationZ: -0.8 }, { y: 12, rotationZ: 0.8 }, 2.2, 0, END);
+});
+
+/* ---------- moment 1: Tehran, sunny (0 - 4.8) ---------- */
+tl.fromTo("#cwa", { x: 300, y: 60, rotationY: -40, scale: 0.92 }, { x: 0, y: 0, rotationY: 0, scale: 1, duration: 1.4, ease: "expo.out" }, 0);
+tl.fromTo("#a-rays", { rotation: 0 }, { rotation: 200, duration: 5.2, ease: "none" }, 0);
+loop("#a-core", { scale: 1 }, { scale: 1.06 }, 1.2, 0, 5.2);
+tl.fromTo("#a-c1", { x: 0 }, { x: 110, duration: 5.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#a-c2", { x: 0 }, { x: -70, duration: 5.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#a-c3", { x: 0 }, { x: 50, duration: 5.2, ease: "sine.inOut" }, 0);
+tl.fromTo(hrsA, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.07, immediateRender: false }, 1.0);
+tl.fromTo(dysA, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.1, immediateRender: false }, 1.5);
+count("a-temp", 14, 24, 0.5, 1.8);
+tl.fromTo("#a-core", { scale: 1.06 }, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 1, ease: "back.out(3)", immediateRender: false }, 2.3);
+tl.fromTo("#a-shock", { scale: 0.8, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.8, ease: "power2.out", immediateRender: false }, 2.3);
+
+/* swipe 1 */
+tl.fromTo("#tdot", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, 3.65);
+tl.set("#tring", { x: 830, y: 1330 }, 3.7);
+tl.fromTo("#tring", { scale: 0.4, opacity: 0.85 }, { scale: 1.7, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 3.7);
+tl.fromTo("#tdot", { x: 830, y: 1330 }, { x: 250, y: 1300, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 3.85);
+tl.fromTo("#tdot", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 4.45);
+tl.fromTo("#cwa", { x: 0, rotationY: 0, z: 0 }, { x: -950, rotationY: 60, z: -200, duration: 1.0, ease: "power3.inOut", immediateRender: false }, 4.0);
+tl.fromTo("#cwb", { x: 1000, rotationY: -60, z: -200 }, { x: 0, rotationY: 0, z: 0, duration: 1.1, ease: "expo.out", immediateRender: false }, 4.2);
+
+/* ---------- moment 2: London, rain (4.2 - 9.2) ---------- */
+tl.fromTo("#b-dark", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power2.inOut" }, 4.9);
+tl.fromTo("#b-g1", { opacity: 1 }, { opacity: 0, duration: 0.8, immediateRender: false }, 5.6);
+tl.fromTo("#b-g2", { opacity: 1 }, { opacity: 0, duration: 0.8, immediateRender: false }, 5.6);
+[["#b-d1", -700], ["#b-d4", -700], ["#b-d2", 700], ["#b-d3", 700]].forEach((d, i) => {
+  tl.fromTo(d[0], { x: d[1], y: -60 }, { x: 0, y: 0, duration: 1.5, ease: "power2.out", immediateRender: false }, 4.9 + i * 0.12);
+  tl.fromTo(d[0], { x: 0 }, { x: d[1] > 0 ? 40 : -30, duration: 2.6, ease: "sine.inOut", immediateRender: false }, 6.5);
+});
+const RAIN0 = 5.4, RAIN1 = 9.0;
+const rain = (arr, op, y0, y1) => arr.forEach(r => {
+  const st = RAIN0 + r.ph * r.d * 1.4;
+  tl.set("#" + r.id, { height: r.len, left: r.left, rotation: 14 }, 0);
+  tl.fromTo("#" + r.id, { opacity: 0 }, { opacity: op, duration: 0.1, immediateRender: false }, st);
+  tl.fromTo("#" + r.id, { x: 0, y: y0 }, { x: -80, y: y1, duration: r.d, ease: "none", repeat: Math.max(1, Math.floor((RAIN1 - st) / r.d) - 1), immediateRender: false }, st);
+  tl.fromTo("#" + r.id, { opacity: op }, { opacity: 0, duration: 0.3, immediateRender: false }, RAIN1);
+});
+rain(backRain, 0.45, -50, 250);
+rain(frontRain, 0.75, -90, 262);
+ripples.forEach((p, i) => {
+  const st = 6.0 + i * 0.14, d = 0.9;
+  tl.fromTo("#rp" + i, { scale: 0.15, opacity: 0.9 }, { scale: 1, opacity: 0, duration: d, ease: "power1.out", repeat: Math.max(1, Math.floor((RAIN1 - st) / d) - 1), immediateRender: false }, st);
+});
+count("b-temp", 20, 12, 5.3, 1.1);
+tl.fromTo("#b-wf", { opacity: 0 }, { opacity: 0.75, duration: 0.04, immediateRender: false }, 7.0);
+tl.fromTo("#b-wf", { opacity: 0.75 }, { opacity: 0, duration: 0.08, immediateRender: false }, 7.05);
+tl.fromTo("#b-wf", { opacity: 0 }, { opacity: 0.5, duration: 0.04, immediateRender: false }, 7.14);
+tl.fromTo("#b-wf", { opacity: 0.5 }, { opacity: 0, duration: 0.35, immediateRender: false }, 7.2);
+tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.55, duration: 0.04, immediateRender: false }, 7.0);
+tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.08, immediateRender: false }, 7.05);
+tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.4, duration: 0.04, immediateRender: false }, 7.14);
+tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.4, immediateRender: false }, 7.2);
+tl.fromTo("#b-bolt", { opacity: 0 }, { opacity: 1, duration: 0.03, immediateRender: false }, 7.0);
+tl.fromTo("#b-bolt", { opacity: 1 }, { opacity: 0, duration: 0.06, immediateRender: false }, 7.07);
+tl.fromTo("#b-bolt", { opacity: 0 }, { opacity: 1, duration: 0.03, immediateRender: false }, 7.13);
+tl.fromTo("#b-bolt", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 7.2);
+tl.fromTo("#cam", { x: 0 }, { x: 12, duration: 0.04, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 7.0);
+
+/* swipe 2 */
+tl.fromTo("#tdot", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, 7.95);
+tl.set("#tring", { x: 830, y: 1330 }, 8.0);
+tl.fromTo("#tring", { scale: 0.4, opacity: 0.85 }, { scale: 1.7, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 8.0);
+tl.set("#tdot", { x: 830, y: 1330 }, 7.95);
+tl.fromTo("#tdot", { x: 830, y: 1330 }, { x: 250, y: 1300, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 8.1);
+tl.fromTo("#tdot", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 8.7);
+tl.fromTo("#cwb", { x: 0, rotationY: 0, z: 0 }, { x: -950, rotationY: 60, z: -200, duration: 1.0, ease: "power3.inOut", immediateRender: false }, 8.2);
+tl.fromTo("#cwc", { x: 1000, rotationY: -60, z: -200 }, { x: 0, rotationY: 0, z: 0, duration: 1.1, ease: "expo.out", immediateRender: false }, 8.4);
+
+/* ---------- moment 3 + 4: Tokyo, night (8.4 - 13.2) ---------- */
+farStars.forEach((s, i) => loop("#" + s, { scale: 0.5, opacity: 0.3 }, { scale: 1.15, opacity: 1 }, 0.5 + (i % 6) * 0.1, 8.4 + (i % 5) * 0.06, END));
+frontStars.forEach((s, i) => loop("#" + s, { scale: 0.4, opacity: 0.4 }, { scale: 1.2, opacity: 1 }, 0.6 + (i % 4) * 0.12, 8.4 + (i % 4) * 0.07, END));
+loop("#c-moon", { y: -8 }, { y: 8 }, 2.2, 8.4, END);
+tl.fromTo("#c-c1", { x: 0 }, { x: 90, duration: 4.8, ease: "sine.inOut", immediateRender: false }, 8.4);
+tl.fromTo("#c-c2", { x: 0 }, { x: -70, duration: 4.8, ease: "sine.inOut", immediateRender: false }, 8.4);
+count("c-temp", 14, 8, 9.5, 0.7);
+tl.fromTo("#c-moon", { scale: 1 }, { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: "back.out(3)", immediateRender: false }, 10.2);
+
+/* hourly scroll + selected hour pops */
+tl.fromTo("#c-htrack", { x: 0 }, { x: -360, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 10.5);
+tl.fromTo("#c-sel", { scale: 1, opacity: 1 }, { scale: 0.7, opacity: 0, duration: 0.25, ease: "power2.in", immediateRender: false }, 11.2);
+tl.fromTo("#c-sel2", { scale: 0.4, opacity: 0 }, { scale: 1.14, opacity: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, 11.5);
+tl.fromTo("#c-sel2", { scale: 1.14 }, { scale: 1.06, duration: 0.3, ease: "power2.out", immediateRender: false }, 11.95);
+tl.fromTo("#c-crip", { scale: 0.3, opacity: 0.9 }, { scale: 2.2, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 11.5);
+tl.fromTo("#c-h" + SEL, { scale: 1 }, { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: "back.out(3)", immediateRender: false }, 11.5);
+tl.set("#c-temp", { textContent: "5°" }, 11.55);
+tl.fromTo("#c-temp", { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 11.55);
+
+/* chip */
+tl.fromTo("#chip", { y: 30, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.4)", immediateRender: false }, 10.5);
+tl.fromTo("#chipArrow", { y: 0 }, { y: 6, duration: 0.35, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, 11.0);
+tl.fromTo("#chip", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 13.0);
+
+/* ---------- end card 13.2 - 15 ---------- */
+tl.fromTo("#endp", { clipPath: "circle(0px at 540px 760px)" }, { clipPath: "circle(1700px at 540px 760px)", duration: 0.75, ease: "power3.inOut", immediateRender: false }, 13.2);
+tl.fromTo("#elogo", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.2)", immediateRender: false }, 13.5);
+tl.fromTo("#ering", { scale: 1, opacity: 0.8 }, { scale: 1.9, opacity: 0, duration: 0.8, ease: "power2.out", repeat: 1, immediateRender: false }, 13.6);
+tl.fromTo("#ename", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, 13.7);
+tl.fromTo("#el1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 13.9);
+tl.fromTo("#el2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 14.05);
+tl.fromTo("#elogo", { y: 0 }, { y: -12, duration: 0.55, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, 14.1);
+tl.fromTo("#eg1", { x: 0, y: 0 }, { x: 140, y: -90, duration: 1.8, ease: "sine.inOut", immediateRender: false }, 13.2);
+tl.fromTo("#eg2", { x: 0, y: 0 }, { x: -120, y: 80, duration: 1.8, ease: "sine.inOut", immediateRender: false }, 13.2);
+gsap.set(["#ename", "#el1", "#el2"], { opacity: 0 });
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

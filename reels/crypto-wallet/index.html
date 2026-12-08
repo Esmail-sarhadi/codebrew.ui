@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050a08; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bgclip { position: absolute; inset: 0; z-index: 1; }
+#stageclip { position: absolute; inset: 0; z-index: 2; }
+#titleclip { position: absolute; inset: 0; z-index: 3; }
+#ctaclip { position: absolute; inset: 0; z-index: 4; }
+#endclip { position: absolute; inset: 0; z-index: 10; }
+
+#bg { position: absolute; inset: 0; background: linear-gradient(170deg, #07110d 0%, #050a08 55%, #040806 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(100px); }
+#b1 { width: 700px; height: 700px; left: -260px; top: 220px; background: #10b981; opacity: .26; }
+#b2 { width: 640px; height: 640px; right: -240px; top: 960px; background: #f5b301; opacity: .18; }
+#b3 { width: 560px; height: 560px; left: 240px; top: 1380px; background: #10b981; opacity: .18; }
+.dots { position: absolute; left: 0; top: -88px; width: 1080px; height: 2096px; background-image: radial-gradient(rgba(16,185,129,.16) 2px, transparent 2px); background-size: 44px 44px; }
+#glow { position: absolute; left: 90px; top: 760px; width: 900px; height: 780px; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,179,1,.42), rgba(245,179,1,0)); }
+#glowG { position: absolute; left: 140px; top: 1000px; width: 800px; height: 700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(16,185,129,.3), rgba(16,185,129,0)); }
+.dust { position: absolute; border-radius: 50%; background: #f5b301; }
+.shock { position: absolute; left: 190px; top: 800px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid #34d399; }
+#shock2 { border-color: #f5b301; }
+
+#bug { position: absolute; top: 222px; left: 0; right: 0; text-align: center; }
+#bug span { display: inline-flex; align-items: center; gap: 14px; padding: 8px 28px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18); color: #fff; font: 600 30px/1 "Pop"; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#bug img { width: 44px; height: 44px; display: block; }
+#tblock { position: absolute; inset: 0; }
+#t-1 { position: absolute; top: 304px; left: 0; right: 0; text-align: center; font: 800 108px/1 "Pop"; color: #fff; letter-spacing: -3px; }
+#t-2 { position: absolute; top: 410px; left: 0; right: 0; text-align: center; font: 800 122px/1 "Pop"; letter-spacing: -4px; }
+#t-2 span { background: linear-gradient(90deg, #f5b301, #f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#t-badge { position: absolute; top: 548px; left: 0; right: 0; text-align: center; }
+#t-badge span { display: inline-block; padding: 4px 38px; border-radius: 999px; background: #f5b301; color: #1a1204; font: 800 44px/1.3 "Pop"; box-shadow: 0 8px 0 #b45309; }
+
+#stage { position: absolute; left: 0; top: 620px; width: 1080px; height: 1060px; perspective: 2400px; perspective-origin: 50% 50%; }
+#scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+#wallet { position: absolute; left: 130px; top: 70px; width: 820px; height: 900px; transform-style: preserve-3d; }
+#card { position: absolute; inset: 0; border-radius: 52px; overflow: hidden; background: linear-gradient(160deg, #14241e 0%, #0b1511 55%, #09110e 100%); box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 100px rgba(16,185,129,.16); }
+#rim { position: absolute; inset: 0; border-radius: 52px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.09), inset 0 3px 0 rgba(255,255,255,.22), inset 0 -90px 120px -70px rgba(16,185,129,.22); }
+#sheen { position: absolute; left: 0; top: -200px; width: 200px; height: 1300px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.10) 50%, rgba(255,255,255,0)); }
+.a { position: absolute; }
+#avatar { left: 40px; top: 34px; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #ffe9a3, #f5b301 60%, #c77a0a); display: grid; place-items: center; font: 800 38px/1 "Pop"; color: #3b2300; box-shadow: 0 6px 18px rgba(245,179,1,.4); }
+#who { left: 122px; top: 36px; font: 600 24px/1.2 "Pop"; color: #fff; }
+#addr { left: 122px; top: 68px; font: 600 18px/1.2 "Mono"; color: #8fa89d; }
+#net { left: 620px; top: 44px; width: 160px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 20px/1 "Pop"; color: #e6f5ef; }
+#net i { width: 12px; height: 12px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; display: block; }
+#lblBal { left: 40px; top: 124px; font: 600 22px/1.2 "Pop"; color: #8fa89d; letter-spacing: .5px; }
+#bal { left: 40px; top: 152px; font: 800 88px/1 "Pop"; color: #fff; letter-spacing: -2px; white-space: nowrap; }
+#chgRow { left: 40px; top: 268px; display: flex; align-items: center; gap: 14px; }
+#chg { display: flex; align-items: center; gap: 8px; padding: 5px 18px 5px 12px; border-radius: 999px; background: rgba(16,185,129,.18); border: 1.5px solid rgba(52,211,153,.45); font: 800 24px/1.3 "Pop"; color: #34d399; }
+#chg svg { width: 20px; height: 20px; display: block; }
+#vs { font: 400 20px/1.2 "Pop"; color: #8fa89d; }
+#delta { left: 560px; top: 268px; padding: 5px 18px; border-radius: 999px; background: rgba(245,179,1,.14); border: 1.5px solid rgba(245,179,1,.5); font: 800 22px/1.4 "Pop"; color: #f5b301; }
+#chart { left: 40px; top: 322px; width: 740px; height: 250px; }
+.btn { top: 588px; height: 72px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 24px/1 "Pop"; color: #e6f5ef; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.1); }
+.btn svg { width: 26px; height: 26px; display: block; }
+#bSend { left: 40px; width: 292px; background: linear-gradient(90deg, #10b981, #34d399); border: 0; color: #03150f; font-weight: 800; box-shadow: 0 8px 0 #047857; }
+#bRecv { left: 344px; width: 200px; }
+#bSwap { left: 556px; width: 224px; }
+#sendGlow { left: 40px; top: 588px; width: 292px; height: 72px; border-radius: 24px; }
+.row { left: 40px; width: 740px; height: 60px; border-radius: 20px; background: rgba(255,255,255,.04); }
+.rowhl { position: absolute; inset: 0; border-radius: 20px; background: rgba(16,185,129,.14); border: 1.5px solid rgba(52,211,153,.5); }
+#r1 { top: 678px; } #r2 { top: 746px; } #r3 { top: 814px; }
+.ric { position: absolute; left: 14px; top: 10px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.rn { position: absolute; left: 68px; top: 6px; font: 600 22px/1.2 "Pop"; color: #fff; }
+.rs { position: absolute; left: 68px; top: 34px; font: 400 16px/1.2 "Pop"; color: #8fa89d; }
+.spk { position: absolute; left: 330px; top: 10px; width: 120px; height: 40px; }
+.rv { position: absolute; right: 18px; top: 6px; font: 600 22px/1.2 "Pop"; color: #fff; text-align: right; }
+.rc { position: absolute; right: 18px; top: 34px; font: 600 16px/1.2 "Pop"; text-align: right; }
+.up { color: #34d399; } .dn { color: #fb7185; }
+
+#scrim { display: none; position: absolute; inset: 0; background: rgba(2,8,6,.62); }
+#sheet { display: none; position: absolute; left: 0; top: 330px; width: 820px; height: 570px; border-radius: 44px 44px 0 0; background: linear-gradient(#17261f, #0f1a16); border-top: 2px solid rgba(255,255,255,.16); box-shadow: 0 -30px 80px rgba(0,0,0,.5); }
+#grab { left: 370px; top: 14px; width: 80px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.25); }
+#sTitle { left: 40px; top: 40px; font: 800 34px/1.2 "Pop"; color: #fff; }
+#sNet { right: 40px; top: 52px; font: 600 20px/1.2 "Pop"; color: #8fa89d; }
+#toBox { left: 40px; top: 104px; width: 740px; height: 84px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.1); }
+#toAv { position: absolute; left: 18px; top: 18px; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #f5b301); }
+#toL { position: absolute; left: 84px; top: 11px; font: 600 16px/1.2 "Pop"; color: #8fa89d; }
+#toA { position: absolute; left: 84px; top: 36px; font: 600 28px/1.2 "Mono"; color: #fff; }
+#amtLabel { left: 0; top: 210px; width: 820px; text-align: center; font: 600 20px/1.2 "Pop"; color: #8fa89d; letter-spacing: 1px; }
+#amt { left: 0; top: 238px; width: 820px; text-align: center; font: 600 88px/1 "Mono"; color: #fff; white-space: nowrap; }
+#amt small { font: 600 44px/1 "Mono"; color: #f5b301; margin-left: 12px; }
+#amtUsd { left: 0; top: 340px; width: 820px; text-align: center; font: 600 26px/1.2 "Pop"; color: #34d399; }
+#feeRow { left: 40px; top: 394px; width: 740px; height: 38px; border-top: 1.5px solid rgba(255,255,255,.1); }
+#feeL { position: absolute; left: 0; top: 10px; font: 400 22px/1.2 "Pop"; color: #8fa89d; }
+#feeR { position: absolute; right: 0; top: 10px; font: 600 22px/1.2 "Pop"; color: #e6f5ef; }
+#hold { left: 40px; top: 446px; width: 740px; height: 108px; border-radius: 54px; background: #1b2a24; border: 2px solid rgba(255,255,255,.12); overflow: hidden; }
+#flood { position: absolute; inset: 0; background: linear-gradient(90deg, #047857, #059669); }
+#ring { position: absolute; left: 12px; top: 10px; width: 84px; height: 84px; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+#lblHold { position: absolute; left: 110px; right: 0; top: 0; line-height: 104px; text-align: center; font: 600 30px/104px "Pop"; color: #e6f5ef; }
+#lblSent { display: none; position: absolute; left: 110px; right: 0; top: 0; text-align: center; font: 800 40px/104px "Pop"; color: #fff; }
+
+#chipA, #chipB { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 24px 12px 16px; border-radius: 999px; background: rgba(18,32,27,.92); border: 2px solid rgba(255,255,255,.14); box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.14); font: 600 24px/1 "Pop"; color: #fff; white-space: nowrap; }
+#chipA { left: 540px; top: -30px; }
+#chipB { left: 30px; top: 892px; }
+#chipA i { width: 14px; height: 14px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; display: block; }
+#chipA b { color: #34d399; font-weight: 800; }
+#chipB svg { width: 28px; height: 28px; display: block; }
+#coinShadow { left: 12px; top: 6px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#landRing { left: 27px; top: 21px; width: 90px; height: 90px; border-radius: 50%; border: 5px solid #f5b301; }
+#curLayer { position: absolute; left: 0; top: 0; width: 820px; height: 900px; }
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+.rip { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 5px solid rgba(255,255,255,.85); }
+#rip1 { left: 141px; top: 579px; }
+#rip2 { left: 49px; top: 785px; }
+
+#coinPos { position: absolute; left: 200px; top: 240px; width: 420px; height: 420px; transform-style: preserve-3d; }
+#coinSpin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cface { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: conic-gradient(from 20deg, #ffe08a, #f5b301 18%, #b45309 34%, #ffd45c 50%, #f5b301 66%, #a85b08 82%, #ffe08a);
+  box-shadow: inset 0 0 0 6px #ffcf4d, inset 0 0 0 12px #b86a07, inset 0 0 40px rgba(120,53,0,.5); }
+.cticks { position: absolute; inset: 14px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(110,52,0,.65) 0deg 1.6deg, rgba(0,0,0,0) 1.6deg 7.5deg); -webkit-mask-image: radial-gradient(circle, transparent 0, transparent 88%, #000 89%, #000 100%); mask-image: radial-gradient(circle, transparent 0, transparent 88%, #000 89%, #000 100%); }
+.cin { position: absolute; inset: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #ffe9a3, #f5b301 55%, #c77a0a); box-shadow: inset 0 0 0 4px #b86a07, inset 0 8px 16px rgba(255,255,255,.5), inset 0 -12px 26px rgba(120,53,0,.45); }
+.cbar { position: absolute; top: 50%; margin-top: -122px; width: 15px; height: 244px; border-radius: 3px; background: linear-gradient(90deg, #fff3b8, #f5b301 55%, #b8710a); filter: drop-shadow(3px 5px 0 rgba(110,52,0,.55)); }
+.cB { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.cB span { display: block; font: 800 232px/1 "Pop"; background: linear-gradient(170deg, #fff6c8, #ffd34d 45%, #c97f06); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(4px 6px 0 rgba(110,52,0,.6)); padding-bottom: 8px; }
+.cBTC span { font-size: 128px; letter-spacing: 2px; }
+.cstar { position: absolute; left: 0; width: 100%; text-align: center; font: 800 34px/1 "Pop"; color: #8a5200; letter-spacing: 14px; }
+.csheen { position: absolute; left: 0; top: -50%; width: 130px; height: 200%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8) 50%, rgba(255,255,255,0)); }
+.slab { position: absolute; }
+
+#endp { position: absolute; inset: 0; background: #0b0a1a; overflow: hidden; }
+.eg { position: absolute; border-radius: 50%; filter: blur(110px); }
+#eg1 { width: 800px; height: 800px; left: -240px; top: 380px; background: #7c3aed; opacity: .5; }
+#eg2 { width: 760px; height: 760px; right: -240px; top: 800px; background: #06b6d4; opacity: .38; }
+#elogo { position: absolute; left: 410px; top: 630px; width: 260px; height: 260px; }
+#elogo img { width: 260px; height: 260px; display: block; filter: drop-shadow(0 30px 40px rgba(124,58,237,.55)); }
+#etitle { position: absolute; top: 936px; left: 0; right: 0; text-align: center; font: 800 76px/1.1 "Pop"; color: #fff; letter-spacing: -1px; }
+#etitle span { color: #06b6d4; }
+.el { position: absolute; left: 0; right: 0; text-align: center; font: 600 36px/1.3 "Pop"; color: #e5e7f5; }
+#el1 { top: 1050px; } #el2 { top: 1106px; }
+#src { position: absolute; top: 1616px; left: 0; right: 0; text-align: center; }
+#src span { display: inline-block; padding: 12px 34px; border-radius: 999px; background: rgba(245,179,1,.14); border: 2px solid rgba(245,179,1,.6); color: #f5b301; font: 600 30px/1.3 "Pop"; }
+</style>
+<style>#bug { z-index: 60 !important; margin-top: -16px; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="46" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="47" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="48" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="49" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="50" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="51" data-volume="0.3"></audio>
+
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85"></audio>
+  <audio id="sfx-1" src="./assets/whoosh.mp3" data-start="0.05" data-duration="0.7" data-track-index="32" data-volume="0.22"></audio>
+  <audio id="sfx-2" src="./assets/whoosh.mp3" data-start="2.0" data-duration="0.7" data-track-index="33" data-volume="0.22"></audio>
+  <audio id="sfx-3" src="./assets/pop.mp3" data-start="2.85" data-duration="0.18" data-track-index="34" data-volume="0.3"></audio>
+  <audio id="sfx-4" src="./assets/pop.mp3" data-start="4.1" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="sfx-5" src="./assets/swipe.mp3" data-start="5.5" data-duration="0.35" data-track-index="36" data-volume="0.25"></audio>
+  <audio id="sfx-6" src="./assets/click.mp3" data-start="8.35" data-duration="0.06" data-track-index="37" data-volume="0.35"></audio>
+  <audio id="sfx-7" src="./assets/click.mp3" data-start="9.65" data-duration="0.06" data-track-index="38" data-volume="0.35"></audio>
+  <audio id="sfx-8" src="./assets/riser.mp3" data-start="9.45" data-duration="1.3" data-track-index="39" data-volume="0.2"></audio>
+  <audio id="sfx-9" src="./assets/success.mp3" data-start="10.75" data-duration="1.0" data-track-index="40" data-volume="0.35"></audio>
+  <audio id="sfx-10" src="./assets/whoosh.mp3" data-start="10.78" data-duration="0.7" data-track-index="41" data-volume="0.22"></audio>
+  <audio id="sfx-11" src="./assets/pop.mp3" data-start="11.5" data-duration="0.18" data-track-index="42" data-volume="0.3"></audio>
+  <audio id="sfx-12" src="./assets/riser.mp3" data-start="11.9" data-duration="1.3" data-track-index="43" data-volume="0.2"></audio>
+  <audio id="sfx-13" src="./assets/whoosh.mp3" data-start="13.2" data-duration="0.7" data-track-index="44" data-volume="0.22"></audio>
+  <audio id="sfx-14" src="./assets/pop.mp3" data-start="13.6" data-duration="0.18" data-track-index="45" data-volume="0.3"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div>
+    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div class="dots" id="dots"></div>
+    <div id="glow"></div><div id="glowG"></div>
+    <div id="dust"></div>
+    <div class="shock" id="shock1"></div><div class="shock" id="shock2"></div>
+  </div>
+
+  <div id="stageclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="stage">
+      <div id="scene">
+        <div id="wallet">
+
+          <div id="card">
+            <div id="sheen"></div>
+            <div class="a" id="avatar">B</div>
+            <div class="a" id="who">Main wallet</div>
+            <div class="a" id="addr">bc1q8x…n7k2f</div>
+            <div class="a" id="net"><i></i>Mainnet</div>
+            <div class="a" id="lblBal">Total balance</div>
+            <div class="a" id="bal">$0.00</div>
+            <div class="a" id="chgRow">
+              <div id="chg"><svg viewBox="0 0 20 20"><path d="M4 14 L10 6 L16 14 Z" fill="#34d399"/></svg><span>+12.8%</span></div>
+              <div id="vs">vs last week</div>
+            </div>
+            <div class="a" id="delta">-$1,681.00 sent</div>
+
+            <svg class="a" id="chart" viewBox="0 0 740 250">
+              <defs>
+                <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".45"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient>
+                <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient>
+                <filter id="gb" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+                <clipPath id="cp"><rect id="cpr" x="0" y="-30" width="0" height="320"/></clipPath>
+              </defs>
+              <g stroke="rgba(255,255,255,.07)" stroke-width="2" stroke-dasharray="6 8">
+                <line x1="0" y1="62" x2="740" y2="62"/><line x1="0" y1="116" x2="740" y2="116"/><line x1="0" y1="170" x2="740" y2="170"/><line x1="0" y1="224" x2="740" y2="224"/>
+              </g>
+              <g clip-path="url(#cp)">
+                <path id="area" fill="url(#ag)" d="M0 236 L0 236 Z"/>
+                <path id="glowL" fill="none" stroke="#10b981" stroke-width="12" opacity=".5" filter="url(#gb)" d="M0 236 L0 236"/>
+                <path id="line" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linejoin="round" d="M0 236 L0 236"/>
+              </g>
+              <line id="guide" x1="0" y1="0" x2="0" y2="236" stroke="rgba(245,179,1,.5)" stroke-width="2" stroke-dasharray="5 7"/>
+              <circle id="pulse" cx="0" cy="236" r="9" fill="#f5b301" opacity=".6"/>
+              <circle id="dot" cx="0" cy="236" r="9" fill="#ffffff" stroke="#f5b301" stroke-width="5"/>
+              <g id="lbl"><rect x="0" y="0" width="150" height="40" rx="20" fill="#f5b301"/><text id="lblT" x="75" y="27" text-anchor="middle" font-family="Mono" font-weight="600" font-size="22" fill="#1a1204">$64,900</text></g>
+            </svg>
+
+            <div class="a btn" id="bSend"><svg viewBox="0 0 26 26"><path d="M6 20 L20 6 M9 6 H20 V17" fill="none" stroke="#03150f" stroke-width="3.4" stroke-linejoin="round"/></svg>Send</div>
+            <div class="a" id="sendGlow"></div>
+            <div class="a btn" id="bRecv"><svg viewBox="0 0 26 26"><path d="M20 6 L6 20 M17 20 H6 V9" fill="none" stroke="#e6f5ef" stroke-width="3" stroke-linejoin="round"/></svg>Receive</div>
+            <div class="a btn" id="bSwap"><svg viewBox="0 0 26 26"><path d="M4 9 H21 M16 4 L21 9 L16 14 M22 18 H5 M10 13 L5 18 L10 23" fill="none" stroke="#e6f5ef" stroke-width="2.8" stroke-linejoin="round"/></svg>Swap</div>
+
+            <div class="a row" id="r1"><div class="rowhl" id="h1"></div>
+              <div class="ric" style="background:#f5b301"><svg width="26" height="26" viewBox="0 0 26 26"><text x="13" y="21" text-anchor="middle" font-family="Pop" font-weight="800" font-size="24" fill="#3b2300">B</text></svg></div>
+              <div class="rn">Bitcoin</div><div class="rs" id="r1s">0.2267 BTC</div>
+              <svg class="spk" viewBox="0 0 120 40"><path class="draw sp" pathLength="1" d="M2 32 L18 26 L32 30 L48 18 L62 22 L78 12 L94 16 L118 5" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linejoin="round"/></svg>
+              <div class="rv" id="r1v">$15,240.18</div><div class="rc up">+2.1%</div></div>
+            <div class="a row" id="r2"><div class="rowhl" id="h2"></div>
+              <div class="ric" style="background:#627eea"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M11 1 L19 13 L11 17 L3 13 Z" fill="#fff"/><path d="M11 19 L19 15 L11 25 L3 15 Z" fill="#c7d2fe"/></svg></div>
+              <div class="rn">Ethereum</div><div class="rs">1.7420 ETH</div>
+              <svg class="spk" viewBox="0 0 120 40"><path class="draw sp" pathLength="1" d="M2 28 L16 30 L30 20 L46 24 L60 14 L76 18 L92 10 L118 12" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linejoin="round"/></svg>
+              <div class="rv">$6,120.77</div><div class="rc up">+4.2%</div></div>
+            <div class="a row" id="r3"><div class="rowhl" id="h3"></div>
+              <div class="ric" style="background:#101b17;border:2px solid rgba(255,255,255,.15)"><svg width="24" height="22" viewBox="0 0 24 22"><path d="M5 1 H23 L19 6 H1 Z" fill="#34d399"/><path d="M1 8.5 H19 L23 13.5 H5 Z" fill="#a78bfa"/><path d="M5 16 H23 L19 21 H1 Z" fill="#22d3ee"/></svg></div>
+              <div class="rn">Solana</div><div class="rs">18.45 SOL</div>
+              <svg class="spk" viewBox="0 0 120 40"><path class="draw sp" pathLength="1" d="M2 10 L18 14 L32 8 L48 20 L62 16 L78 28 L94 24 L118 30" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-linejoin="round"/></svg>
+              <div class="rv">$3,219.47</div><div class="rc dn">-1.3%</div></div>
+
+            <div id="scrim"></div>
+            <div id="sheet">
+              <div class="a" id="grab"></div>
+              <div class="a" id="sTitle">Send Bitcoin</div>
+              <div class="a" id="sNet">BTC · Mainnet</div>
+              <div class="a" id="toBox"><div id="toAv"></div><div id="toL">To</div><div id="toA">bc1q8x2f…n7k2f</div></div>
+              <div class="a" id="amtLabel">AMOUNT</div>
+              <div class="a" id="amt"><span id="amtV">0</span><small>BTC</small></div>
+              <div class="a" id="amtUsd">≈ $0.00</div>
+              <div class="a" id="feeRow"><div id="feeL">Network fee</div><div id="feeR">$0.42 · ~2 min</div></div>
+              <div class="a" id="hold">
+                <div id="flood"></div>
+                <svg id="ring" viewBox="0 0 84 84">
+                  <circle id="ringT" cx="42" cy="42" r="35" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7"/>
+                  <circle id="ringP" class="draw" pathLength="1" cx="42" cy="42" r="35" fill="none" stroke="#34d399" stroke-width="7" transform="rotate(-90 42 42)"/>
+                  <path id="ringI" d="M42 56 V29 M30 41 L42 29 L54 41" fill="none" stroke="#e6f5ef" stroke-width="5" stroke-linejoin="round"/>
+                  <path id="chk" class="draw" pathLength="1" d="M26 43 L37 54 L58 30" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+                </svg>
+                <div id="lblHold">Hold to confirm</div>
+                <div id="lblSent">Sent</div>
+              </div>
+            </div>
+            <div id="rim"></div>
+          </div>
+
+          <div class="a" id="coinShadow"></div>
+          <div class="a" id="landRing"></div>
+
+          <div id="chipA"><i></i>BTC / USD <b>+2.1%</b></div>
+          <div id="chipB"><svg viewBox="0 0 28 28"><path d="M14 2 L24 6 V14 C24 20 19 24 14 26 C9 24 4 20 4 14 V6 Z" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/><path d="M9 14 L13 18 L19 10" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/></svg>Self-custody · Secured</div>
+
+          <div id="curLayer">
+            <div class="rip" id="rip1"></div><div class="rip" id="rip2"></div>
+            <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#1f1235" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div id="coinPos">
+            <div id="coinSpin">
+              <div class="cface" id="cfront">
+                <div class="cticks"></div><div class="cin"></div>
+                <div class="cbar" style="left:calc(50% - 30px)"></div><div class="cbar" style="left:calc(50% + 14px)"></div>
+                <div class="cB"><span>B</span></div>
+                <div class="csheen" id="csF"></div>
+              </div>
+              <div class="cface" id="cback">
+                <div class="cticks"></div><div class="cin"></div>
+                <div class="cstar" style="top:92px">★ ★ ★</div>
+                <div class="cB cBTC"><span>BTC</span></div>
+                <div class="cstar" style="bottom:92px">1 · 2009</div>
+                <div class="csheen" id="csB"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="titleclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="bug"><span><img src="./assets/logo-v2.png" alt="">@codebrew.ui</span></div>
+    <div id="tblock">
+      <div id="t-1">Crypto</div>
+      <div id="t-2"><span>Wallet UI</span></div>
+      <div id="t-badge"><span>Web3</span></div>
+    </div>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="3" data-hidden>
+    <div id="src"><span>Source in the comments</span></div>
+  </div>
+
+  <div id="endclip" data-layout-allow-occlusion data-layout-allow-overlap class="clip" data-start="0" data-duration="15" data-track-index="4" data-hidden>
+    <div id="endp">
+      <div class="eg" id="eg1"></div><div class="eg" id="eg2"></div>
+      <div id="elogo"><img src="./assets/logo-v2.png" alt=""></div>
+      <div id="etitle">codebrew<span>.ui</span></div>
+      <div class="el" id="el1">Comment "CODE" for the source</div>
+      <div class="el" id="el2">Follow for daily UI</div>
+    </div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 23; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const fmtMoney = v => { const s = (Math.round(v * 100) / 100).toFixed(2).split("."); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + s[1]; };
+const fmtInt = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const $ = id => document.getElementById(id);
+
+// coin edge: 24 slices around the rim
+const coinSpin = $("coinSpin");
+const R = 210, T = 60, NS = 24;
+const ap = R * Math.cos(Math.PI / NS), sw = 2 * R * Math.sin(Math.PI / NS) + 2;
+const mix = (c1, c2, f) => c1.map((v, i) => Math.round(v + (c2[i] - v) * f));
+for (let i = 0; i < NS; i++) {
+  const a = i * (360 / NS);
+  const f = 0.5 + 0.5 * Math.cos((a - 50) * Math.PI / 180);
+  const dk = mix([96, 52, 0], [255, 214, 100], f), md = mix([150, 86, 4], [255, 226, 140], f);
+  const s = document.createElement("div"); s.className = "slab";
+  s.style.cssText = "left:" + (R - sw / 2) + "px;top:" + (R - T / 2) + "px;width:" + sw + "px;height:" + T + "px;" +
+    "background:repeating-linear-gradient(90deg, rgba(50,22,0,.4) 0 2px, rgba(255,255,255,.16) 2px 3px, rgba(0,0,0,0) 3px 7px), linear-gradient(180deg, rgb(" + dk + "), rgb(" + md + ") 50%, rgb(" + dk + "));" +
+    "transform:rotateZ(" + a + "deg) translateY(" + (-ap) + "px) rotateX(90deg);";
+  coinSpin.appendChild(s);
+}
+
+// background dust
+const dust = $("dust"), dustEls = [];
+for (let i = 0; i < 16; i++) {
+  const d = document.createElement("div"); d.className = "dust";
+  const sz = 4 + rnd() * 7; d.style.width = sz + "px"; d.style.height = sz + "px";
+  d.style.left = Math.round(rnd() * 1040) + "px"; d.style.top = Math.round(700 + rnd() * 1100) + "px"; d.style.opacity = (0.25 + rnd() * 0.4).toFixed(2);
+  dust.appendChild(d); dustEls.push({ el: d, dy: -(160 + rnd() * 260), dx: (rnd() - 0.5) * 120 });
+}
+
+// chart data
+const N = 90, W = 740;
+const xs = [], ys = [];
+for (let i = 0; i < N; i++) {
+  const t = i / (N - 1);
+  let v = 0.2 + 0.6 * Math.pow(t, 1.15) + 0.07 * Math.sin(i * 0.55) + 0.045 * Math.sin(i * 1.3 + 1) + (rnd() - 0.5) * 0.05;
+  v = Math.max(0.06, Math.min(0.94, v));
+  xs.push(t * W); ys.push(236 - v * 176);
+}
+let lineD = "M" + xs[0].toFixed(1) + " " + ys[0].toFixed(1);
+for (let i = 1; i < N; i++) lineD += " L" + xs[i].toFixed(1) + " " + ys[i].toFixed(1);
+$("line").setAttribute("d", lineD); $("glowL").setAttribute("d", lineD);
+$("area").setAttribute("d", lineD + " L" + W + " 250 L0 250 Z");
+const prog = { v: 0 };
+const drawChart = p => {
+  const idx = p * (N - 1), i = Math.min(N - 2, Math.floor(idx)), f = idx - i;
+  const y = ys[i] + (ys[i + 1] - ys[i]) * f, x = p * W;
+  $("cpr").setAttribute("width", x.toFixed(1));
+  ["dot", "pulse"].forEach(id => { $(id).setAttribute("cx", x.toFixed(1)); $(id).setAttribute("cy", y.toFixed(1)); });
+  const g = $("guide"); g.setAttribute("x1", x.toFixed(1)); g.setAttribute("x2", x.toFixed(1)); g.setAttribute("y1", y.toFixed(1));
+  const bx = Math.max(6, Math.min(584, x - 75));
+  $("lbl").setAttribute("transform", "translate(" + bx.toFixed(1) + " " + (y - 62).toFixed(1) + ")");
+  $("lblT").textContent = "$" + fmtInt(64900 + ((236 - y) / 176) * 3400);
+};
+drawChart(0);
+
+gsap.set("#coinPos", { visibility: "visible" });
+gsap.set("#cback", { rotationY: 180, z: -30 });
+gsap.set("#cfront", { z: 30 });
+gsap.set(["#csF", "#csB"], { rotation: 20, x: -350 });
+gsap.set("#sheen", { rotation: 20, x: -300 });
+gsap.set("#scene", { z: 420, rotationX: 10, rotationY: -8, y: 20 });
+gsap.set("#card", { opacity: 0 });
+gsap.set("#avatar", { scale: 0 });
+gsap.set("#delta", { opacity: 0, scale: 0.6 });
+gsap.set(["#chipA", "#chipB"], { opacity: 0, scale: 0.6, z: 90 });
+gsap.set("#coinShadow", { z: 3, opacity: 0 });
+gsap.set("#landRing", { z: 4, opacity: 0 });
+gsap.set("#curLayer", { z: 26 });
+gsap.set("#cursor", { x: 694, y: 466, opacity: 0, transformOrigin: "6px 4px" });
+gsap.set(["#rip1", "#rip2"], { opacity: 0 });
+gsap.set([".rowhl", "#sendGlow"], { opacity: 0 });
+gsap.set(".row", { opacity: 0, y: 30 });
+gsap.set(["#bSend", "#bRecv", "#bSwap"], { opacity: 0, y: 24 });
+gsap.set("#chart", { opacity: 0 });
+gsap.set(["#shock1", "#shock2"], { opacity: 0, scale: 0.4 });
+gsap.set("#sheet", { y: 600 });
+gsap.set("#flood", { scaleX: 0, transformOrigin: "0% 50%" });
+gsap.set("#amt", { transformOrigin: "50% 50%" });
+gsap.set("#src", { opacity: 0 });
+gsap.set("#tblock", { transformOrigin: "50% 304px" });
+gsap.set("#endp", { clipPath: "circle(0px at 540px 760px)" });
+gsap.set("#elogo", { scale: 0, transformOrigin: "50% 50%" });
+gsap.set(["#etitle", "#el1", "#el2"], { opacity: 0, y: 40 });
+gsap.set("#wallet", { transformOrigin: "50% 50%" });
+
+const tl = gsap.timeline({ paused: true });
+
+// background always moving
+tl.fromTo("#b1", { x: 0, y: 0 }, { x: 200, y: 160, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b2", { x: 0, y: 0 }, { x: -180, y: -200, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#b3", { x: 0, y: 0 }, { x: -220, y: -80, duration: 15, ease: "sine.inOut" }, 0);
+tl.fromTo("#dots", { y: 0 }, { y: 88, duration: 15, ease: "none" }, 0);
+tl.fromTo("#glow", { opacity: 0.7, scale: 1 }, { opacity: 0.4, scale: 1.12, duration: 2.0, ease: "sine.inOut" }, 0);
+tl.fromTo("#glow", { opacity: 0.4 }, { opacity: 0.22, duration: 1.2, ease: "sine.out", immediateRender: false }, 2.0);
+tl.fromTo("#glowG", { scale: 0.9, opacity: 0.8 }, { scale: 1.25, opacity: 1, duration: 15, ease: "sine.inOut" }, 0);
+dustEls.forEach((d, i) => tl.fromTo(d.el, { x: 0, y: 0 }, { x: d.dx, y: d.dy, duration: 15, ease: "none" }, 0));
+
+// titles: readable at frame 0, settle then shrink
+tl.fromTo("#bug", { y: -16 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
+tl.fromTo("#t-1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t-2", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.06);
+tl.fromTo("#t-badge", { scale: 0.7 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, 0.15);
+tl.fromTo("#tblock", { scale: 1, y: 0 }, { scale: 0.8, y: -14, duration: 0.8, ease: "power2.inOut" }, 1.6);
+
+// ---------- camera ----------
+tl.fromTo("#scene", { z: 420, rotationX: 10, rotationY: -8, y: 20 }, { z: 470, rotationX: 8, rotationY: -3, y: 20, duration: 2.0, ease: "sine.inOut" }, 0);
+tl.fromTo("#scene", { z: 470, rotationX: 8, rotationY: -3, y: 20 }, { z: 0, rotationX: 4, rotationY: -12, y: 0, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 2.0);
+tl.fromTo("#scene", { z: 0, rotationX: 4, rotationY: -12, y: 0 }, { z: 0, rotationX: -3, rotationY: 12, y: 0, duration: 4.8, ease: "sine.inOut", immediateRender: false }, 3.4);
+tl.fromTo("#scene", { z: 0, rotationX: -3, rotationY: 12, y: 0 }, { z: 260, rotationX: 0, rotationY: 0, y: -90, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 8.2);
+tl.fromTo("#scene", { z: 260, rotationX: 0, rotationY: 0, y: -90 }, { z: 30, rotationX: 3, rotationY: 10, y: -20, duration: 2.0, ease: "power2.inOut", immediateRender: false }, 11.2);
+
+// ---------- hero coin ----------
+tl.fromTo("#coinSpin", { rotationY: 30 }, { rotationY: 720, duration: 2.0, ease: "power2.out" }, 0);
+tl.fromTo("#coinSpin", { rotationX: 12 }, { rotationX: 372, duration: 1.0, ease: "power2.inOut" }, 0.9);
+tl.fromTo("#coinSpin", { rotationY: 720, rotationX: 372 }, { rotationY: 1080, rotationX: 360, duration: 0.9, ease: "power1.out", immediateRender: false }, 2.0);
+tl.fromTo("#coinPos", { x: 0, y: -60, z: 260, scale: 1 }, { x: 0, y: -60, z: 260, scale: 1, duration: 2.0, ease: "none" }, 0);
+tl.fromTo("#coinPos", { x: 0, y: -60, z: 260, scale: 1 }, { x: -338, y: -384, z: 8, scale: 0.16, duration: 0.9, ease: "power2.in", immediateRender: false }, 2.0);
+tl.set("#coinPos", { visibility: "hidden" }, 2.95);
+tl.fromTo("#csF", { x: -350 }, { x: 700, duration: 0.7, repeat: 2, repeatDelay: 0.5, ease: "power1.inOut" }, 0.3);
+tl.fromTo("#csB", { x: -350 }, { x: 700, duration: 0.7, repeat: 2, repeatDelay: 0.5, ease: "power1.inOut" }, 0.3);
+
+// coin shadow + landing
+tl.fromTo("#coinShadow", { opacity: 0, scale: 2.6 }, { opacity: 0.65, scale: 0.8, duration: 0.6, ease: "power2.in" }, 2.3);
+tl.fromTo("#coinShadow", { opacity: 0.65 }, { opacity: 0, duration: 0.4, immediateRender: false }, 2.95);
+tl.fromTo("#landRing", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.4, duration: 0.7, ease: "expo.out", immediateRender: false }, 2.88);
+tl.fromTo("#avatar", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(3)", immediateRender: false }, 2.88);
+tl.fromTo("#wallet", { scale: 1 }, { scale: 0.985, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 2.88);
+
+// card rises
+tl.fromTo("#card", { y: 170, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: "expo.out" }, 2.2);
+tl.fromTo("#sheen", { x: -300 }, { x: 1200, duration: 1.6, repeat: 6, repeatDelay: 0.9, ease: "power1.inOut" }, 3.2);
+
+// balance count-up
+const bal = { v: 0 };
+tl.fromTo(bal, { v: 0 }, { v: 24580.42, duration: 1.3, ease: "power2.out", onUpdate: () => { $("bal").textContent = "$" + fmtMoney(bal.v); } }, 3.0);
+tl.fromTo("#chgRow", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 3.8);
+tl.fromTo("#chg", { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, 4.05);
+
+// chart draw + live ticks
+tl.fromTo("#chart", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 3.3);
+tl.fromTo(prog, { v: 0 }, { v: 0.7, duration: 1.5, ease: "power2.out", onUpdate: () => drawChart(prog.v) }, 3.4);
+const tk = (0.93 - 0.7) / 20;
+for (let k = 0; k < 20; k++) {
+  tl.fromTo(prog, { v: 0.7 + k * tk }, { v: 0.7 + (k + 1) * tk, duration: 0.18, ease: "power2.out", onUpdate: () => drawChart(prog.v), immediateRender: false }, 5.0 + k * 0.4);
+}
+tl.fromTo("#pulse", { attr: { r: 9 }, opacity: 0.6 }, { attr: { r: 26 }, opacity: 0, duration: 0.9, repeat: 12, ease: "power1.out" }, 3.6);
+
+// buttons, rows, sparklines
+tl.fromTo(["#bSend", "#bRecv", "#bSwap"], { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "expo.out" }, 3.5);
+tl.fromTo(".row", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.12, ease: "expo.out" }, 3.6);
+tl.fromTo(".sp", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.12, ease: "power2.inOut" }, 4.0);
+
+// floating chips (depth)
+tl.fromTo("#chipA", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.4)" }, 4.4);
+tl.fromTo("#chipB", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.4)" }, 4.6);
+tl.fromTo("#chipA", { y: -8 }, { y: 8, duration: 1.7, repeat: 1, yoyo: true, ease: "sine.inOut" }, 4.4);
+tl.fromTo("#chipB", { y: 8 }, { y: -8, duration: 1.7, repeat: 1, yoyo: true, ease: "sine.inOut" }, 4.6);
+tl.fromTo(["#chipA", "#chipB"], { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 8.1);
+
+// cursor hovers rows, glides to Send
+const cp = (x, y) => ({ x: x - 6, y: y - 4 });
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.2);
+tl.fromTo("#cursor", cp(700, 470), { ...cp(400, 708), duration: 0.6, ease: "power3.inOut", immediateRender: false }, 5.2);
+tl.fromTo("#h1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 5.75);
+tl.fromTo("#h1", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 6.3);
+tl.fromTo("#cursor", cp(400, 708), { ...cp(400, 776), duration: 0.3, ease: "power2.inOut", immediateRender: false }, 6.25);
+tl.fromTo("#h2", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 6.45);
+tl.fromTo("#h2", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 6.85);
+tl.fromTo("#cursor", cp(400, 776), { ...cp(400, 844), duration: 0.3, ease: "power2.inOut", immediateRender: false }, 6.75);
+tl.fromTo("#h3", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 6.95);
+tl.fromTo("#h3", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 7.3);
+tl.fromTo("#cursor", cp(400, 844), { ...cp(186, 626), duration: 1.0, ease: "power2.inOut", immediateRender: false }, 7.2);
+tl.fromTo("#sendGlow", { opacity: 0, boxShadow: "0 0 0px 0px rgba(16,185,129,0)" }, { opacity: 1, boxShadow: "0 0 44px 8px rgba(16,185,129,.55)", duration: 0.3, immediateRender: false }, 8.05);
+
+// click Send
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 8.35);
+tl.fromTo("#rip1", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 1.7, duration: 0.6, ease: "expo.out", immediateRender: false }, 8.37);
+tl.fromTo("#bSend", { scale: 1, y: 0 }, { scale: 0.95, y: 5, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 8.35);
+
+// sheet slides up
+tl.set(["#scrim", "#sheet"], { display: "block" }, 8.4);
+tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 8.45);
+tl.fromTo("#sheet", { y: 600 }, { y: 0, duration: 0.85, ease: "expo.out", immediateRender: false }, 8.45);
+tl.fromTo("#sendGlow", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 8.6);
+
+// amount typed, usd count
+const amts = [["0.0", 9.25], ["0.02", 9.37], ["0.025", 9.5]];
+amts.forEach(([s, t]) => {
+  tl.set("#amtV", { textContent: s }, t);
+  tl.fromTo("#amt", { scale: 1.1 }, { scale: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false }, t);
+});
+const usd = { v: 0 };
+tl.fromTo(usd, { v: 0 }, { v: 1681, duration: 0.45, ease: "power2.out", onUpdate: () => { $("amtUsd").textContent = "≈ $" + fmtMoney(usd.v); } }, 9.5);
+
+// cursor to hold ring, press and hold
+tl.fromTo("#cursor", cp(186, 626), { ...cp(94, 830), duration: 0.65, ease: "power2.inOut", immediateRender: false }, 8.9);
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.1, ease: "power2.in", immediateRender: false }, 9.65);
+tl.fromTo("#rip2", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 1.7, duration: 0.6, ease: "expo.out", immediateRender: false }, 9.67);
+tl.fromTo("#hold", { scale: 1 }, { scale: 0.97, duration: 0.12, ease: "power2.in" }, 9.65);
+tl.fromTo("#ringP", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "none" }, 9.72);
+tl.fromTo("#hold", { boxShadow: "0 0 0px 0px rgba(52,211,153,0)" }, { boxShadow: "0 0 50px 8px rgba(52,211,153,.5)", duration: 1.0, ease: "power1.in" }, 9.72);
+
+// success at 10.72
+tl.fromTo("#hold", { scale: 0.97 }, { scale: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, 10.72);
+tl.fromTo("#cursor", { scale: 0.82 }, { scale: 1, duration: 0.2, immediateRender: false }, 10.75);
+tl.fromTo("#flood", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 10.72);
+tl.fromTo(["#ringT", "#ringI"], { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 10.72);
+tl.set("#ringP", { stroke: "#ffffff" }, 10.72);
+tl.set("#lblHold", { display: "none" }, 10.72);
+tl.set("#lblSent", { display: "block" }, 10.72);
+tl.fromTo("#lblSent", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(3)" }, 10.76);
+tl.fromTo("#chk", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 10.8);
+tl.fromTo("#shock1", { opacity: 0.7, scale: 0.4 }, { opacity: 0, scale: 2.4, duration: 1.1, ease: "expo.out", immediateRender: false }, 10.75);
+tl.fromTo("#shock2", { opacity: 0.6, scale: 0.4 }, { opacity: 0, scale: 2.2, duration: 1.1, ease: "expo.out", immediateRender: false }, 10.9);
+
+// coin flies out toward the camera
+tl.set("#coinPos", { visibility: "visible" }, 10.76);
+tl.fromTo("#coinSpin", { rotationY: 0, rotationX: 0 }, { rotationY: 720, rotationX: 360, duration: 1.0, ease: "power1.in", immediateRender: false }, 10.78);
+tl.fromTo("#coinPos", { x: -316, y: 380, z: 30, scale: 0.18 }, { x: 40, y: -140, z: 1250, scale: 0.55, duration: 1.0, ease: "power2.in", immediateRender: false }, 10.78);
+tl.set("#coinPos", { visibility: "hidden" }, 11.8);
+
+// cursor leaves
+tl.fromTo("#cursor", cp(94, 830), { ...cp(560, 600), duration: 0.5, ease: "power2.inOut", immediateRender: false }, 11.0);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 11.3);
+
+// sheet closes, balance updates
+tl.fromTo("#sheet", { y: 0 }, { y: 600, duration: 0.55, ease: "power2.in", immediateRender: false }, 11.3);
+tl.fromTo("#scrim", { opacity: 1 }, { opacity: 0, duration: 0.5, immediateRender: false }, 11.35);
+tl.set(["#scrim", "#sheet"], { display: "none" }, 11.9);
+const bal2 = { v: 24580.42 };
+tl.fromTo(bal2, { v: 24580.42 }, { v: 22899.42, duration: 0.9, ease: "power2.out", onUpdate: () => { $("bal").textContent = "$" + fmtMoney(bal2.v); } }, 11.5);
+tl.set("#bal", { color: "#f5b301" }, 11.5);
+tl.fromTo("#bal", { color: "#f5b301" }, { color: "#ffffff", duration: 0.9, ease: "power2.out", immediateRender: false }, 12.0);
+tl.fromTo("#bal", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "back.out(3)", transformOrigin: "0% 50%", immediateRender: false }, 11.5);
+tl.fromTo("#delta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(3)", immediateRender: false }, 11.55);
+tl.set("#r1v", { textContent: "$13,559.18" }, 11.7);
+tl.set("#r1s", { textContent: "0.2017 BTC" }, 11.7);
+tl.fromTo("#h1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 11.65);
+tl.fromTo("#h1", { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 12.2);
+tl.fromTo("#r1", { scale: 1 }, { scale: 1.03, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 11.65);
+
+// source chip
+tl.fromTo("#src", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, 10.9);
+tl.fromTo("#src", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 13.0);
+
+// ---------- end card 13.2 - 15 ----------
+tl.fromTo("#endp", { clipPath: "circle(0px at 540px 760px)" }, { clipPath: "circle(1700px at 540px 760px)", duration: 0.8, ease: "power3.inOut" }, 13.2);
+tl.fromTo("#elogo", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.8)" }, 13.55);
+tl.fromTo("#elogo", { y: 0 }, { y: -16, duration: 0.9, repeat: 1, yoyo: true, ease: "sine.inOut" }, 14.1);
+tl.fromTo("#etitle", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 13.75);
+tl.fromTo("#el1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 13.9);
+tl.fromTo("#el2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 14.05);
+tl.fromTo("#eg1", { x: 0, y: 0 }, { x: 160, y: -90, duration: 1.8, ease: "sine.inOut" }, 13.2);
+tl.fromTo("#eg2", { x: 0, y: 0 }, { x: -140, y: 100, duration: 1.8, ease: "sine.inOut" }, 13.2);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

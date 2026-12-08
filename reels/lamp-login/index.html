@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Pop"; src: url("./assets/poppins-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Pop"; src: url("./assets/poppins-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Mono"; src: url("./assets/mono-600.woff2") format("woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07070d; font-family: "Pop", system-ui, sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #161628 0%, #07070d 70%); }
+#grid { position: absolute; left: 0; top: -80px; width: 1080px; height: 2080px;
+  background-image: linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px); background-size: 80px 80px; }
+#room { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 62%, rgba(255,183,77,.22), transparent 60%); opacity: 0; }
+
+#handle { position: absolute; top: 236px; left: 0; right: 0; text-align: center; }
+#handle span { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(255,255,255,.08); color: #ffd28a; font: 600 30px "Pop"; border: 2px solid rgba(255,210,138,.3); }
+#t1 { position: absolute; top: 300px; left: 0; right: 0; text-align: center; font: 800 112px/1 "Pop"; color: #fff; letter-spacing: -1px; }
+#t2 { position: absolute; top: 414px; left: 0; right: 0; text-align: center; font: 800 112px/1 "Pop"; letter-spacing: -1px;
+  background: linear-gradient(90deg, #ffb547, #ff7a59); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#chips { position: absolute; top: 548px; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; }
+.chip { padding: 6px 22px; border-radius: 12px; border: 2px solid rgba(255,255,255,.18); color: #d9d9e8; font: 600 28px "Pop"; background: rgba(255,255,255,.05); }
+
+#lamp { position: absolute; left: 340px; top: 600px; width: 400px; height: 420px; transform-origin: 200px 0px; }
+#cone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+.dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ffe2a8; }
+
+#cardwrap { position: absolute; left: 150px; top: 990px; width: 780px; }
+#card { width: 780px; border-radius: 40px; padding: 44px 56px; background: rgba(20,20,34,.92); border: 3px solid rgba(255,255,255,.08); }
+#c-title { font: 800 60px/1.1 "Pop"; color: #fff; text-align: center; }
+#c-sub { margin-top: 6px; font: 400 32px "Pop"; color: #c9c9da; text-align: center; }
+.field { margin-top: 26px; height: 100px; border-radius: 22px; border: 3px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); display: flex; align-items: center; padding: 0 30px; gap: 20px; position: relative; }
+.field svg { width: 40px; height: 40px; flex: none; }
+.field .val { display: none; font: 600 38px "Mono"; color: #fff; white-space: pre; }
+.field .ph { position: absolute; left: 90px; font: 400 36px "Pop"; color: #8c8ca3; }
+.caret { width: 4px; height: 46px; background: #ffb547; border-radius: 2px; margin-left: -14px; opacity: 0; }
+#btn { margin-top: 32px; height: 104px; border-radius: 24px; background: linear-gradient(90deg, #ffb547, #ff7a59); display: grid; place-items: center; position: relative; overflow: hidden; }
+#btn-l { font: 800 42px "Pop"; color: #1a1206; }
+#btn-ok { position: absolute; inset: 0; display: grid; place-items: center; font: 800 42px "Pop"; color: #052e16; background: #4ade80; opacity: 0; }
+#spin { position: absolute; width: 56px; height: 56px; left: 306px; top: 24px; border-radius: 50%; border: 7px solid rgba(26,18,6,.25); border-top-color: #1a1206; opacity: 0; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 88px; }
+#cta { position: absolute; top: 1594px; left: 0; right: 0; text-align: center; }
+#cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #ffb547; color: #1a1206; font: 600 38px "Pop"; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="15">
+  <audio id="v1-sfx-0" src="./assets/whoosh.mp3" data-start="1.2" data-duration="0.7" data-track-index="32" data-volume="0.22"></audio>
+  <audio id="v1-sfx-1" src="./assets/click.mp3" data-start="2.35" data-duration="0.06" data-track-index="33" data-volume="0.35"></audio>
+  <audio id="v1-sfx-2" src="./assets/pop.mp3" data-start="2.72" data-duration="0.18" data-track-index="34" data-volume="0.3"></audio>
+  <audio id="v1-sfx-3" src="./assets/typing.mp3" data-start="3.5" data-duration="1.5" data-track-index="35" data-volume="0.2"></audio>
+  <audio id="v1-sfx-4" src="./assets/typing.mp3" data-start="5.2" data-duration="1.4" data-track-index="36" data-volume="0.2"></audio>
+  <audio id="v1-sfx-5" src="./assets/click.mp3" data-start="7.35" data-duration="0.06" data-track-index="37" data-volume="0.35"></audio>
+  <audio id="v1-sfx-6" src="./assets/success.mp3" data-start="8.6" data-duration="1" data-track-index="38" data-volume="0.35"></audio>
+  <audio id="v1-sfx-7" src="./assets/click.mp3" data-start="10.47" data-duration="0.06" data-track-index="39" data-volume="0.3"></audio>
+  <audio id="v1-sfx-8" src="./assets/pop.mp3" data-start="11.2" data-duration="0.18" data-track-index="40" data-volume="0.3"></audio>
+  <audio id="ob-sfx-0" src="./assets/whoosh.mp3" data-start="11.50" data-duration="0.7" data-track-index="31" data-volume="0.22"></audio>
+  <audio id="ob-sfx-1" src="./assets/pop.mp3" data-start="11.62" data-duration="0.18" data-track-index="32" data-volume="0.35"></audio>
+  <audio id="ob-sfx-2" src="./assets/pop.mp3" data-start="12.40" data-duration="0.18" data-track-index="33" data-volume="0.3"></audio>
+  <audio id="ob-sfx-3" src="./assets/swipe.mp3" data-start="12.85" data-duration="0.35" data-track-index="34" data-volume="0.22"></audio>
+  <audio id="ob-sfx-4" src="./assets/pop.mp3" data-start="12.85" data-duration="0.18" data-track-index="35" data-volume="0.3"></audio>
+  <audio id="ob-sfx-5" src="./assets/success.mp3" data-start="13.40" data-duration="1" data-track-index="36" data-volume="0.3"></audio>
+  <audio id="bgm" src="./assets/music.mp3" data-start="0" data-duration="15" data-track-index="30" data-volume="0.85" data-fade-out="1.2"></audio>
+
+  <div id="bgclip" class="clip" data-start="0" data-duration="15" data-track-index="0">
+    <div id="bg"></div><div id="grid"></div><div id="room"></div>
+    <svg id="cone" viewBox="0 0 1080 1920">
+      <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="400,840 680,840 1060,1700 20,1700" fill="url(#cg)"/>
+    </svg>
+    <div id="dustbox"></div>
+  </div>
+
+  <div id="titleclip" class="clip" data-start="0" data-duration="15" data-track-index="1">
+    <div id="handle"><span>@codebrew.ui</span></div>
+    <div id="t1">LAMP TOGGLE</div>
+    <div id="t2">LOGIN FORM</div>
+    <div id="chips"><div class="chip">HTML</div><div class="chip">CSS</div><div class="chip">GSAP</div></div>
+  </div>
+
+  <div id="cardclip" class="clip" data-start="0" data-duration="15" data-track-index="2">
+    <div id="cardwrap" data-layout-allow-occlusion><div id="card">
+      <div id="c-title">Welcome Back</div>
+      <div id="c-sub">Pull the cord to log in</div>
+      <div class="field" id="f1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span class="ph" id="ph1">Username</span><span class="val" id="v1"></span><span class="caret" id="k1"></span>
+      </div>
+      <div class="field" id="f2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span class="ph" id="ph2">Password</span><span class="val" id="v2"></span><span class="caret" id="k2"></span>
+      </div>
+      <div id="btn"><span id="btn-l">Login</span><div id="spin"></div><div id="btn-ok">Logged in &#10003;</div></div>
+    </div></div>
+  </div>
+
+  <div id="lampclip" class="clip" data-start="0" data-duration="15" data-track-index="3">
+    <svg id="lamp" viewBox="0 0 400 420">
+      <defs>
+        <radialGradient id="bulbg"><stop offset="0" stop-color="#fff8e1"/><stop offset="1" stop-color="#ffb547"/></radialGradient>
+        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+      </defs>
+      <line x1="200" y1="0" x2="200" y2="100" stroke="#3a3a52" stroke-width="6"/>
+      <rect x="182" y="92" width="36" height="22" rx="4" fill="#4a4a66"/>
+      <circle id="halo" cx="200" cy="244" r="90" fill="#ffcf7a" filter="url(#glow)" opacity="0"/>
+      <ellipse id="bulb" cx="200" cy="242" rx="44" ry="30" fill="#3a3a52"/>
+      <path d="M140 112 L260 112 L350 240 L50 240 Z" fill="#2b2b40" stroke="#4a4a66" stroke-width="4"/>
+      <path id="shadeIn" d="M60 236 L340 236" stroke="#ffcf7a" stroke-width="8" opacity="0"/>
+      <line id="cord" x1="300" y1="225" x2="300" y2="300" stroke="#8a8aa8" stroke-width="4"/>
+      <circle id="knob" cx="300" cy="312" r="15" fill="#ffb547"/>
+    </svg>
+  </div>
+
+  <div id="curclip" class="clip" data-start="0" data-duration="15" data-track-index="4">
+    <svg id="cursor" viewBox="0 0 70 88"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#07070d" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="ctaclip" class="clip" data-start="0" data-duration="15" data-track-index="5" data-hidden>
+    <div id="cta"><span>Comment "CODE" to get the source</span></div>
+  </div>
+
+  <div id="ob-outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="11.5" data-duration="3.5" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:90"></div>
+</div>
+
+<script>
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const db = document.getElementById("dustbox");
+const dust = [];
+for (let i = 0; i < 26; i++) {
+  const d = document.createElement("div"); d.className = "dust";
+  const y = 900 + rnd() * 700, spread = (y - 840) / 860;
+  const x = 540 + (rnd() - 0.5) * (280 + spread * 900);
+  d.style.left = x + "px"; d.style.top = y + "px"; db.appendChild(d);
+  dust.push({ el: d, dx: (rnd() - 0.5) * 80, dy: -40 - rnd() * 80 });
+}
+
+const KX = 340 + 300, KY = 600 + 312; // knob in stage coords
+gsap.set("#cursor", { x: 900, y: 1750, opacity: 0 });
+gsap.set(".dust", { opacity: 0 });
+gsap.set("#card", { opacity: 0.18 });
+gsap.set("#cta", { opacity: 0 });
+
+const tl = gsap.timeline({ paused: true });
+
+// ambient motion
+tl.fromTo("#grid", { y: 0 }, { y: 80, duration: 15, ease: "none" }, 0);
+tl.fromTo("#lamp", { rotation: -2.5 }, { rotation: 2.5, duration: 1.5, repeat: 9, yoyo: true, ease: "sine.inOut" }, 0);
+dust.forEach((p, i) => tl.fromTo(p.el, { x: 0, y: 0 }, { x: p.dx, y: p.dy, duration: 15, ease: "none" }, 0));
+
+// titles
+tl.fromTo("#t1", { y: 30, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0);
+tl.fromTo("#t2", { y: 40, scale: 0.95 }, { y: 0, scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.08);
+tl.fromTo(".chip", { y: 20 }, { y: 0, duration: 0.5, stagger: 0.07, ease: "power3.out" }, 0.2);
+tl.fromTo("#handle", { y: -20 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+tl.fromTo("#cardwrap", { y: 80 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.2);
+
+// light helpers
+let first = { light: true };
+function lightOn(t) {
+  const ir = { immediateRender: false };
+  tl.fromTo("#halo", { opacity: 0 }, { opacity: 1, duration: 0.08, ...ir }, t);
+  tl.fromTo("#bulb", { fill: "#3a3a52" }, { fill: "#fff3cf", duration: 0.08, ...ir }, t);
+  tl.fromTo("#shadeIn", { opacity: 0 }, { opacity: 1, duration: 0.08, ...ir }, t);
+  tl.fromTo("#cone", { opacity: 0 }, { opacity: 1, duration: 0.25, ...ir }, t);
+  tl.fromTo("#room", { opacity: 0 }, { opacity: 1, duration: 0.4, ...ir }, t);
+  tl.fromTo(".dust", { opacity: 0 }, { opacity: 0.7, duration: 0.5, ...ir }, t + 0.1);
+  tl.fromTo("#card", { opacity: 0.18, borderColor: "rgba(255,255,255,0.08)", boxShadow: "0 0 0px rgba(255,181,71,0)" },
+    { opacity: 1, borderColor: "rgba(255,181,71,0.75)", boxShadow: "0 0 90px rgba(255,181,71,0.35)", duration: 0.45, ...ir }, t + 0.05);
+}
+function lightOff(t) {
+  const ir = { immediateRender: false };
+  tl.fromTo("#halo", { opacity: 1 }, { opacity: 0, duration: 0.08, ...ir }, t);
+  tl.fromTo("#bulb", { fill: "#fff3cf" }, { fill: "#3a3a52", duration: 0.08, ...ir }, t);
+  tl.fromTo("#shadeIn", { opacity: 1 }, { opacity: 0, duration: 0.08, ...ir }, t);
+  tl.fromTo("#cone", { opacity: 1 }, { opacity: 0, duration: 0.15, ...ir }, t);
+  tl.fromTo("#room", { opacity: 1 }, { opacity: 0, duration: 0.2, ...ir }, t);
+  tl.fromTo(".dust", { opacity: 0.7 }, { opacity: 0, duration: 0.2, ...ir }, t);
+  tl.fromTo("#card", { opacity: 1, borderColor: "rgba(255,181,71,0.75)", boxShadow: "0 0 90px rgba(255,181,71,0.35)" },
+    { opacity: 0.18, borderColor: "rgba(255,255,255,0.08)", boxShadow: "0 0 0px rgba(255,181,71,0)", duration: 0.2, ...ir }, t);
+}
+// pull: cursor already on knob at t; drag down 0.35s, release
+function pull(t) {
+  const ir = { immediateRender: false };
+  tl.fromTo("#cord", { attr: { y2: 300 } }, { attr: { y2: 370 }, duration: 0.35, ease: "power2.in", ...ir }, t);
+  tl.fromTo("#knob", { attr: { cy: 312 } }, { attr: { cy: 382 }, duration: 0.35, ease: "power2.in", ...ir }, t);
+  tl.fromTo("#cord", { attr: { y2: 370 } }, { attr: { y2: 300 }, duration: 0.7, ease: "elastic.out(1.2,0.35)", ...ir }, t + 0.38);
+  tl.fromTo("#knob", { attr: { cy: 382 } }, { attr: { cy: 312 }, duration: 0.7, ease: "elastic.out(1.2,0.35)", ...ir }, t + 0.38);
+}
+const ir = { immediateRender: false };
+
+// 1st pull: cursor in, pull, light flickers on
+tl.fromTo("#cursor", { opacity: 0 }, { opacity: 1, duration: 0.3, ...ir }, 1.1);
+tl.fromTo("#cursor", { x: 900, y: 1750 }, { x: KX - 4, y: KY - 2, duration: 0.8, ease: "power3.inOut", ...ir }, 1.1);
+pull(2.0);
+tl.fromTo("#cursor", { x: KX - 4, y: KY - 2 }, { x: KX - 4, y: KY + 68, duration: 0.35, ease: "power2.in", ...ir }, 2.0);
+lightOn(2.42); lightOff(2.55); lightOn(2.7);
+tl.fromTo("#cursor", { x: KX - 4, y: KY + 68 }, { x: 960, y: 1240, duration: 0.6, ease: "power2.inOut", ...ir }, 2.6);
+
+// typing username
+const user = "esi.dev";
+tl.set("#ph1", { display: "none" }, 3.4);
+tl.set("#v1", { display: "inline" }, 3.4);
+tl.fromTo("#f1", { borderColor: "rgba(255,255,255,0.14)" }, { borderColor: "rgba(255,181,71,1)", duration: 0.2, ...ir }, 3.3);
+tl.fromTo("#k1", { opacity: 0 }, { opacity: 1, duration: 0.3, repeat: 5, yoyo: true, ease: "steps(1)", ...ir }, 3.3);
+for (let i = 1; i <= user.length; i++) tl.set("#v1", { textContent: user.slice(0, i) }, 3.5 + i * 0.17);
+tl.set("#k1", { display: "none" }, 5.0);
+tl.fromTo("#f1", { borderColor: "rgba(255,181,71,1)" }, { borderColor: "rgba(255,255,255,0.14)", duration: 0.2, ...ir }, 5.0);
+// password
+tl.set("#ph2", { display: "none" }, 5.15);
+tl.set("#v2", { display: "inline" }, 5.15);
+tl.fromTo("#f2", { borderColor: "rgba(255,255,255,0.14)" }, { borderColor: "rgba(255,181,71,1)", duration: 0.2, ...ir }, 5.05);
+tl.fromTo("#k2", { opacity: 0 }, { opacity: 1, duration: 0.3, repeat: 5, yoyo: true, ease: "steps(1)", ...ir }, 5.05);
+for (let i = 1; i <= 8; i++) tl.set("#v2", { textContent: "\u2022".repeat(i) }, 5.2 + i * 0.15);
+tl.set("#k2", { display: "none" }, 6.6);
+tl.fromTo("#f2", { borderColor: "rgba(255,181,71,1)" }, { borderColor: "rgba(255,255,255,0.14)", duration: 0.2, ...ir }, 6.6);
+
+// click login (button center ~ y 1470)
+tl.fromTo("#cursor", { x: 960, y: 1240 }, { x: 560, y: 1462, duration: 0.7, ease: "power3.inOut", ...ir }, 6.6);
+tl.fromTo("#btn", { scale: 1 }, { scale: 0.95, duration: 0.12, yoyo: true, repeat: 1, ...ir }, 7.35);
+tl.fromTo("#cursor", { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ...ir }, 7.35);
+tl.fromTo("#btn-l", { opacity: 1 }, { opacity: 0, duration: 0.15, ...ir }, 7.45);
+tl.fromTo("#spin", { opacity: 0 }, { opacity: 1, duration: 0.15, ...ir }, 7.5);
+tl.fromTo("#spin", { rotation: 0 }, { rotation: 540, duration: 1.1, ease: "none", ...ir }, 7.5);
+tl.fromTo("#btn-ok", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", ...ir }, 8.6);
+tl.fromTo("#c-sub", { color: "#c9c9da" }, { color: "#4ade80", duration: 0.3, ...ir }, 8.6);
+tl.set("#c-sub", { textContent: "Access granted. Hi, Esi!" }, 8.6);
+
+// 2nd pull: off, then 3rd pull: on
+tl.fromTo("#cursor", { x: 560, y: 1462 }, { x: KX - 4, y: KY - 2, duration: 0.8, ease: "power3.inOut", ...ir }, 9.2);
+pull(10.1);
+tl.fromTo("#cursor", { x: KX - 4, y: KY - 2 }, { x: KX - 4, y: KY + 68, duration: 0.35, ease: "power2.in", ...ir }, 10.1);
+tl.fromTo("#cursor", { x: KX - 4, y: KY + 68 }, { x: KX - 4, y: KY - 2, duration: 0.4, ease: "power2.out", ...ir }, 10.5);
+lightOff(10.47);
+pull(11.2);
+tl.fromTo("#cursor", { x: KX - 4, y: KY - 2 }, { x: KX - 4, y: KY + 68, duration: 0.35, ease: "power2.in", ...ir }, 11.2);
+lightOn(11.6);
+tl.fromTo("#cursor", { x: KX - 4, y: KY + 68 }, { x: 980, y: 1800, duration: 0.8, ease: "power2.in", ...ir }, 11.9);
+tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, ...ir }, 12.4);
+
+// CTA
+tl.fromTo("#cta", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(2)", ...ir }, 12.3);
+tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", ...ir }, 12.9);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
