@@ -83,4 +83,4 @@ Vector logo: `brand/logo-mark.svg`. Palette swatches: `brand/palette.png`.
 
 ## License
 
-Code is free to use in your own projects. The codebrew.ui name and logo are Esmail's.
+No license file yet: the code is published for learning and reference. If you want to reuse a component in a product, ask first. The codebrew.ui name and logo stay with the owner.

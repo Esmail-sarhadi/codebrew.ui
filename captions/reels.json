@@ -13,7 +13,8 @@
    "accent2": "#19B8D4",
    "theme": "light",
    "summary": "A clean admin panel that assembles itself: sidebar slides in, stat cards count up, the revenue line draws itself, the donut fills and the orders bars grow.",
-   "hook": "An admin dashboard that builds itself in 12 seconds"
+   "hook": "An admin dashboard that builds itself in 12 seconds",
+   "cropTop": 570
   },
   {
    "id": "lamp-login",
@@ -26,7 +27,8 @@
    "accent2": "#FF7A59",
    "theme": "dark",
    "summary": "Pull the lamp cord and the room lights up: the login form appears inside the warm glow, gets typed in, logs in, then the light flickers off and on again.",
-   "hook": "Pull the cord to log in"
+   "hook": "Pull the cord to log in",
+   "cropTop": 770
   },
   {
    "id": "otp-verification",
@@ -39,7 +41,8 @@
    "accent2": "#EC4899",
    "theme": "light",
    "summary": "An envelope card opens, six code boxes fill one by one with a blinking caret, the Verify button gets pressed and a green check with confetti confirms it.",
-   "hook": "The OTP screen every app wishes it had"
+   "hook": "The OTP screen every app wishes it had",
+   "cropTop": 820
   },
   {
    "id": "dynamic-island",
@@ -52,7 +55,8 @@
    "accent2": "#22D3EE",
    "theme": "dark",
    "summary": "The iPhone Dynamic Island rebuilt for the web: one pill that morphs into a call, a music player, a ride and Face ID with spring physics.",
-   "hook": "Dynamic Island, but it's just HTML and CSS"
+   "hook": "Dynamic Island, but it's just HTML and CSS",
+   "cropTop": 800
   },
   {
    "id": "liquid-glass",
@@ -65,7 +69,8 @@
    "accent2": "#A78BFA",
    "theme": "dark",
    "summary": "iOS 26 liquid glass in pure CSS: refraction, frosted tiles, live sliders and a magnifying lens that glides across the control center.",
-   "hook": "Liquid glass with zero images"
+   "hook": "Liquid glass with zero images",
+   "cropTop": 790
   },
   {
    "id": "ai-chat",
@@ -78,7 +83,8 @@
    "accent2": "#06B6D4",
    "theme": "dark",
    "summary": "A ChatGPT-style UI: the prompt types in, the reply streams word by word, an image card generates live with a progress bar, and the copy button confirms.",
-   "hook": "Build your own ChatGPT UI"
+   "hook": "Build your own ChatGPT UI",
+   "cropTop": 658
   },
   {
    "id": "dark-mode-toggle",
@@ -91,7 +97,8 @@
    "accent2": "#818CF8",
    "theme": "dark",
    "summary": "The sun turns into a moon, stars come out, and the whole page flips between light and dark with a circular clip-path reveal.",
-   "hook": "The smoothest dark mode switch you'll see today"
+   "hook": "The smoothest dark mode switch you'll see today",
+   "cropTop": 690
   },
   {
    "id": "bento-grid",
@@ -104,7 +111,8 @@
    "accent2": "#F59E0B",
    "theme": "light",
    "summary": "Portfolio tiles fly in and lock into a bento grid, lift on hover, and one project tile expands into a full case-study card.",
-   "hook": "Your portfolio, bento style"
+   "hook": "Your portfolio, bento style",
+   "cropTop": 678
   },
   {
    "id": "crypto-wallet",
@@ -117,7 +125,8 @@
    "accent2": "#22C55E",
    "theme": "dark",
    "summary": "A crypto wallet dashboard: balance counts up, the price chart draws, a token row highlights, and a send transaction completes with a success state.",
-   "hook": "A crypto wallet UI that actually feels premium"
+   "hook": "A crypto wallet UI that actually feels premium",
+   "cropTop": 678
   },
   {
    "id": "smart-home",
@@ -130,7 +139,8 @@
    "accent2": "#38BDF8",
    "theme": "dark",
    "summary": "A smart-home panel in 3D: lights toggle, blinds slide, the thermostat dial turns, and every control answers with a spring.",
-   "hook": "Control your whole flat from one card"
+   "hook": "Control your whole flat from one card",
+   "cropTop": 654
   },
   {
    "id": "swipe-cards",
@@ -143,7 +153,8 @@
    "accent2": "#F43F5E",
    "theme": "light",
    "summary": "Tinder-style swipe cards with real physics: drag, tilt, release, the next card scales up behind, and a match moment with floating hearts.",
-   "hook": "Swipe cards with real drag physics"
+   "hook": "Swipe cards with real drag physics",
+   "cropTop": 664
   },
   {
    "id": "weather-app",
@@ -156,7 +167,8 @@
    "accent2": "#A78BFA",
    "theme": "dark",
    "summary": "A 3D weather app: the hourly strip tilts in perspective, the moon and clouds drift, and the week forecast rows slide in one by one.",
-   "hook": "A weather app with actual depth"
+   "hook": "A weather app with actual depth",
+   "cropTop": 690
   },
   {
    "id": "wrapped-story",
@@ -169,7 +181,8 @@
    "accent2": "#F472B6",
    "theme": "dark",
    "summary": "A Spotify-Wrapped-style story for developers: top 1% badge, confetti, streak stats and a share card, all in one 15-second vertical story.",
-   "hook": "Your year in code, Wrapped style"
+   "hook": "Your year in code, Wrapped style",
+   "cropTop": 560
   },
   {
    "id": "card-checkout",
@@ -182,7 +195,8 @@
    "accent2": "#34D399",
    "theme": "dark",
    "summary": "A 3D credit card that flips as you type: number formats itself, the name signs on, and the payment completes with a success check.",
-   "hook": "A credit card that flips as you type"
+   "hook": "A credit card that flips as you type",
+   "cropTop": 652
   },
   {
    "id": "code-to-ui",
@@ -195,7 +209,8 @@
    "accent2": "#22D3EE",
    "theme": "dark",
    "summary": "HTML types itself in a code window and the UI renders live underneath it, line by line, until the full profile card is on screen.",
-   "hook": "Watch code become UI in real time"
+   "hook": "Watch code become UI in real time",
+   "cropTop": 735
   },
   {
    "id": "exploding-dashboard",
@@ -208,7 +223,8 @@
    "accent2": "#22D3EE",
    "theme": "dark",
    "summary": "A dashboard explodes into floating 3D layers over a neon grid, then reassembles as the stat cards count up and the chart draws.",
-   "hook": "A dashboard that explodes into layers"
+   "hook": "A dashboard that explodes into layers",
+   "cropTop": 696
   },
   {
    "id": "flip-login",
@@ -221,7 +237,8 @@
    "accent2": "#22D3EE",
    "theme": "light",
    "summary": "A login card that flips in 3D between sign-in and sign-up, gets filled in, and lands on a welcome state.",
-   "hook": "A login form that flips"
+   "hook": "A login form that flips",
+   "cropTop": 678
   },
   {
    "id": "glass-player",
@@ -234,7 +251,8 @@
    "accent2": "#FB923C",
    "theme": "dark",
    "summary": "A frosted-glass music player: the vinyl spins, the progress bar fills, the equalizer dances and the track changes with a crossfade.",
-   "hook": "A music player made of glass"
+   "hook": "A music player made of glass",
+   "cropTop": 688
   },
   {
    "id": "landing-scroll",
@@ -247,7 +265,8 @@
    "accent2": "#F472B6",
    "theme": "light",
    "summary": "A landing page scrolls in 3D: the hero tilts, sections slide in with parallax, and the CTA lands with a satisfying pop.",
-   "hook": "Scroll a landing page in 3D"
+   "hook": "Scroll a landing page in 3D",
+   "cropTop": 692
   },
   {
    "id": "notification-stack",
@@ -260,7 +279,8 @@
    "accent2": "#3B82F6",
    "theme": "dark",
    "summary": "Notifications stack up like cards in 3D, fan out on drag, and clear with a swipe. The lock screen clock stays sharp the whole time.",
-   "hook": "Notifications that stack like cards"
+   "hook": "Notifications that stack like cards",
+   "cropTop": 678
   },
   {
    "id": "phone-scroll",
@@ -273,7 +293,8 @@
    "accent2": "#EC4899",
    "theme": "light",
    "summary": "A phone tilts in 3D while a shop app scrolls inside it: product cards slide by, a pair of sneakers rotates, and the cart updates.",
-   "hook": "A phone that scrolls in 3D"
+   "hook": "A phone that scrolls in 3D",
+   "cropTop": 670
   },
   {
    "id": "pricing-carousel",
@@ -286,7 +307,8 @@
    "accent2": "#34D399",
    "theme": "light",
    "summary": "Pricing cards rotate in a 3D carousel, the Pro card comes forward, and the subscribe button lands with a success state.",
-   "hook": "Pricing cards that rotate in 3D"
+   "hook": "Pricing cards that rotate in 3D",
+   "cropTop": 686
   }
  ]
 }
