@@ -2,4 +2,6 @@ node_modules/
 .hyperframes/
 renders/*.json
 *.log
+*.err
+hf-test.*
 *.old.png
