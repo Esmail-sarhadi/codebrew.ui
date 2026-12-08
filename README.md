@@ -12,7 +12,7 @@
 codebrew.ui/
 ├── reels/                 22 reels, one folder each
 │   └── <name>/
-│       ├── index.html         the composition (open in a browser to preview)
+│       ├── index.html         the composition (HyperFrames timeline; needs the preview player to play — see logo-motion/standalone.html)
 │       ├── compositions/      the shared logo outro scene
 │       ├── assets/            fonts + sound effects used by the reel
 │       ├── vendor/gsap.min.js
@@ -20,8 +20,10 @@ codebrew.ui/
 │       ├── cover.jpg          Instagram cover / thumbnail (1080×1920)
 │       └── screenshot.jpg     still frame of the component
 ├── index.html             gallery page (GitHub Pages)
-├── logo-motion/           the stand-alone 3.5 s logo animation (source + render)
+├── logo-motion/           the shared logo end card (scene + stand-alone player + 1.8 s render)
 ├── covers/                all 22 covers in one place
+├── docs/                  audit report and documentation
+├── scripts/               content verification script
 ├── thumbs/                small gallery thumbnails of the covers
 ├── stories/               50 story images (1080×1920) with an empty slot for a link sticker
 ├── captions/              22 captions + 22 hashtag sets
@@ -59,7 +61,11 @@ codebrew.ui/
 
 The gallery at the repo root (also served on GitHub Pages) lets you browse, watch and copy every caption.
 
-Each reel is a single self-contained HTML file. Open `reels/<name>/index.html` in Chrome at 1080×1920 and the timeline plays. For a frame-accurate render:
+Each composition is a real HTML/CSS/GSAP UI on a paused timeline that the HyperFrames runtime (or the upcoming preview player) drives. To play one directly, serve the repo over HTTP and run:
+```js
+Object.values(window.__timelines)[0].play()
+```
+For a frame-accurate render:
 
 ```bash
 npx hyperframes render --output renders/final.mp4
@@ -69,7 +75,7 @@ Built with [HyperFrames](https://hyperframes.heygen.com): every frame is a seek 
 
 ## Logo motion
 
-`logo-motion/` is the shared 3.5 s end card used by all reels: the tile rises, the coffee bean drops in, the comma draws itself, a light sweep passes, then `codebrew.ui` cascades in and holds still. Source: `logo-motion/index.html`.
+`logo-motion/` is the shared end card used by all reels (1.8 s inside the reels, mounted at 13.2 s): the tile rises, the coffee bean drops in, the comma draws itself, a light sweep passes, then `codebrew.ui` cascades in and holds still. Source: `logo-motion/standalone.html` (open it over HTTP).
 
 ## Brand
 
@@ -84,4 +90,4 @@ Vector logo: `brand/logo-mark.svg`. Palette swatches: `brand/palette.png`.
 
 ## License
 
-No license file yet: the code is published for learning and reference. If you want to reuse a component in a product, ask first. The codebrew.ui name and logo stay with the owner.
+All Rights Reserved © 2026 codebrew.ui. The code is published for reference. Reuse in products requires written permission. The codebrew.ui name and logo stay with the owner.
