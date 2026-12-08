@@ -22,6 +22,7 @@ codebrew.ui/
 ├── index.html             gallery page (GitHub Pages)
 ├── logo-motion/           the stand-alone 3.5 s logo animation (source + render)
 ├── covers/                all 22 covers in one place
+├── thumbs/                small gallery thumbnails of the covers
 ├── stories/               50 story images (1080×1920) with an empty slot for a link sticker
 ├── captions/              22 captions + 22 hashtag sets
 └── brand/                 logo (SVG + PNG) and palette

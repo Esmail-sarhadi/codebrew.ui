@@ -135,7 +135,7 @@ let series = 'all', q = '';
 function grad(r){ return `linear-gradient(90deg,${r.accent},${r.accent2})`; }
 function card(r, i){
   const el = document.createElement('article'); el.className = 'card';
-  el.innerHTML = `<div class="thumb"><img loading="lazy" src="covers/${r.id}.jpg" alt="${r.title} cover">
+  el.innerHTML = `<div class="thumb"><img loading="lazy" decoding="async" src="thumbs/${r.id}.jpg" alt="${r.title} cover">
     <span class="badge" style="background:${grad(r)}">${r.badge}</span><span class="num">${String(i+1).padStart(2,'0')}</span>
     <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
     <div class="body"><span class="series">${r.series === 'v1' ? 'V1' : r.series === 'pro' ? 'Pro' : '3D'} series</span>
@@ -150,7 +150,8 @@ function open(r){
   ms.textContent = `${r.series.toUpperCase()} series · ${r.badge}`; mt.textContent = r.title; md.textContent = r.summary;
   mc.textContent = r.caption; mh.textContent = r.hashtags;
   mv.src = PREVIEW(r.id); mv.play().catch(()=>{});
-  mwatch.href = PREVIEW(r.id); mcover.href = `covers/${r.id}.jpg`; mcode.href = `reels/${r.id}/index.html`;
+  mwatch.href = PREVIEW(r.id); mcover.href = `covers/${r.id}.jpg`;
+  mcover.href = `covers/${r.id}.jpg`; mcode.href = `reels/${r.id}/index.html`;
   const copyText = (txt) => {
     const done = () => { mcopy.textContent = 'Copied ✓'; setTimeout(()=>mcopy.textContent='Copy caption',1500); };
     const fallback = () => {
