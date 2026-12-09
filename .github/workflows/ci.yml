@@ -48,26 +48,19 @@ jobs:
       - name: Verify every built HTML file has no unresolved local asset references
         run: |
           set -e
-          miss=0
-          # every src/href that points inside dist must exist on disk
-          while IFS= read -r -d '' f; do
+          APP=apps/gallery/dist
+          find "$APP" -name '*.html' -print > "$APP/html-files.txt"
+          while IFS= read -r f; do
             dir=$(dirname "$f")
-            # shellcheck disable=SC2016
-            grep -oE '(src|href)="(\.\.?/|/)[^"#?]*"' "$f" 2>/dev/null \
-              | sed -E 's/^(src|href)="//; s/"$//; s|^/||' \
-              | while IFS= read -r ref; do
-                  case "$ref" in
-                    http*|mailto:*|#*) continue ;;
-                  esac
-                  # resolve against the file, then against dist root
-                  if [ ! -e "$dir/$ref" ] && [ ! -e "apps/gallery/dist/$ref" ]; then
-                    echo "MISSING: $f -> $ref"
-                    touch /tmp/missing
+            grep -oE '(src|href)="(\.\.?/|/)[^"#?]*"' "$f" 2>/dev/null               | sed -E 's/^(src|href)="//; s/"$//; s|^/||'               | grep -vE '^(https?:|mailto:|#)'               | while IFS= read -r ref; do
+                  if [ ! -e "$dir/$ref" ] && [ ! -e "$APP/$ref" ]; then
+                    echo "$f -> $ref" >> "$APP/missing-report"
                   fi
                 done
-          done < <(find apps/gallery/dist -name '*.html' -print0)
-          if [ -e /tmp/missing ]; then
-            echo "Unresolved asset references found."
+          done < "$APP/html-files.txt"
+          if [ -s "$APP/missing-report" ]; then
+            echo "Unresolved asset references:"
+            head -20 "$APP/missing-report"
             exit 1
           fi
           echo "All built HTML files resolve their local assets."
