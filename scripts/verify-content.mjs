@@ -82,7 +82,7 @@ for (const id of ["ai-chat", "bento-grid", "crypto-wallet", "dark-mode-toggle", 
 // 6. gallery + docs + license + logo-motion
 check("gallery app homepage exists", existsSync(join(root, "apps", "gallery", "src", "pages", "index.astro")));
 check("stories page in the gallery app", existsSync(join(root, "apps", "gallery", "src", "pages", "stories.astro")));
-check("logo-motion standalone is self-contained", existsSync(join(root, "logo-motion", "vendor", "gsap.min.js")) && existsSync(join(root, "logo-motion", "assets", "poppins-400.woff2")));
+check("logo-motion standalone is self-contained", existsSync(join(root, "public", "logo-motion", "vendor", "gsap.min.js")) && existsSync(join(root, "public", "logo-motion", "assets", "poppins-400.woff2")));
 check("LICENSE present", existsSync(join(root, "LICENSE")));
 check("audit report present", existsSync(join(root, "docs", "AUDIT.md")));
 
