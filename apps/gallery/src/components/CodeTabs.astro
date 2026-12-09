@@ -1,0 +1,150 @@
+---
+import { Code } from "astro:components";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+// The composition is one file with inline <style> and <script>. Split it so the three
+// languages can be read and copied separately, without duplicating the source on disk.
+const repoRoot = join(process.cwd(), "..", "..");
+const raw = readFileSync(join(repoRoot, "projects", slug, "index.html"), "utf8");
+
+const styleMatch = raw.match(/<style>([\s\S]*?)<\/style>/);
+const scriptMatch = raw.match(/<script>([\s\S]*?)<\/script>/);
+const css = styleMatch ? styleMatch[1].trim() : "";
+const js = scriptMatch ? scriptMatch[1].trim() : "";
+const markup = raw
+  .replace(/<style>[\s\S]*?<\/style>/, "")
+  .replace(/<script>[\s\S]*?<\/script>/, "")
+  .replace(/<audio[\s\S]*?<\/audio>/g, "")
+  .replace(/\n{3,}/g, "\n\n")
+  .trim();
+
+const tabs = [
+  { id: "html", label: "HTML", lang: "html", code: markup, lines: markup.split("\n").length },
+  { id: "css", label: "CSS", lang: "css", code: css, lines: css.split("\n").length },
+  { id: "js", label: "JavaScript", lang: "javascript", code: js, lines: js.split("\n").length },
+].filter((t) => t.code.length > 0);
+---
+
+<section class="code" aria-label="Source code">
+  <div class="code__head">
+    <div class="code__tabs" role="tablist" aria-label="Source language">
+      {tabs.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`panel-${t.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          class="code__tab"
+          data-tab={t.id}
+        >
+          {t.label}
+          <span class="code__lines">{t.lines}</span>
+        </button>
+      ))}
+    </div>
+    <button type="button" class="btn code__copy" data-copy aria-live="polite">Copy code</button>
+  </div>
+
+  {tabs.map((t, i) => (
+    <div
+      class="code__panel"
+      id={`panel-${t.id}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${t.id}`}
+      data-panel={t.id}
+      hidden={i === 0 ? undefined : true}
+    >
+      <div class="code__scroll">
+        <Code code={t.code} lang={t.lang as any} theme="github-dark" />
+      </div>
+      <textarea class="code__raw" readonly aria-hidden="true" tabindex="-1">{t.code}</textarea>
+    </div>
+  ))}
+
+  <p class="code__foot">
+    Source of truth: <code>projects/{slug}/index.html</code> — the same file the live preview and the reel render use.
+  </p>
+</section>
+
+<script>
+  const copyWithFallback = (text: string, done: (ok: boolean) => void) => {
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      ta.remove();
+      done(ok);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true)).catch(fallback);
+    else fallback();
+  };
+
+  document.querySelectorAll<HTMLElement>(".code").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    const copyBtn = root.querySelector<HTMLButtonElement>("[data-copy]");
+
+    const show = (id: string) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t.dataset.tab!));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        show(next.dataset.tab!);
+      });
+    });
+
+    copyBtn?.addEventListener("click", () => {
+      const open = panels.find((p) => !p.hidden);
+      const raw = open?.querySelector<HTMLTextAreaElement>(".code__raw")?.value ?? "";
+      copyWithFallback(raw, (ok) => {
+        copyBtn.textContent = ok ? "Copied ✓" : "Press Ctrl+C";
+        setTimeout(() => { copyBtn.textContent = "Copy code"; }, 1800);
+      });
+    });
+  });
+</script>
+
+<style>
+  .code { border: 1px solid var(--line); border-radius: var(--radius-3); background: var(--bg-sunken); overflow: hidden; }
+  .code__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+  .code__tabs { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+  .code__tab {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    padding: 0.4rem 0.7rem; border: 1px solid transparent; border-radius: var(--radius-1);
+    background: transparent; color: var(--text-dim); font: 600 var(--step--1)/1 var(--font-display); cursor: pointer;
+  }
+  .code__tab[aria-selected="true"] { color: var(--text); border-color: var(--line-strong); background: var(--panel); }
+  .code__lines { font: 400 0.6875rem/1 var(--font-mono); color: var(--text-faint); }
+  .code__copy { padding: 0.4rem 0.75rem; font-size: var(--step--1); }
+  .code__panel { position: relative; }
+  .code__scroll { max-height: 520px; overflow: auto; font-size: 0.8125rem; line-height: 1.6; }
+  .code__scroll :global(pre) { margin: 0; padding: var(--space-4); background: transparent !important; }
+  .code__scroll :global(code) { font-family: var(--font-mono); }
+  .code__raw { position: absolute; left: -9999px; top: 0; opacity: 0; }
+  .code__foot { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); color: var(--text-faint); font-size: var(--step--1); }
+  .code__foot code { font-family: var(--font-mono); color: var(--text-dim); }
+</style>

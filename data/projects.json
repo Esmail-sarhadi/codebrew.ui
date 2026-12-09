@@ -1,0 +1,1635 @@
+{
+  "generatedAt": "2026-12-08",
+  "repo": "https://github.com/Esmail-sarhadi/codebrew.ui",
+  "categories": [
+    "Web UI",
+    "Mobile UI",
+    "Dashboard",
+    "Admin Panel",
+    "Landing Page",
+    "Authentication UI",
+    "E-commerce UI",
+    "Components",
+    "Forms",
+    "Charts and Data Visualization",
+    "Animation and Interaction"
+  ],
+  "projects": [
+    {
+      "id": "admin-dashboard",
+      "slug": "admin-dashboard",
+      "title": "Admin Dashboard",
+      "description": "An admin panel that assembles itself: the sidebar slides in, four stat cards count up to their values, the revenue line draws itself, the donut fills and the weekly orders bars grow.",
+      "category": "Dashboard",
+      "categories": [
+        "Dashboard",
+        "Admin Panel"
+      ],
+      "tags": [
+        "dashboard",
+        "charts",
+        "count-up",
+        "sidebar"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "V1",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/admin-dashboard.jpg",
+      "cover": "covers/admin-dashboard.jpg",
+      "screenshot": "screenshots/admin-dashboard.jpg",
+      "video": "videos/admin-dashboard.mp4",
+      "preview": {
+        "url": "preview/admin-dashboard/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/admin-dashboard/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/admin-dashboard/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/admin-dashboard/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/admin-dashboard",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/admin-dashboard/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/admin-dashboard/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/admin-dashboard && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "exploding-dashboard",
+        "smart-home",
+        "crypto-wallet"
+      ]
+    },
+    {
+      "id": "ai-chat",
+      "slug": "ai-chat",
+      "title": "AI Chat Interface",
+      "description": "A ChatGPT-style interface: the prompt types itself, the reply streams word by word, an image card generates with a progress bar, and the copy button confirms.",
+      "category": "Web UI",
+      "categories": [
+        "Web UI",
+        "Animation and Interaction"
+      ],
+      "tags": [
+        "chat",
+        "streaming",
+        "ai",
+        "typing"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS masks",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/ai-chat.jpg",
+      "cover": "covers/ai-chat.jpg",
+      "screenshot": "screenshots/ai-chat.jpg",
+      "video": "videos/ai-chat.mp4",
+      "preview": {
+        "url": "preview/ai-chat/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/ai-chat/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/ai-chat/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/ai-chat/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/ai-chat",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/ai-chat/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/ai-chat/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/ai-chat && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "code-to-ui",
+        "bento-grid",
+        "dark-mode-toggle"
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "slug": "bento-grid",
+      "title": "Bento Grid Portfolio",
+      "description": "A bento portfolio grid: tiles fly in and lock into place, lift on hover, and one project tile opens into a full case study.",
+      "category": "Web UI",
+      "categories": [
+        "Web UI",
+        "Landing Page"
+      ],
+      "tags": [
+        "bento",
+        "portfolio",
+        "grid",
+        "hover"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/bento-grid.jpg",
+      "cover": "covers/bento-grid.jpg",
+      "screenshot": "screenshots/bento-grid.jpg",
+      "video": "videos/bento-grid.mp4",
+      "preview": {
+        "url": "preview/bento-grid/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/bento-grid/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/bento-grid/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/bento-grid/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/bento-grid",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/bento-grid/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/bento-grid/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/bento-grid && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "ai-chat",
+        "code-to-ui",
+        "landing-scroll"
+      ]
+    },
+    {
+      "id": "card-checkout",
+      "slug": "card-checkout",
+      "title": "Credit Card Checkout",
+      "description": "A credit card that flips as you type: the number formats itself, the name signs on the card, the CVV turns it over and the payment lands on a success check.",
+      "category": "E-commerce UI",
+      "categories": [
+        "E-commerce UI",
+        "Forms"
+      ],
+      "tags": [
+        "checkout",
+        "credit-card",
+        "flip",
+        "payment"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/card-checkout.jpg",
+      "cover": "covers/card-checkout.jpg",
+      "screenshot": "screenshots/card-checkout.jpg",
+      "video": "videos/card-checkout.mp4",
+      "preview": {
+        "url": "preview/card-checkout/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/card-checkout/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/card-checkout/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/card-checkout/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/card-checkout",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/card-checkout/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/card-checkout/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/card-checkout && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "phone-scroll",
+        "flip-login",
+        "lamp-login"
+      ]
+    },
+    {
+      "id": "code-to-ui",
+      "slug": "code-to-ui",
+      "title": "Code to UI, Live",
+      "description": "HTML types itself into a code window while the profile card renders live underneath it, line by line.",
+      "category": "Web UI",
+      "categories": [
+        "Web UI",
+        "Animation and Interaction"
+      ],
+      "tags": [
+        "live-coding",
+        "typing",
+        "preview",
+        "profile"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/code-to-ui.jpg",
+      "cover": "covers/code-to-ui.jpg",
+      "screenshot": "screenshots/code-to-ui.jpg",
+      "video": "videos/code-to-ui.mp4",
+      "preview": {
+        "url": "preview/code-to-ui/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/code-to-ui/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/code-to-ui/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/code-to-ui/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/code-to-ui",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/code-to-ui/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/code-to-ui/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/code-to-ui && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "ai-chat",
+        "bento-grid",
+        "dark-mode-toggle"
+      ]
+    },
+    {
+      "id": "crypto-wallet",
+      "slug": "crypto-wallet",
+      "title": "Crypto Wallet UI",
+      "description": "A crypto wallet screen: the balance counts up, the price chart draws, a token row highlights and a hold-to-confirm send flow lands on a success state.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Dashboard"
+      ],
+      "tags": [
+        "wallet",
+        "web3",
+        "chart",
+        "send"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "clip-path",
+        "CSS masks",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/crypto-wallet.jpg",
+      "cover": "covers/crypto-wallet.jpg",
+      "screenshot": "screenshots/crypto-wallet.jpg",
+      "video": "videos/crypto-wallet.mp4",
+      "preview": {
+        "url": "preview/crypto-wallet/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/crypto-wallet/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/crypto-wallet/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/crypto-wallet/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/crypto-wallet",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/crypto-wallet/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/crypto-wallet/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/crypto-wallet && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "weather-app",
+        "dynamic-island",
+        "glass-player"
+      ]
+    },
+    {
+      "id": "dark-mode-toggle",
+      "slug": "dark-mode-toggle",
+      "title": "Dark Mode Toggle",
+      "description": "A theme switch where the sun turns into the moon, stars come out and the whole page flips with a circular clip-path reveal.",
+      "category": "Components",
+      "categories": [
+        "Components",
+        "Animation and Interaction"
+      ],
+      "tags": [
+        "theme",
+        "toggle",
+        "clip-path",
+        "sun-moon"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/dark-mode-toggle.jpg",
+      "cover": "covers/dark-mode-toggle.jpg",
+      "screenshot": "screenshots/dark-mode-toggle.jpg",
+      "video": "videos/dark-mode-toggle.mp4",
+      "preview": {
+        "url": "preview/dark-mode-toggle/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/dark-mode-toggle/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/dark-mode-toggle/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/dark-mode-toggle/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/dark-mode-toggle",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/dark-mode-toggle/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/dark-mode-toggle/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/dark-mode-toggle && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "ai-chat",
+        "code-to-ui",
+        "dynamic-island"
+      ]
+    },
+    {
+      "id": "dynamic-island",
+      "slug": "dynamic-island",
+      "title": "Dynamic Island",
+      "description": "The iPhone Dynamic Island rebuilt for the web. One pill morphs into a call, a music player, a ride and Face ID, each with spring physics and its own layout.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Animation and Interaction"
+      ],
+      "tags": [
+        "ios",
+        "pill",
+        "spring",
+        "morph"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "clip-path",
+        "CSS masks",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/dynamic-island.jpg",
+      "cover": "covers/dynamic-island.jpg",
+      "screenshot": "screenshots/dynamic-island.jpg",
+      "video": "videos/dynamic-island.mp4",
+      "preview": {
+        "url": "preview/dynamic-island/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/dynamic-island/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/dynamic-island/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/dynamic-island/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/dynamic-island",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/dynamic-island/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/dynamic-island/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/dynamic-island && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "swipe-cards",
+        "wrapped-story",
+        "crypto-wallet"
+      ]
+    },
+    {
+      "id": "exploding-dashboard",
+      "slug": "exploding-dashboard",
+      "title": "Exploding Dashboard",
+      "description": "A dashboard that bursts into floating 3D layers over a grid, then reassembles while the stat cards count up and the chart draws.",
+      "category": "Dashboard",
+      "categories": [
+        "Dashboard",
+        "Charts and Data Visualization"
+      ],
+      "tags": [
+        "dashboard",
+        "3d",
+        "layers",
+        "charts"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "clip-path",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/exploding-dashboard.jpg",
+      "cover": "covers/exploding-dashboard.jpg",
+      "screenshot": "screenshots/exploding-dashboard.jpg",
+      "video": "videos/exploding-dashboard.mp4",
+      "preview": {
+        "url": "preview/exploding-dashboard/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/exploding-dashboard/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/exploding-dashboard/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/exploding-dashboard/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/exploding-dashboard",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/exploding-dashboard/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/exploding-dashboard/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/exploding-dashboard && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "admin-dashboard",
+        "smart-home",
+        "weather-app"
+      ]
+    },
+    {
+      "id": "flip-login",
+      "slug": "flip-login",
+      "title": "Flip Card Login Form",
+      "description": "A login card that flips in 3D between sign-in and sign-up, gets filled in and lands on a welcome state.",
+      "category": "Authentication UI",
+      "categories": [
+        "Authentication UI",
+        "Forms"
+      ],
+      "tags": [
+        "login",
+        "flip",
+        "3d",
+        "card"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/flip-login.jpg",
+      "cover": "covers/flip-login.jpg",
+      "screenshot": "screenshots/flip-login.jpg",
+      "video": "videos/flip-login.mp4",
+      "preview": {
+        "url": "preview/flip-login/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/flip-login/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/flip-login/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/flip-login/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/flip-login",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/flip-login/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/flip-login/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/flip-login && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "lamp-login",
+        "otp-verification",
+        "card-checkout"
+      ]
+    },
+    {
+      "id": "glass-player",
+      "slug": "glass-player",
+      "title": "Glass Music Player",
+      "description": "A frosted glass music player: the vinyl spins, the progress bar fills, the equalizer dances and the track changes with a crossfade.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Components"
+      ],
+      "tags": [
+        "music",
+        "player",
+        "glass",
+        "equalizer"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "backdrop-filter",
+        "CSS masks",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/glass-player.jpg",
+      "cover": "covers/glass-player.jpg",
+      "screenshot": "screenshots/glass-player.jpg",
+      "video": "videos/glass-player.mp4",
+      "preview": {
+        "url": "preview/glass-player/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/glass-player/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/glass-player/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/glass-player/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/glass-player",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/glass-player/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/glass-player/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/glass-player && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "liquid-glass",
+        "notification-stack",
+        "crypto-wallet"
+      ]
+    },
+    {
+      "id": "lamp-login",
+      "slug": "lamp-login",
+      "title": "Lamp Toggle Login Form",
+      "description": "A login form that only exists when the lamp is on. Pull the cord, the room fills with warm light, the card appears inside the glow, the credentials are typed in and the button turns green. The light flickers off and on once more at the end.",
+      "category": "Authentication UI",
+      "categories": [
+        "Authentication UI",
+        "Forms"
+      ],
+      "tags": [
+        "login",
+        "lamp",
+        "light",
+        "gsap"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "V1",
+      "featured": true,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/lamp-login.jpg",
+      "cover": "covers/lamp-login.jpg",
+      "screenshot": "screenshots/lamp-login.jpg",
+      "video": "videos/lamp-login.mp4",
+      "preview": {
+        "url": "preview/lamp-login/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/lamp-login/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/lamp-login/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/lamp-login/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/lamp-login",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/lamp-login/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/lamp-login/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/lamp-login && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "flip-login",
+        "otp-verification",
+        "card-checkout"
+      ]
+    },
+    {
+      "id": "landing-scroll",
+      "slug": "landing-scroll",
+      "title": "Landing Page 3D Scroll",
+      "description": "A landing page that scrolls in 3D: the hero tilts, sections slide in with parallax and the call to action lands with a pop.",
+      "category": "Landing Page",
+      "categories": [
+        "Landing Page",
+        "Web UI"
+      ],
+      "tags": [
+        "landing",
+        "scroll",
+        "parallax",
+        "3d"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/landing-scroll.jpg",
+      "cover": "covers/landing-scroll.jpg",
+      "screenshot": "screenshots/landing-scroll.jpg",
+      "video": "videos/landing-scroll.mp4",
+      "preview": {
+        "url": "preview/landing-scroll/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/landing-scroll/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/landing-scroll/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/landing-scroll/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/landing-scroll",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/landing-scroll/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/landing-scroll/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/landing-scroll && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "pricing-carousel",
+        "phone-scroll",
+        "bento-grid"
+      ]
+    },
+    {
+      "id": "liquid-glass",
+      "slug": "liquid-glass",
+      "title": "Liquid Glass Control Center",
+      "description": "An iOS 26 style control centre in pure CSS: frosted tiles, refraction, live sliders and a magnifying lens that glides across the panel.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Components"
+      ],
+      "tags": [
+        "glass",
+        "ios26",
+        "refraction",
+        "sliders"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "backdrop-filter",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/liquid-glass.jpg",
+      "cover": "covers/liquid-glass.jpg",
+      "screenshot": "screenshots/liquid-glass.jpg",
+      "video": "videos/liquid-glass.mp4",
+      "preview": {
+        "url": "preview/liquid-glass/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/liquid-glass/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/liquid-glass/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/liquid-glass/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/liquid-glass",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/liquid-glass/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/liquid-glass/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/liquid-glass && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "glass-player",
+        "notification-stack",
+        "crypto-wallet"
+      ]
+    },
+    {
+      "id": "notification-stack",
+      "slug": "notification-stack",
+      "title": "Notification Stack",
+      "description": "Notifications that stack like cards in 3D, fan out on drag and clear with a swipe, while the lock screen clock stays sharp.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Components"
+      ],
+      "tags": [
+        "notifications",
+        "stack",
+        "lock-screen",
+        "swipe"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/notification-stack.jpg",
+      "cover": "covers/notification-stack.jpg",
+      "screenshot": "screenshots/notification-stack.jpg",
+      "video": "videos/notification-stack.mp4",
+      "preview": {
+        "url": "preview/notification-stack/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/notification-stack/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/notification-stack/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/notification-stack/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/notification-stack",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/notification-stack/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/notification-stack/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/notification-stack && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "swipe-cards",
+        "glass-player",
+        "liquid-glass"
+      ]
+    },
+    {
+      "id": "otp-verification",
+      "slug": "otp-verification",
+      "title": "OTP Verification",
+      "description": "A one-time-code screen: an envelope card opens, six code boxes fill one by one with a blinking caret, the Verify button is pressed and a green check with confetti confirms it.",
+      "category": "Authentication UI",
+      "categories": [
+        "Authentication UI",
+        "Forms"
+      ],
+      "tags": [
+        "otp",
+        "verification",
+        "input",
+        "confetti"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "V1",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/otp-verification.jpg",
+      "cover": "covers/otp-verification.jpg",
+      "screenshot": "screenshots/otp-verification.jpg",
+      "video": "videos/otp-verification.mp4",
+      "preview": {
+        "url": "preview/otp-verification/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/otp-verification/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/otp-verification/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/otp-verification/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/otp-verification",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/otp-verification/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/otp-verification/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/otp-verification && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "flip-login",
+        "lamp-login",
+        "wrapped-story"
+      ]
+    },
+    {
+      "id": "phone-scroll",
+      "slug": "phone-scroll",
+      "title": "3D Phone App Scroll",
+      "description": "A phone tilts in 3D while a shop app scrolls inside it: product cards slide by, a sneaker rotates and the cart updates.",
+      "category": "E-commerce UI",
+      "categories": [
+        "E-commerce UI",
+        "Mobile UI"
+      ],
+      "tags": [
+        "phone",
+        "shop",
+        "scroll",
+        "3d"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/phone-scroll.jpg",
+      "cover": "covers/phone-scroll.jpg",
+      "screenshot": "screenshots/phone-scroll.jpg",
+      "video": "videos/phone-scroll.mp4",
+      "preview": {
+        "url": "preview/phone-scroll/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/phone-scroll/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/phone-scroll/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/phone-scroll/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/phone-scroll",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/phone-scroll/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/phone-scroll/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/phone-scroll && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "card-checkout",
+        "landing-scroll",
+        "pricing-carousel"
+      ]
+    },
+    {
+      "id": "pricing-carousel",
+      "slug": "pricing-carousel",
+      "title": "Pricing Carousel",
+      "description": "Pricing cards rotate in a 3D carousel, the Pro card comes forward and the subscribe button lands on a success state.",
+      "category": "Landing Page",
+      "categories": [
+        "Landing Page",
+        "E-commerce UI"
+      ],
+      "tags": [
+        "pricing",
+        "carousel",
+        "3d",
+        "plans"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "3D",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/pricing-carousel.jpg",
+      "cover": "covers/pricing-carousel.jpg",
+      "screenshot": "screenshots/pricing-carousel.jpg",
+      "video": "videos/pricing-carousel.mp4",
+      "preview": {
+        "url": "preview/pricing-carousel/index.html",
+        "chrome": [
+          "titleclip",
+          "ctaclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/pricing-carousel/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/pricing-carousel/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/pricing-carousel/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/pricing-carousel",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/pricing-carousel/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/pricing-carousel/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/pricing-carousel && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "landing-scroll",
+        "phone-scroll",
+        "exploding-dashboard"
+      ]
+    },
+    {
+      "id": "smart-home",
+      "slug": "smart-home",
+      "title": "Smart Home Dashboard",
+      "description": "A smart home panel with an isometric room: lights toggle, blinds slide, the thermostat dial turns and every control answers with a spring.",
+      "category": "Dashboard",
+      "categories": [
+        "Dashboard",
+        "Mobile UI"
+      ],
+      "tags": [
+        "iot",
+        "lights",
+        "thermostat",
+        "3d-room"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "clip-path",
+        "CSS masks",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/smart-home.jpg",
+      "cover": "covers/smart-home.jpg",
+      "screenshot": "screenshots/smart-home.jpg",
+      "video": "videos/smart-home.mp4",
+      "preview": {
+        "url": "preview/smart-home/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/smart-home/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/smart-home/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/smart-home/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/smart-home",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/smart-home/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/smart-home/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/smart-home && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "admin-dashboard",
+        "exploding-dashboard",
+        "crypto-wallet"
+      ]
+    },
+    {
+      "id": "swipe-cards",
+      "slug": "swipe-cards",
+      "title": "Swipe Cards UI",
+      "description": "Tinder-style cards with real drag physics: tilt, release, stamps, a super-like and a match screen with floating hearts.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Animation and Interaction"
+      ],
+      "tags": [
+        "swipe",
+        "drag",
+        "physics",
+        "match"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/swipe-cards.jpg",
+      "cover": "covers/swipe-cards.jpg",
+      "screenshot": "screenshots/swipe-cards.jpg",
+      "video": "videos/swipe-cards.mp4",
+      "preview": {
+        "url": "preview/swipe-cards/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/swipe-cards/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/swipe-cards/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/swipe-cards/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/swipe-cards",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/swipe-cards/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/swipe-cards/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/swipe-cards && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "notification-stack",
+        "dynamic-island",
+        "wrapped-story"
+      ]
+    },
+    {
+      "id": "weather-app",
+      "slug": "weather-app",
+      "title": "3D Weather App UI",
+      "description": "A weather app with depth: the hourly strip tilts in perspective, the moon and clouds drift, and the week forecast slides in row by row.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Dashboard"
+      ],
+      "tags": [
+        "weather",
+        "forecast",
+        "3d",
+        "moon"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/weather-app.jpg",
+      "cover": "covers/weather-app.jpg",
+      "screenshot": "screenshots/weather-app.jpg",
+      "video": "videos/weather-app.mp4",
+      "preview": {
+        "url": "preview/weather-app/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/weather-app/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/weather-app/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/weather-app/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/weather-app",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/weather-app/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/weather-app/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/weather-app && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "crypto-wallet",
+        "dynamic-island",
+        "glass-player"
+      ]
+    },
+    {
+      "id": "wrapped-story",
+      "slug": "wrapped-story",
+      "title": "Code Wrapped 2026",
+      "description": "A Spotify-Wrapped style story for developers: a top 1% badge, confetti, streak stats and a share card in one vertical story.",
+      "category": "Mobile UI",
+      "categories": [
+        "Mobile UI",
+        "Animation and Interaction"
+      ],
+      "tags": [
+        "story",
+        "wrapped",
+        "stats",
+        "confetti"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "GSAP 3.15",
+        "inline SVG",
+        "CSS 3D transforms",
+        "clip-path",
+        "CSS gradients",
+        "Web Audio (SFX + music)"
+      ],
+      "series": "Pro",
+      "featured": false,
+      "createdAt": "2026-12-08",
+      "thumbnail": "thumbnails/wrapped-story.jpg",
+      "cover": "covers/wrapped-story.jpg",
+      "screenshot": "screenshots/wrapped-story.jpg",
+      "video": "videos/wrapped-story.mp4",
+      "preview": {
+        "url": "preview/wrapped-story/index.html",
+        "chrome": [
+          "titleclip",
+          "endclip",
+          "ob-outro"
+        ]
+      },
+      "sourceFiles": [
+        {
+          "path": "projects/wrapped-story/index.html",
+          "label": "index.html",
+          "language": "html",
+          "role": "composition (markup + styles + timeline)"
+        },
+        {
+          "path": "projects/wrapped-story/compositions/outro.html",
+          "label": "compositions/outro.html",
+          "language": "html",
+          "role": "logo end-card scene"
+        },
+        {
+          "path": "projects/wrapped-story/vendor/gsap.min.js",
+          "label": "vendor/gsap.min.js",
+          "language": "javascript",
+          "role": "GSAP runtime (vendored)"
+        }
+      ],
+      "githubUrl": "https://github.com/Esmail-sarhadi/codebrew.ui/tree/main/projects/wrapped-story",
+      "install": {
+        "open": "Serve the repo over HTTP and open /preview/wrapped-story/index.html — the composition is a paused GSAP timeline (scripts/prepare-public.mjs copies projects/ there).",
+        "play": "Object.values(window.__timelines)[0].play()",
+        "embed": "<iframe src=\"/preview/wrapped-story/index.html\" width=\"1080\" height=\"1920\"></iframe>",
+        "render": "cd projects/wrapped-story && npx hyperframes render --output renders/final.mp4"
+      },
+      "related": [
+        "dynamic-island",
+        "swipe-cards",
+        "crypto-wallet"
+      ]
+    }
+  ]
+}

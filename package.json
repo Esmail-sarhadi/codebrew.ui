@@ -1,0 +1,14 @@
+{
+  "name": "codebrew.ui",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "UI animations, built in code. 22 real UI projects, an Astro gallery, and the Instagram content pipeline.",
+  "workspaces": ["apps/gallery", "packages/*"],
+  "scripts": {
+    "data": "node scripts/build-projects-data.mjs",
+    "verify": "node scripts/verify-content.mjs && node tests/verify-gallery.mjs",
+    "build": "npm --workspace apps/gallery run build",
+    "dev": "npm --workspace apps/gallery run dev"
+  }
+}

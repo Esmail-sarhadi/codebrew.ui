@@ -1,0 +1,109 @@
+---
+import "../styles/tokens.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const { title, description, canonical, ogImage = "/brand/logo-tile-1024.png" } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Projects" },
+  { href: "/categories/", label: "Categories" },
+  { href: "/stories/", label: "Stories" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/brand/logo-tile-1024.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="codebrew.ui home">
+          <img src="/brand/logo-tile-1024.png" alt="" width="40" height="40" />
+          <span>codebrew<b>.ui</b></span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path === item.href || (item.href !== "/" && path.startsWith(item.href)) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn--ghost site-header__cta" href="https://instagram.com/codebrew.ui" rel="noopener">Instagram</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div>
+          <p class="site-footer__brand">codebrew<b>.ui</b></p>
+          <p class="site-footer__note">UI animations, built in code. Every project is a real HTML/CSS/GSAP implementation.</p>
+        </div>
+        <ul class="site-footer__links">
+          <li><a href="https://github.com/Esmail-sarhadi/codebrew.ui" rel="noopener">GitHub</a></li>
+          <li><a href="https://instagram.com/codebrew.ui" rel="noopener">Instagram</a></li>
+          <li><a href="/logo-motion/standalone.html">Logo motion</a></li>
+        </ul>
+      </div>
+      <div class="container site-footer__legal">
+        <p>© 2026 codebrew.ui. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(7, 10, 26, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .site-header__inner { display: flex; align-items: center; gap: var(--space-5); min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-3); font: 800 var(--step-1)/1 var(--font-display); letter-spacing: -0.02em; }
+  .brand img { border-radius: 10px; }
+  .brand b { color: var(--accent); font-weight: 800; }
+  .nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; margin-inline-start: auto; }
+  .nav a { font: 600 var(--step-0)/1 var(--font-display); color: var(--text-dim); padding: var(--space-2) 0; border-bottom: 2px solid transparent; }
+  .nav a:hover { color: var(--text); }
+  .nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .site-header__cta { padding: 0.45rem 0.8rem; }
+
+  .site-footer { border-top: 1px solid var(--line); margin-top: var(--space-8); padding-block: var(--space-7) var(--space-5); }
+  .site-footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: space-between; align-items: flex-start; }
+  .site-footer__brand { font: 800 var(--step-2)/1 var(--font-display); letter-spacing: -0.02em; }
+  .site-footer__brand b { color: var(--accent); }
+  .site-footer__note { margin-top: var(--space-3); color: var(--text-dim); max-width: 46ch; }
+  .site-footer__links { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; font: 600 var(--step-0)/1 var(--font-display); }
+  .site-footer__links a { color: var(--text-dim); }
+  .site-footer__links a:hover { color: var(--accent); }
+  .site-footer__legal { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--text-faint); font-size: var(--step--1); }
+
+  @media (max-width: 720px) {
+    .site-header__cta { display: none; }
+    .nav { gap: var(--space-4); }
+  }
+</style>

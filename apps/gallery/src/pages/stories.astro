@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const dir = join(process.cwd(), "..", "..", "public", "stories");
+const files = readdirSync(dir).filter((f) => f.endsWith(".jpg")).sort();
+const kind = (f: string) => (f.startsWith("reel-") ? "Reel teaser" : f.startsWith("cta-") ? "Call to action" : "Collection");
+---
+
+<Base title="50 stories — codebrew.ui" description="The 50 Instagram story designs (1080×1920), each with an empty slot for the link sticker." canonical="https://codebrew-ui.vercel.app/stories/">
+  <section class="container head">
+    <p class="eyebrow">Instagram content</p>
+    <h1>50 story designs</h1>
+    <p class="head__lead">
+      1080×1920 each. Every design keeps a dashed slot near the bottom for the Instagram link sticker — point it at the
+      matching project page. The designs are generated from three templates.
+    </p>
+  </section>
+  <section class="container">
+    <ul class="grid">
+      {files.map((f) => (
+        <li>
+          <a href={`/stories/${f}`} target="_blank" rel="noopener">
+            <img src={`/stories/${f}`} alt={`Story design ${f.replace(".jpg", "")}`} loading="lazy" width="540" height="960" />
+            <span class="label">{kind(f)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: var(--space-6) var(--space-5); }
+  .head h1 { font-size: var(--step-4); margin-block: var(--space-2); }
+  .head__lead { color: var(--text-dim); max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); list-style: none; margin: 0; padding: 0 0 var(--space-7); }
+  .grid a { display: block; position: relative; border-radius: var(--radius-3); overflow: hidden; border: 1px solid var(--line); }
+  .grid img { width: 100%; height: auto; }
+  .label { position: absolute; inset-inline: var(--space-2); inset-block-end: var(--space-2); padding: 0.2rem 0.45rem; border-radius: var(--radius-1); background: rgba(7, 10, 26, 0.82); font: 600 0.6875rem/1.3 var(--font-body); color: var(--text-dim); }
+</style>
