@@ -1,0 +1,201 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import data from "@data/projects.json";
+
+const projects = data.projects;
+const featured = projects.filter((p) => p.featured);
+const latest = [...projects].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, 6);
+const categoryCounts = data.categories
+  .map((c) => ({ name: c, count: projects.filter((p) => p.categories.includes(c)).length }))
+  .filter((c) => c.count > 0);
+
+// Search index: a compact array the client filters over. Titles, tags, categories and tech.
+const index = projects.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  description: p.description,
+  category: p.category,
+  categories: p.categories,
+  series: p.series,
+  tags: p.tags,
+  technologies: p.technologies,
+  thumbnail: p.thumbnail,
+}));
+---
+
+<Base
+  title="codebrew.ui — UI animations, built in code"
+  description="A gallery of 22 real UI projects: live previews that run in your browser, the full HTML/CSS/GSAP source, and the reels that introduced them."
+  canonical="https://codebrew-ui.vercel.app/"
+>
+  <section class="hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">UI components · real source</p>
+      <h1>UI animations,<br />built in code.</h1>
+      <p class="hero__lead">
+        Every project here is a real HTML, CSS and GSAP implementation — not a mockup. Open one and it runs live in your
+        browser; read the source, copy it, ship it.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">Browse {projects.length} projects</a>
+        <a class="btn" href="https://github.com/Esmail-sarhadi/codebrew.ui" rel="noopener">Source on GitHub</a>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>{projects.length}</dt><dd>live projects</dd></div>
+        <div><dt>{data.categories.length}</dt><dd>categories</dd></div>
+        <div><dt>1080×1920</dt><dd>composition canvas</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="featured-heading">Featured</h2>
+        <a class="section__more" href="#projects">All projects</a>
+      </div>
+      <div class="grid grid--featured">
+        {featured.map((p) => <ProjectCard slug={p.slug} title={p.title} description={p.description} category={p.category} series={p.series} thumbnail={p.thumbnail} tags={p.tags} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="categories-heading">
+    <div class="container">
+      <h2 id="categories-heading" class="section__title">Categories</h2>
+      <ul class="cats">
+        {categoryCounts.map((c) => (
+          <li><a class="cat" href={`/categories/${c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`}><span>{c.name}</span><b>{c.count}</b></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="projects-heading">All projects</h2>
+        <div class="filters">
+          <label class="search">
+            <span class="visually-hidden">Search projects</span>
+            <input type="search" id="q" placeholder="Search: login, dashboard, 3D, glass…" autocomplete="off" />
+          </label>
+          <label class="select">
+            <span class="visually-hidden">Filter by category</span>
+            <select id="cat">
+              <option value="">All categories</option>
+              {categoryCounts.map((c) => <option value={c.name}>{c.name}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p class="results" id="results" aria-live="polite">{projects.length} projects</p>
+
+      <div class="grid" id="grid">
+        {projects.map((p) => (
+          <div class="grid__item" data-slug={p.slug}>
+            <ProjectCard slug={p.slug} title={p.title} description={p.description} category={p.category} series={p.series} thumbnail={p.thumbnail} tags={p.tags} />
+          </div>
+        ))}
+      </div>
+      <p class="empty" id="empty" hidden>No project matches that search. Try a different word or clear the category filter.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="latest-heading">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="latest-heading">Latest additions</h2>
+      </div>
+      <ul class="latest">
+        {latest.map((p) => (
+          <li class="card latest__item">
+            <a href={`/projects/${p.slug}/`}>
+              <img src={`/${p.thumbnail}`} alt="" loading="lazy" width="72" height="128" />
+              <div>
+                <p class="eyebrow">{p.category}</p>
+                <h3>{p.title}</h3>
+                <p class="latest__desc">{p.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+
+  <script>
+    const index = JSON.parse(document.getElementById("search-index")!.textContent || "[]") as any[];
+    const q = document.getElementById("q") as HTMLInputElement;
+    const cat = document.getElementById("cat") as HTMLSelectElement;
+    const results = document.getElementById("results")!;
+    const empty = document.getElementById("empty")!;
+    const items = [...document.querySelectorAll<HTMLElement>(".grid__item")];
+
+    const matches = (p: any, term: string, category: string) => {
+      if (category && !p.categories.includes(category)) return false;
+      if (!term) return true;
+      const hay = [p.title, p.description, p.category, p.categories.join(" "), p.tags.join(" "), p.technologies.join(" "), p.series].join(" ").toLowerCase();
+      return term.split(/\s+/).every((w) => hay.includes(w));
+    };
+
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      const category = cat.value;
+      const hits = new Set(index.filter((p) => matches(p, term, category)).map((p) => p.slug));
+      items.forEach((el) => { el.hidden = !hits.has(el.dataset.slug!); });
+      results.textContent = `${hits.size} project${hits.size === 1 ? "" : "s"}`;
+      empty.hidden = hits.size > 0;
+    };
+
+    q.addEventListener("input", apply);
+    cat.addEventListener("change", apply);
+    apply();
+  </script>
+</Base>
+
+<style>
+  .hero { padding-block: var(--space-8) var(--space-7); border-bottom: 1px solid var(--line); }
+  .hero__inner { display: flex; flex-direction: column; gap: var(--space-5); max-width: 68ch; }
+  .hero h1 { font-size: var(--step-5); font-weight: 800; }
+  .hero__lead { color: var(--text-dim); font-size: var(--step-1); max-width: 56ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .hero__stats { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-3) 0 0; }
+  .hero__stats dt { font: 800 var(--step-3)/1 var(--font-display); }
+  .hero__stats dd { margin: var(--space-1) 0 0; color: var(--text-faint); font-size: var(--step--1); }
+
+  .section { padding-block: var(--space-7); }
+  .section__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-5); }
+  .section__head h2, .section__title { font-size: var(--step-3); }
+  .section__title { margin-bottom: var(--space-5); }
+  .section__more { font: 600 var(--step--1)/1 var(--font-display); color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-5); }
+  .grid--featured { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .grid__item[hidden] { display: none; }
+
+  .cats { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  .cat { display: inline-flex; align-items: center; gap: var(--space-3); padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raised); font: 600 var(--step-0)/1 var(--font-display); }
+  .cat:hover { border-color: var(--accent); }
+  .cat b { font: 600 var(--step--1)/1 var(--font-mono); color: var(--text-faint); }
+
+  .filters { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  .search input, .select select {
+    min-width: 220px; padding: 0.55rem 0.8rem; border-radius: var(--radius-2);
+    border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--text); font: 400 var(--step-0)/1.2 var(--font-body);
+  }
+  .results { margin-bottom: var(--space-4); color: var(--text-faint); font-size: var(--step--1); }
+  .empty { padding: var(--space-6); text-align: center; color: var(--text-dim); border: 1px dashed var(--line-strong); border-radius: var(--radius-3); }
+
+  .latest { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+  .latest__item a { display: flex; gap: var(--space-4); padding: var(--space-4); align-items: flex-start; }
+  .latest__item img { width: 72px; height: 128px; object-fit: cover; border-radius: var(--radius-2); flex: none; }
+  .latest__item h3 { font-size: var(--step-1); margin-block: var(--space-1) var(--space-2); }
+  .latest__desc { color: var(--text-dim); font-size: var(--step--1); line-height: 1.5; }
+
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

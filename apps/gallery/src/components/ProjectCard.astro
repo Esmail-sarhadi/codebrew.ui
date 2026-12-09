@@ -1,0 +1,44 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  series: string;
+  thumbnail: string;
+  tags: string[];
+}
+const { slug, title, description, category, series, thumbnail, tags } = Astro.props;
+---
+
+<article class="card project-card">
+  <a class="project-card__media" href={`/projects/${slug}/`} aria-label={`${title} — open project`}>
+    <img src={`/${thumbnail}`} alt="" loading="lazy" decoding="async" width="540" height="960" />
+    <span class="project-card__series">{series}</span>
+  </a>
+  <div class="project-card__body">
+    <p class="eyebrow">{category}</p>
+    <h3><a href={`/projects/${slug}/`}>{title}</a></h3>
+    <p class="project-card__desc">{description}</p>
+    <ul class="project-card__tags">
+      {tags.slice(0, 3).map((t) => <li class="tag">{t}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project-card { display: flex; flex-direction: column; overflow: hidden; }
+  .project-card__media { position: relative; display: block; aspect-ratio: 9 / 16; background: var(--bg-sunken); overflow: hidden; }
+  .project-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 240ms ease; }
+  .project-card:hover .project-card__media img { transform: scale(1.02); }
+  .project-card__series {
+    position: absolute; inset-inline-start: var(--space-3); inset-block-start: var(--space-3);
+    padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(7, 10, 26, 0.78); border: 1px solid var(--line-strong);
+    font: 800 0.6875rem/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .project-card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); flex: 1; }
+  .project-card h3 { font-size: var(--step-2); }
+  .project-card h3 a:hover { color: var(--accent); }
+  .project-card__desc { color: var(--text-dim); font-size: var(--step--1); line-height: 1.55; flex: 1; }
+  .project-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+</style>

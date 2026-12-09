@@ -1,0 +1,89 @@
+---
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+const cfg = JSON.stringify({ url: `/${url}`, title });
+---
+
+<section class="preview" aria-label="Live preview">
+  <div class="preview__stage" data-preview data-config={cfg}>
+    <p class="preview__fallback">Loading the live preview…</p>
+  </div>
+
+  <div class="preview__controls" role="group" aria-label="Preview playback">
+    <button type="button" class="btn" data-act="toggle" aria-pressed="false">Pause</button>
+    <button type="button" class="btn" data-act="restart">Replay</button>
+    <button type="button" class="btn" data-act="sound" aria-pressed="false">Sound off</button>
+    <label class="preview__scrub">
+      <span class="visually-hidden">Timeline position</span>
+      <input type="range" min="0" max="1000" value="0" step="1" data-act="seek" aria-label="Timeline position" />
+    </label>
+    <output class="preview__time" data-act="time">0.0s</output>
+  </div>
+
+  <p class="preview__note">
+    The same composition the reel video is rendered from, running live in your browser — title, brand pill, the
+    animation and the logo end card, on the same timeline. Sound is off until you turn it on.
+  </p>
+</section>
+
+<script>
+  import { mountPreview } from "@player/player.js";
+
+  document.querySelectorAll<HTMLElement>("[data-preview]").forEach((stage) => {
+    const cfg = JSON.parse(stage.dataset.config || "{}");
+    const root = stage.closest(".preview");
+    if (!root) return;
+    const btnToggle = root.querySelector<HTMLButtonElement>('[data-act="toggle"]');
+    const btnRestart = root.querySelector<HTMLButtonElement>('[data-act="restart"]');
+    const btnSound = root.querySelector<HTMLButtonElement>('[data-act="sound"]');
+    const seek = root.querySelector<HTMLInputElement>('[data-act="seek"]');
+    const time = root.querySelector<HTMLOutputElement>('[data-act="time"]');
+
+    stage.innerHTML = "";
+    const api = mountPreview(stage, { url: cfg.url, title: cfg.title });
+
+    let scrubbing = false;
+    api.on("time", ({ time: t, duration, paused }) => {
+      if (time) time.textContent = `${t.toFixed(1)}s`;
+      if (seek && !scrubbing && duration > 0) seek.value = String(Math.round((t / duration) * 1000));
+      if (btnToggle) {
+        btnToggle.textContent = paused ? "Play" : "Pause";
+        btnToggle.setAttribute("aria-pressed", String(!paused));
+      }
+    });
+    api.on("state", ({ soundOn }) => {
+      if (btnSound) {
+        btnSound.textContent = soundOn ? "Sound on" : "Sound off";
+        btnSound.setAttribute("aria-pressed", String(!!soundOn));
+      }
+    });
+
+    btnToggle?.addEventListener("click", () => api.toggle());
+    btnRestart?.addEventListener("click", () => api.restart());
+    btnSound?.addEventListener("click", () => api.setSound(!api.sound));
+    seek?.addEventListener("input", () => {
+      scrubbing = true;
+      api.seek((Number(seek.value) / 1000) * 15);
+    });
+    seek?.addEventListener("change", () => { scrubbing = false; });
+  });
+</script>
+
+<style>
+  .preview { display: flex; flex-direction: column; gap: var(--space-4); }
+  .preview__stage {
+    position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 420px;
+    background: var(--bg-sunken); border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden;
+  }
+  .preview__fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-faint); font-size: var(--step--1); }
+  .preview__controls { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+  .preview__controls .btn { padding: 0.45rem 0.85rem; font-size: var(--step--1); }
+  .preview__scrub { flex: 1; min-width: 140px; display: flex; }
+  .preview__scrub input { width: 100%; accent-color: var(--accent); }
+  .preview__time { font: 600 var(--step--1)/1 var(--font-mono); color: var(--text-dim); min-width: 3.2rem; text-align: end; }
+  .preview__note { color: var(--text-faint); font-size: var(--step--1); max-width: 52ch; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

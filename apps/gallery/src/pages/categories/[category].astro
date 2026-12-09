@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import data from "@data/projects.json";
+
+export function getStaticPaths() {
+  return data.categories
+    .map((name) => ({ name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") }))
+    .filter((c) => data.projects.some((p) => p.categories.includes(c.name)))
+    .map((c) => ({ params: { category: c.slug }, props: { name: c.name } }));
+}
+
+const { name } = Astro.props;
+const projects = data.projects.filter((p) => p.categories.includes(name));
+const others = data.categories
+  .filter((c) => c !== name && data.projects.some((p) => p.categories.includes(c)))
+  .map((c) => ({ name: c, slug: c.toLowerCase().replace(/[^a-z0-9]+/g, "-") }));
+---
+
+<Base
+  title={`${name} — codebrew.ui`}
+  description={`${projects.length} real UI projects in ${name}: live previews, full source code and the reels that introduced them.`}
+  canonical={`https://codebrew-ui.vercel.app/categories/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`}
+>
+  <nav class="crumbs container" aria-label="Breadcrumb">
+    <a href="/">Projects</a>
+    <span aria-hidden="true">/</span>
+    <a href="/categories/">Categories</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{name}</span>
+  </nav>
+
+  <section class="container cat-head">
+    <p class="eyebrow">Category</p>
+    <h1>{name}</h1>
+    <p class="cat-head__lead">{projects.length} project{projects.length === 1 ? "" : "s"}. Every one runs live in the browser.</p>
+  </section>
+
+  <section class="container">
+    <div class="grid">
+      {projects.map((p) => <ProjectCard slug={p.slug} title={p.title} description={p.description} category={p.category} series={p.series} thumbnail={p.thumbnail} tags={p.tags} />)}
+    </div>
+  </section>
+
+  <section class="container other">
+    <h2>Other categories</h2>
+    <ul class="cats">
+      {others.map((c) => <li><a class="cat" href={`/categories/${c.slug}/`}>{c.name}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .crumbs { display: flex; gap: var(--space-2); align-items: center; padding-block: var(--space-5) var(--space-4); color: var(--text-faint); font-size: var(--step--1); flex-wrap: wrap; }
+  .crumbs a:hover { color: var(--accent); }
+  .cat-head { padding-bottom: var(--space-5); }
+  .cat-head h1 { font-size: var(--step-4); margin-block: var(--space-2); }
+  .cat-head__lead { color: var(--text-dim); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-5); padding-block: var(--space-5); }
+  .other { padding-block: var(--space-7); border-top: 1px solid var(--line); }
+  .other h2 { font-size: var(--step-2); margin-bottom: var(--space-4); }
+  .cats { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  .cat { display: inline-flex; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raised); font: 600 var(--step-0)/1 var(--font-display); }
+  .cat:hover { border-color: var(--accent); }
+</style>

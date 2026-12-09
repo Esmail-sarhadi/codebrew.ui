@@ -1,0 +1,15 @@
+{
+  "name": "@codebrew/gallery",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "prepare:public": "node ../../scripts/prepare-public.mjs",
+    "dev": "npm run prepare:public && astro dev",
+    "build": "npm run prepare:public && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

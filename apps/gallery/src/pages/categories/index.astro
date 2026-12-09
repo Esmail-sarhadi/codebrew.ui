@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "@data/projects.json";
+
+const cats = data.categories
+  .map((name) => ({ name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), count: data.projects.filter((p) => p.categories.includes(name)).length }))
+  .filter((c) => c.count > 0);
+---
+
+<Base title="Categories — codebrew.ui" description="Browse the UI projects by category." canonical="https://codebrew-ui.vercel.app/categories/">
+  <section class="container head">
+    <p class="eyebrow">Browse</p>
+    <h1>Categories</h1>
+    <p class="head__lead">{cats.length} categories, {data.projects.length} projects. Adding a category is one line in <code>scripts/build-projects-data.mjs</code>.</p>
+  </section>
+  <section class="container">
+    <ul class="list">
+      {cats.map((c) => (
+        <li class="card item">
+          <a href={`/categories/${c.slug}/`}>
+            <h2>{c.name}</h2>
+            <p>{c.count} project{c.count === 1 ? "" : "s"}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: var(--space-6) var(--space-5); }
+  .head h1 { font-size: var(--step-4); margin-block: var(--space-2); }
+  .head__lead { color: var(--text-dim); max-width: 60ch; }
+  .head code { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); list-style: none; margin: 0; padding: 0 0 var(--space-7); }
+  .item a { display: block; padding: var(--space-5); }
+  .item h2 { font-size: var(--step-2); }
+  .item p { color: var(--text-faint); margin-top: var(--space-2); font-size: var(--step--1); }
+</style>

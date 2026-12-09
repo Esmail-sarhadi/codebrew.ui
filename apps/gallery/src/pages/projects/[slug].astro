@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import PreviewPlayer from "../../components/PreviewPlayer.astro";
+import CodeTabs from "../../components/CodeTabs.astro";
+import data from "@data/projects.json";
+
+export function getStaticPaths() {
+  return data.projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project: p } = Astro.props;
+---
+
+<Base
+  title={`${p.title} — codebrew.ui`}
+  description={p.description}
+  canonical={`https://codebrew-ui.vercel.app/projects/${p.slug}/`}
+  ogImage={`/${p.cover}`}
+>
+  <nav class="crumbs container" aria-label="Breadcrumb">
+    <a href="/">Projects</a>
+    <span aria-hidden="true">/</span>
+    <a href={`/categories/${p.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`}>{p.category}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{p.title}</span>
+  </nav>
+
+  <article class="project container">
+    <header class="project__head">
+      <h1>{p.title}</h1>
+      <p class="project__lead">{p.description}</p>
+    </header>
+
+    <section aria-labelledby="preview-heading" class="block">
+      <h2 id="preview-heading">Live preview</h2>
+      <PreviewPlayer url={p.preview.url} title={`${p.title} live preview`} />
+    </section>
+
+    <section aria-labelledby="shot-heading" class="block">
+      <h2 id="shot-heading">Screenshot</h2>
+      <figure class="shot">
+        <img src={`/${p.screenshot}`} alt={`${p.title} — still frame of the composition`} width="1080" height="1920" loading="lazy" />
+        <figcaption>Still frame at 9.6 s of the same timeline.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="code-heading" class="block">
+      <h2 id="code-heading">Source code</h2>
+      <CodeTabs slug={p.slug} />
+    </section>
+  </article>
+</Base>
+
+<style>
+  .crumbs { display: flex; gap: var(--space-2); align-items: center; padding-block: var(--space-5) var(--space-4); color: var(--text-faint); font-size: var(--step--1); flex-wrap: wrap; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs [aria-current="page"] { color: var(--text-dim); }
+
+  .project { display: flex; flex-direction: column; gap: var(--space-6); padding-bottom: var(--space-8); }
+  .project__head { display: flex; flex-direction: column; gap: var(--space-3); max-width: 68ch; }
+  .project__head h1 { font-size: var(--step-4); }
+  .project__lead { color: var(--text-dim); font-size: var(--step-1); }
+
+  .block { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .block h2 { font-size: var(--step-2); }
+
+  .shot { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .shot img { width: 100%; max-width: 420px; height: auto; border-radius: var(--radius-3); border: 1px solid var(--line); background: var(--bg-sunken); }
+  .shot figcaption { color: var(--text-faint); font-size: var(--step--1); }
+</style>
