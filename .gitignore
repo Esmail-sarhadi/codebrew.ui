@@ -8,3 +8,5 @@ hf-test.*
 public/preview/
 apps/gallery/dist/
 apps/gallery/.astro/
+*.err
+html-files.txt

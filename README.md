@@ -25,7 +25,7 @@ codebrew.ui/
 ├── tests/                   gallery verification + browser smoke test
 ├── docs/AUDIT.md            phase-1 audit report
 ├── captions/                22 captions + 22 hashtag sets
-├── logo-motion/             the shared logo end card (scene, stand-alone player, render)
+├── public/logo-motion/      the shared logo end card (scene, stand-alone player, render)
 ├── index.html               legacy static gallery (kept until the Astro gallery is deployed)
 ├── LICENSE                  All Rights Reserved
 └── package.json             workspaces: apps/gallery, packages/*
@@ -102,8 +102,8 @@ category pages.
 
 ## Logo motion
 
-`logo-motion/` holds the shared end card: the scene file the reels mount at 13.2 s, a stand-alone player
-(`logo-motion/standalone.html`, open it over HTTP) and the rendered clip.
+`public/logo-motion/` holds the shared end card: the scene file the reels mount at 13.2 s, a stand-alone
+player (`/logo-motion/standalone.html`, served by the gallery) and the rendered clip.
 
 ## License
 

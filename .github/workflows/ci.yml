@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify content, data and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          # fetch the full history so the merge-base and branch-diff checks work on PRs
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Regenerate project data
+        run: node scripts/build-projects-data.mjs
+
+      - name: Content checks (projects, assets, captions, docs)
+        run: node scripts/verify-content.mjs
+
+      - name: Gallery checks (data integrity, app structure)
+        run: node tests/verify-gallery.mjs
+
+      - name: Build the gallery
+        run: npm run build
+
+      - name: Gallery checks against the build output
+        run: node tests/verify-gallery.mjs
+
+      - name: Verify every built HTML file has no unresolved local asset references
+        run: |
+          set -e
+          miss=0
+          # every src/href that points inside dist must exist on disk
+          while IFS= read -r -d '' f; do
+            dir=$(dirname "$f")
+            # shellcheck disable=SC2016
+            grep -oE '(src|href)="(\.\.?/|/)[^"#?]*"' "$f" 2>/dev/null \
+              | sed -E 's/^(src|href)="//; s/"$//; s|^/||' \
+              | while IFS= read -r ref; do
+                  case "$ref" in
+                    http*|mailto:*|#*) continue ;;
+                  esac
+                  # resolve against the file, then against dist root
+                  if [ ! -e "$dir/$ref" ] && [ ! -e "apps/gallery/dist/$ref" ]; then
+                    echo "MISSING: $f -> $ref"
+                    touch /tmp/missing
+                  fi
+                done
+          done < <(find apps/gallery/dist -name '*.html' -print0)
+          if [ -e /tmp/missing ]; then
+            echo "Unresolved asset references found."
+            exit 1
+          fi
+          echo "All built HTML files resolve their local assets."
+
+      - name: Upload the built gallery as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery-dist
+          path: apps/gallery/dist
+          retention-days: 7
+
+  smoke:
+    name: Browser smoke test
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the gallery
+        run: npm run build
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Serve the build
+        run: |
+          npm --workspace apps/gallery run preview -- --port 4321 --host 127.0.0.1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:4321/ >/dev/null && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:4321/ >/dev/null || { echo "preview server did not start"; exit 1; }
+
+      - name: Run the browser smoke test
+        run: python tests/e2e-smoke.py http://127.0.0.1:4321
